@@ -45,8 +45,8 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 ### Fase 0 · Arranque
 
-- [ ] **T01 · Todos (reunión):** confirmar el caso del gimnasio con el docente y, si existen, reunir el modelo de datos y los prototipos GUI de las unidades anteriores en `docs/disenos-previos/`.
-- [ ] **T02 · Todos:** clonar el repo, instalar Docker Desktop y comprobar que `docker compose up --build` y `docker compose run --rm calidad` funcionan en su PC.
+- [x] **T01 · Todos (reunión):** confirmar el caso del gimnasio con el docente y, si existen, reunir el modelo de datos y los prototipos GUI de las unidades anteriores en `docs/disenos-previos/`.
+- [x] **T02 · Todos:** clonar el repo, instalar Docker Desktop y comprobar que `docker compose up --build` y `docker compose run --rm calidad` funcionan en su PC.
 - [ ] **T03 · Leandro:** escribir `CONTRIBUTING.md` con el flujo de ramas, el formato de commits y la revisión cruzada; proteger `main` para que todo entre por pull request.
 - [ ] **T04 · Leandro:** dividir `docs/informe.md` en un archivo por sección dentro de `docs/informe/` (`00-caratula.md` … `08-anexos.md`), para que cada uno edite el suyo sin conflictos.
 
@@ -109,7 +109,7 @@ clean-code/
 
 ## 5. Cómo trabajamos
 
-1. Antes de empezar una tarea: `git pull`, y luego `git switch -c <tipo>/<tarea>`, por ejemplo `feat/capa-datos`.
+1. Antes de empezar una tarea: `git pull`, y luego `git switch -c <nombre>/<tarea>`, por ejemplo `nicole/t09-reglas-socio` (detalle en [`CONTRIBUTING.md`](../CONTRIBUTING.md)).
 2. Commits pequeños en español e imperativo, con el tipo delante: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `build` o `ci`. Si aplica una regla de la guía, se cita: `refactor: extrae validarMovimiento (R-D01)`.
 3. Antes de subir: `docker compose run --rm calidad` debe pasar.
 4. Pull request a `main`; lo aprueba otro integrante (Leandro → Lourdes → Juan → Nicole → Nicol → Leandro).
@@ -119,5 +119,4 @@ clean-code/
 
 ## 6. Pendientes
 
-- Confirmar con el docente que el caso del gimnasio es válido (T01).
 - Fecha de entrega.

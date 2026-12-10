@@ -25,7 +25,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 ## Reglas
 
-1. Cada uno trabaja en una rama propia: `git checkout -b nombre/tarea` (ejemplo: `nicole/reglas-socio`).
+1. Cada uno trabaja en una rama propia: `git switch -c nombre/tarea` (ejemplo: `nicole/t09-reglas-socio`). Todo el flujo está en [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 2. Antes de subir: `docker compose run --rm calidad` en verde.
 3. Pull request a `main` y lo revisa otro integrante: Leandro → Lourdes → Juan → Nicole → Nicol → Leandro.
 4. Nadie sube el trabajo de otro. Nadie entrega lo que no entiende.
@@ -36,9 +36,9 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 | Estado | Tarea                                                                           | Quién   |
 | ------ | ------------------------------------------------------------------------------- | ------- |
-| ⬜     | T01 · Reunión: leer este tablero, confirmar el caso del gimnasio con el docente | Todos   |
-| ⬜     | T02 · Clonar el repo, instalar Docker Desktop y levantar el proyecto            | Todos   |
-| ⬜     | T03 · `CONTRIBUTING.md` (ramas, commits, revisión) y proteger `main`            | Leandro |
+| ✅     | T01 · Reunión: leer este tablero, confirmar el caso del gimnasio con el docente | Todos   |
+| ✅     | T02 · Clonar el repo, instalar Docker Desktop y levantar el proyecto            | Todos   |
+| 🟡     | T03 · `CONTRIBUTING.md` (ramas, commits, revisión) y proteger `main`            | Leandro |
 | ⬜     | T04 · Dividir el informe en `docs/informe/00-…08-` (un archivo por sección)     | Leandro |
 
 ### 1 · Proyecto (código)
