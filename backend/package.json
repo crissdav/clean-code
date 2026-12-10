@@ -1,0 +1,13 @@
+{
+  "name": "agrotienda-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/servidor.ts",
+    "start": "tsx src/servidor.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
