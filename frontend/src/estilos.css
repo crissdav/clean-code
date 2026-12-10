@@ -1,0 +1,41 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 960px;
+  margin: 2rem auto;
+  color: #1f2a1f;
+}
+h1 {
+  color: #2e6b30;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 1rem;
+}
+th,
+td {
+  border-bottom: 1px solid #ddd;
+  padding: 0.5rem;
+  text-align: left;
+}
+label {
+  display: block;
+  margin-top: 0.75rem;
+}
+button {
+  margin: 0.75rem 0.5rem 0 0;
+}
+.alerta {
+  background: #fff4e0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid #e69500;
+}
+.error {
+  background: #fde8e8;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid #c62828;
+}
+label input,
+label select {
+  margin-left: 0.5rem;
+}
