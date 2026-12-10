@@ -12,7 +12,7 @@ y usando los [templates de código por capa](plantillas/README.md).
   incluido en Node, así que no hace falta instalar ninguna base de datos.
 - Git y VS Code con las extensiones ESLint y Prettier.
 
-## Instalación y ejecución
+## Instalación y ejecución sin Docker
 
 ```bash
 git clone <URL-del-repositorio>
@@ -24,6 +24,29 @@ npm run dev --workspace frontend    # terminal 2: app en http://localhost:5173
 
 La base de datos `backend/agrotienda.db` se crea sola la primera vez. Node puede
 mostrar el aviso `ExperimentalWarning: SQLite`; es normal y no afecta.
+
+## Con Docker (recomendado para el equipo)
+
+Solo hace falta [Docker Desktop](https://www.docker.com/products/docker-desktop/). No se instala
+Node ni dependencias en la PC: todo corre en contenedores.
+
+| Contenedor    | Para qué sirve                                            | Comando                                          |
+| ------------- | --------------------------------------------------------- | ------------------------------------------------ |
+| `backend`     | API en desarrollo, se reinicia al guardar                 | `docker compose up`                              |
+| `frontend`    | React en desarrollo, en http://localhost:5173             | `docker compose up`                              |
+| `calidad`     | Ejecuta `npm run verificar`                               | `docker compose run --rm calidad`                |
+| `api` + `web` | Versión de producción con nginx, en http://localhost:8080 | `docker compose --profile produccion up --build` |
+
+```bash
+docker compose up --build        # primera vez (descarga e instala todo)
+docker compose up                # las siguientes veces
+docker compose down              # detener
+docker compose run --rm calidad  # verificar la guía de estilo antes de cada commit
+```
+
+El código se edita en la carpeta del proyecto con VS Code y los contenedores ven
+los cambios al instante. La base de datos vive en el volumen `datos-desarrollo`.
+Si cambian `package.json`, vuelvan a ejecutar `docker compose up --build`.
 
 ## Verificar que el código cumple la guía
 
