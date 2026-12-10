@@ -1,0 +1,74 @@
+# AgroTienda en Docker.
+#   Desarrollo:     docker compose up            -> app en http://localhost:5173
+#   Verificación:   docker compose run --rm calidad
+#   Producción:     docker compose --profile produccion up --build  -> http://localhost:8080
+name: agrotienda
+
+x-desarrollo: &desarrollo
+  build:
+    context: .
+    target: desarrollo
+  volumes:
+    - ./:/app
+    # node_modules se queda dentro del contenedor (versiones para Linux, no las de Windows).
+    - /app/node_modules
+    - /app/backend/node_modules
+    - /app/frontend/node_modules
+  environment:
+    &entorno-desarrollo # Windows no avisa al contenedor cuando cambia un archivo: se revisan por sondeo.
+    CHOKIDAR_USEPOLLING: 'true'
+    USAR_SONDEO: 'true'
+
+services:
+  backend:
+    <<: *desarrollo
+    command: npm run dev --workspace backend
+    ports:
+      - '3000:3000'
+    environment:
+      <<: *entorno-desarrollo
+      RUTA_BD: /datos/agrotienda.db
+    volumes:
+      - ./:/app
+      - /app/node_modules
+      - /app/backend/node_modules
+      - /app/frontend/node_modules
+      - datos-desarrollo:/datos
+
+  frontend:
+    <<: *desarrollo
+    command: npm run dev --workspace frontend -- --host 0.0.0.0
+    ports:
+      - '5173:5173'
+    environment:
+      <<: *entorno-desarrollo
+      URL_BACKEND: http://backend:3000
+    depends_on:
+      - backend
+
+  calidad:
+    <<: *desarrollo
+    command: npm run verificar
+    profiles: [herramientas]
+
+  api:
+    build:
+      context: .
+      target: api
+    volumes:
+      - datos-produccion:/datos
+    profiles: [produccion]
+
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - '8080:80'
+    depends_on:
+      - api
+    profiles: [produccion]
+
+volumes:
+  datos-desarrollo:
+  datos-produccion:
