@@ -2,7 +2,7 @@
 
 **Duración objetivo:** 10 minutos (la guía pide entre 8 y 12).
 **Producción:** Leandro, al final del trabajo (tarea T25 del plan), con una herramienta de video con IA.
-**Formato:** voz narrada por IA + grabaciones reales de la pantalla del software + clips cortos de cada integrante.
+**Formato:** propuesta inicial: voz narrada por IA + grabaciones de la pantalla del software + clips cortos de cada integrante. El formato final (herramienta, voces y clips) lo decide el equipo a partir de este guion.
 
 > **Importante sobre la guía:** el video debe mostrar a **todos los integrantes con voz y pantalla visible**.
 > Por eso el guion incluye un clip real de cada uno (15 a 30 segundos, con su voz y su pantalla).
