@@ -47,7 +47,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 - [x] **T01 · Todos (reunión):** confirmar el caso del gimnasio con el docente y, si existen, reunir el modelo de datos y los prototipos GUI de las unidades anteriores en `docs/disenos-previos/`.
 - [x] **T02 · Todos:** clonar el repo, instalar Docker Desktop y comprobar que `docker compose up --build` y `docker compose run --rm calidad` funcionan en su PC.
-- [ ] **T03 · Leandro:** escribir `CONTRIBUTING.md` con el flujo de ramas, el formato de commits y la revisión cruzada; proteger `main` para que todo entre por pull request.
+- [x] **T03 · Leandro:** escribir `CONTRIBUTING.md` con el flujo de ramas, el formato de commits y la revisión cruzada. No se protege `main` (el repo es privado): que todo entre por pull request es un acuerdo del equipo.
 - [ ] **T04 · Leandro:** dividir `docs/informe.md` en un archivo por sección dentro de `docs/informe/` (`00-caratula.md` … `08-anexos.md`), para que cada uno edite el suyo sin conflictos.
 
 ### Fase 1 · Investigación y guía de estilo

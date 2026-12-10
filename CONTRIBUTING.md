@@ -82,8 +82,10 @@ push. Para corregir solo el formato: `npm run formato:corregir`.
 
 ## 5. Pull request y revisión cruzada
 
-`main` está protegida: nadie sube directo a ella, todo entra por pull request con **una
-aprobación** y **GitHub Actions en verde** (regla R-G02).
+Nadie sube directo a `main`: todo entra por pull request con **una aprobación** y **GitHub
+Actions en verde** (regla R-G02). GitHub no lo impide, porque el repositorio es privado y no tiene
+protección de ramas: es un acuerdo del equipo y cada uno es responsable de cumplirlo. Si GitHub
+Actions marca en rojo un pull request, no se une hasta corregirlo.
 
 Cada pull request lo revisa la persona que sigue en la rueda:
 
