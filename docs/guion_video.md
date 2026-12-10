@@ -1,165 +1,177 @@
-# Guion del video tutorial · Tema 3: Código limpio y estándares de codificación
+# Guion del video con IA · Tema 3: Código limpio y estándares de codificación
 
 **Duración objetivo:** 10 minutos (la guía pide entre 8 y 12).
-**Formato:** grabación de pantalla con la cámara de quien habla en una esquina.
-**Regla de la guía:** participan los cinco integrantes, con voz y cámara visibles.
+**Producción:** Leandro, al final del trabajo (tarea T25 del plan), con una herramienta de video con IA.
+**Formato:** voz narrada por IA + grabaciones reales de la pantalla del software + clips cortos de cada integrante.
 
-## Reparto
+> **Importante sobre la guía:** el video debe mostrar a **todos los integrantes con voz y pantalla visible**.
+> Por eso el guion incluye un clip real de cada uno (15 a 30 segundos, con su voz y su pantalla).
+> La IA puede narrar las transiciones y la explicación general, pero no reemplazar esos clips.
 
-| Parte               | Tiempo       | Quién habla | Qué se ve en pantalla                                   |
-| ------------------- | ------------ | ----------- | ------------------------------------------------------- |
-| 1. Presentación     | 0:00 – 1:00  | Leandro     | README del repositorio                                  |
-| 2. Problema         | 1:00 – 3:00  | Lourdes     | Los tres archivos `antes.ts` y `npm run medir-casos`    |
-| 3. Enfoque (a)      | 3:00 – 4:30  | Leandro     | `GUIA_ESTILO.md` y `eslint.config.js`                   |
-| 3. Enfoque (b)      | 4:30 – 6:00  | Juan        | Los archivos `despues.ts` y la prueba de comportamiento |
-| 4. Demostración (a) | 6:00 – 7:30  | Nicole      | Recorrido por las capas y los templates                 |
-| 4. Demostración (b) | 7:30 – 9:00  | Nicol       | La app funcionando en el navegador                      |
-| 5. Cierre           | 9:00 – 10:00 | Los cinco   | Cámaras de todos                                        |
+## Cómo usar este guion
 
-## Preparación (un día antes)
+1. Cada escena tiene: **tiempo**, **narración** (texto para la voz de IA o para el integrante),
+   **en pantalla** (qué se graba) y **texto sobreimpreso** (títulos cortos).
+2. Las escenas marcadas con 🎤 las graba el integrante indicado con su voz y su pantalla
+   (OBS Studio o la grabación de Meet). El resto lo narra la IA.
+3. Las grabaciones de pantalla se hacen con el proyecto corriendo en Docker y con el código
+   **final** del repositorio (si cambian nombres de archivos, se actualiza este guion).
+4. Ritmo de la voz de IA: unas 130 palabras por minuto, en español neutro.
 
-- [ ] Docker Desktop abierto y `docker compose up --build` ya ejecutado una vez (la primera vez tarda).
-- [ ] Base de datos vacía: `docker compose down -v` y luego `docker compose up`.
-- [ ] VS Code en tema claro, fuente de 16 px o más, barra lateral cerrada cuando no se use.
-- [ ] Pestañas abiertas en este orden: `README.md`, `caso1_nombres/antes.ts`, `caso2_duplicacion/antes.ts`, `caso3_funcion_larga/antes.ts`, `GUIA_ESTILO.md`, `eslint.config.js`, `caso1_nombres/despues.ts`, `caso2_duplicacion/despues.ts`, `caso3_funcion_larga/despues.ts`, `casos_refactorizacion/casos.test.ts`, `plantillas/README.md`.
-- [ ] Terminal integrada con la letra grande (`Ctrl` + `+`).
-- [ ] Navegador en http://localhost:5173.
-- [ ] Grabar en 1080p con OBS Studio o con la grabación de Google Meet / Zoom. Micrófono probado.
+## Resumen de escenas
 
----
-
-## Parte 1 · Presentación (0:00 – 1:00) · Leandro
-
-**Pantalla:** `README.md` en vista previa (`Ctrl` + `Shift` + `V`).
-
-> Hola, somos el equipo del Tema 3 del curso Diseño Detallado de Software de la UNAS. Soy Cristopher Leandro Dávila y me acompañan Lourdes Lopez, Juan Guevara, Nicole Diaz y Nicol Vasquez.
->
-> Nuestro tema es **código limpio y estándares de codificación**. La pregunta que respondemos es: ¿cómo logramos que el código de cinco personas parezca escrito por una sola, y cómo comprobamos que de verdad cumple las reglas?
->
-> Lo aplicamos a AgroTienda, una tienda agropecuaria que necesita gestionar sus productos y saber cuáles reponer. El sistema está hecho en TypeScript, con React en el frontend, Node y Express en el backend, y todo corre en Docker.
-
-**Acción:** bajar despacio por el README hasta la tabla de contenedores y la estructura.
+| #   | Parte de la guía          | Tiempo      | Voz              | Qué se ve                                          |
+| --- | ------------------------- | ----------- | ---------------- | -------------------------------------------------- |
+| 1   | Presentación              | 0:00 – 0:45 | IA               | Portada animada y README                           |
+| 2   | Presentación              | 0:45 – 1:30 | 🎤 Los cinco     | Cada integrante se presenta (5 s c/u) y su área    |
+| 3   | Problema                  | 1:30 – 2:30 | IA               | Los tres `antes.ts`                                |
+| 4   | Problema                  | 2:30 – 3:15 | 🎤 Lourdes       | `npm run medir-casos` con 58 violaciones           |
+| 5   | Enfoque · estándares      | 3:15 – 4:15 | 🎤 Juan          | `GUIA_ESTILO.md` y `eslint.config.js`              |
+| 6   | Enfoque · refactorización | 4:15 – 5:30 | IA + 🎤 Lourdes  | `antes.ts` vs `despues.ts` y la prueba             |
+| 7   | Demostración · capas      | 5:30 – 6:45 | 🎤 Nicole        | Backend por capas y templates                      |
+| 8   | Demostración · app        | 6:45 – 8:00 | 🎤 Nicol         | App en el navegador: crear, error, alerta          |
+| 9   | Demostración · verificar  | 8:00 – 9:00 | 🎤 Leandro       | Docker, `calidad` en verde y GitHub Actions        |
+| 10  | Cierre                    | 9:00 – 10:00 | IA + 🎤 Los cinco | Lecciones y despedida                             |
 
 ---
 
-## Parte 2 · Problema (1:00 – 3:00) · Lourdes
+## Escena 1 · Portada (0:00 – 0:45) · Voz IA
 
-**Pantalla:** `caso1_nombres/antes.ts`.
+**En pantalla:** portada con el logo de la UNAS, título del tema y nombres; luego el README del repo.
+**Texto sobreimpreso:** "Código limpio y estándares de codificación · Diseño Detallado de Software · UNAS 2026-II"
 
-> Empezamos con el problema. Escogimos tres fragmentos del negocio con los malos hábitos más comunes.
->
-> El primero calcula el total de una venta. Se llama `calc` y recibe `l`, `d` y `t`. ¿Qué es `l`? ¿Qué es `t`? No hay forma de saberlo sin leer todo el cuerpo. Y aquí aparece `1.18`: es el IGV, pero el código no lo dice. Además usa `any`, así que TypeScript no puede ayudarnos.
+> Cuando cinco personas escriben un mismo sistema, cada una tiene su propia forma de nombrar,
+> de ordenar y de comentar el código. Con el tiempo, ese sistema se vuelve difícil de leer y
+> de cambiar. En este video mostramos cómo nuestro equipo adoptó un estándar de codificación,
+> cómo lo verificamos de forma automática y qué mejoró al refactorizar código con malas
+> prácticas, usando como caso AgroTienda, una tienda agropecuaria.
 
-**Acción:** pasar a `caso2_duplicacion/antes.ts` y seleccionar las tres funciones.
+## Escena 2 · El equipo (0:45 – 1:30) · 🎤 Los cinco
 
-> El segundo registra movimientos de inventario. Venta, compra y devolución repiten las mismas validaciones línea por línea; compra y devolución son idénticas. Si mañana cambia una regla, hay que acordarse de cambiarla en tres lugares. Y los errores se informan con `console.log` y `return false`.
+**En pantalla:** cada integrante con su cámara o su pantalla abierta en la carpeta de su área.
+**Texto sobreimpreso:** nombre y área de cada uno.
 
-**Acción:** pasar a `caso3_funcion_larga/antes.ts`, seleccionar la línea del `SELECT`.
+- **Leandro:** "Soy Cristopher Leandro Dávila; coordiné el repositorio, Docker y la integración."
+- **Lourdes:** "Soy Lourdes Lopez; investigué el tema y refactoricé los casos."
+- **Juan:** "Soy Juan Guevara; armé la guía de estilo y las herramientas de verificación."
+- **Nicole:** "Soy Nicole Diaz; desarrollé el backend por capas y sus templates."
+- **Nicol:** "Soy Nicol Vasquez; desarrollé la interfaz en React y su template."
 
-> El tercero es una función de 34 líneas que hace cinco cosas: valida, consulta precios, calcula, descuenta stock y arma el comprobante. Devuelve `-1`, `-2` hasta `-5` cuando algo falla, y arma el SQL concatenando texto, lo que permite inyección SQL.
+## Escena 3 · El problema (1:30 – 2:30) · Voz IA
 
-**Acción:** en la terminal, `npm run medir-casos` (o `docker compose run --rm calidad npm run medir-casos`).
+**En pantalla:** `caso1_nombres/antes.ts`, `caso2_duplicacion/antes.ts` y `caso3_funcion_larga/antes.ts`,
+resaltando las líneas problemáticas.
+**Texto sobreimpreso:** "Nombres ambiguos · Duplicación · Funciones largas"
 
-> Medido con nuestras reglas, estos tres archivos suman **58 violaciones**. Las más comunes: números mágicos, `console.log`, nombres de una letra, `==` en lugar de `===` y `any`.
+> Partimos de tres fragmentos con malas prácticas muy comunes. En el primero, una función
+> llamada `calc` recibe parámetros `l`, `d` y `t`: nadie sabe qué calcula sin leerla entera.
+> En el segundo, la misma validación está copiada en la venta y en la entrada de mercadería;
+> si cambia una regla, hay que acordarse de cambiarla en dos lugares. En el tercero, una sola
+> función valida, calcula, arma una consulta SQL concatenando texto y guarda en la base de
+> datos. Hace demasiadas cosas, y además es vulnerable a inyección SQL.
+
+## Escena 4 · Medir el problema (2:30 – 3:15) · 🎤 Lourdes
+
+**En pantalla:** terminal con `docker compose run --rm calidad npm run medir-casos`, enfocando
+la columna "antes".
+**Texto sobreimpreso:** "58 violaciones antes de refactorizar"
+
+> No queríamos decir "este código es feo" sin pruebas. Por eso medimos. Este script pasa
+> el linter de nuestra guía sobre cada caso: antes de refactorizar hay 58 violaciones en
+> total, una función de 34 líneas y 16 líneas duplicadas en el segundo caso. Estos números son nuestro punto
+> de partida.
+
+## Escena 5 · Los estándares que adoptamos (3:15 – 4:15) · 🎤 Juan
+
+**En pantalla:** `GUIA_ESTILO.md` (tabla de reglas con sus códigos) y luego `eslint.config.js`
+mostrando `complexity`, `max-lines-per-function` y la regla contra SQL concatenado.
+**Texto sobreimpreso:** "31 reglas · 15 verificadas automáticamente"
+
+> Nuestra guía tiene 31 reglas agrupadas en nombres, funciones, errores, comentarios, datos,
+> arquitectura y seguridad. Cada regla tiene un código, como R-F01, y un porqué. Elegimos los
+> límites a partir de Clean Code de Robert Martin: funciones de máximo 40 líneas, complejidad
+> de 5 y como máximo 4 parámetros. Una guía que nadie revisa no sirve, así que 15 reglas las
+> verifican ESLint, Prettier, TypeScript y jscpd. Si alguien rompe una, el comando
+> `npm run verificar` falla.
+
+## Escena 6 · Refactorizar sin romper (4:15 – 5:30) · Voz IA + 🎤 Lourdes
+
+**En pantalla:** vista dividida de VS Code, `antes.ts` a la izquierda y `despues.ts` a la derecha,
+para los tres casos; luego `casos.test.ts` en verde.
+**Texto sobreimpreso:** "58 → 0 violaciones"
+
+**Voz IA:**
+
+> Refactorizar es cambiar la estructura del código sin cambiar lo que hace. `calc` se dividió en
+> `calcularSubtotal`, `aplicarDescuento` y `calcularTotalConIgv`, con nombres que se explican solos. La validación
+> duplicada quedó en una sola función, `validarMovimiento`, que usan la venta y la entrada.
+> Y la función larga se dividió en pasos pequeños, con una consulta SQL parametrizada.
+
+**🎤 Lourdes (pantalla con las pruebas):**
+
+> Antes de tocar nada, escribimos pruebas que comparan el resultado de la versión antigua con
+> la nueva. Mientras estén en verde, sabemos que no rompimos nada. Al terminar, las
+> violaciones bajaron de 58 a cero.
+
+## Escena 7 · Arquitectura y templates (5:30 – 6:45) · 🎤 Nicole
+
+**En pantalla:** árbol de `backend/src` (negocio, datos, api), `servicioProducto.ts`,
+`repositorioProducto.ts` y la carpeta `plantillas/`.
+**Texto sobreimpreso:** "Presentación · Negocio · Datos"
+
+> El backend está separado en capas. La capa de negocio tiene las reglas de AgroTienda y no
+> sabe nada de Express ni de SQLite. La capa de datos solo guarda y lee, siempre con consultas
+> parametrizadas. Y la API solo traduce peticiones HTTP. Para que todo el equipo escriba igual,
+> creamos templates por capa en `plantillas/`: quien agrega una entidad nueva copia el
+> template y ya cumple la guía desde el inicio.
+
+## Escena 8 · La aplicación funcionando (6:45 – 8:00) · 🎤 Nicol
+
+**En pantalla:** navegador en http://localhost:5173: registrar un producto válido, intentar uno
+con precio negativo (aparece el mensaje de error) y ver la alerta de reposición.
+**Texto sobreimpreso:** "CRUD de productos hecho con los templates"
+
+> Esta es la interfaz en React. Registro un producto y aparece en la lista. Si ingreso un
+> precio negativo, el sistema lo rechaza con un mensaje claro: esa regla vive en la capa de
+> negocio, no en la pantalla. Cuando un producto tiene poco stock, aparece la alerta de
+> reposición. Los componentes son pequeños y el acceso a la API está solo en la carpeta de
+> servicios, como pide la guía.
+
+## Escena 9 · Verificación automática (8:00 – 9:00) · 🎤 Leandro
+
+**En pantalla:** `docker compose run --rm calidad` terminando en verde; luego la pestaña Actions
+de GitHub con la marca verde y el historial de commits de los cinco.
+**Texto sobreimpreso:** "Una sola orden verifica todo"
+
+> Todo corre en Docker, así que funciona igual en las cinco computadoras. Con una sola orden
+> se revisa el formato, el linter, los tipos, la duplicación y las pruebas. GitHub Actions
+> repite esa verificación en cada push, y aquí se ve el historial con el aporte de cada uno.
+
+## Escena 10 · Cierre (9:00 – 10:00) · Voz IA + 🎤 Los cinco
+
+**En pantalla:** tabla de métricas antes y después; luego cada integrante en un mosaico.
+**Texto sobreimpreso:** "¿Qué estándares? ¿Cómo se verifican? ¿Qué mejoró?"
+
+**Voz IA:**
+
+> Respondimos tres preguntas. Qué estándares adoptamos: una guía de 31 reglas basada en
+> código limpio. Cómo los verificamos: con herramientas automáticas que corren en Docker y en
+> GitHub. Y qué mejoró: el código refactorizado pasó de 58 violaciones a cero, con menos
+> duplicación y funciones más cortas, sin cambiar su comportamiento.
+
+**🎤 Cada integrante (una frase, 5 s):** la lección que se lleva. Ejemplo: "Aprendí que un buen
+nombre ahorra un comentario."
+
+**Texto final:** enlace al repositorio · "Gracias".
 
 ---
 
-## Parte 3a · Enfoque: la guía y su verificación (3:00 – 4:30) · Leandro
+## Checklist de producción (Leandro)
 
-**Pantalla:** `GUIA_ESTILO.md`, sección 1.
-
-> Para resolverlo escribimos una guía de estilo con 31 reglas, cada una con un código, como R-E01. Nos basamos en Clean Code de Robert Martin y en las convenciones de TypeScript.
->
-> La decisión más importante fue que cada regla tenga un **límite que se pueda medir**. No decimos "funciones cortas": decimos máximo 15 sentencias y 40 líneas, complejidad ciclomática de 5 como máximo, y no más de 4 parámetros.
-
-**Acción:** abrir `eslint.config.js` y señalar `complexity`, `max-statements` y la regla `no-restricted-syntax` del SQL.
-
-> Esos límites están convertidos en configuración de ESLint. Esta regla, por ejemplo, prohíbe armar SQL con texto dentro de `prepare`: es nuestra regla de seguridad R-S01.
->
-> Un solo comando, `npm run verificar`, ejecuta cinco herramientas: Prettier para el formato, ESLint para las reglas, el compilador de TypeScript, jscpd para el código duplicado y Vitest para las pruebas. Lo corremos antes de cada commit y GitHub Actions lo repite en cada push.
->
-> Aprendimos algo importante: ESLint no detecta duplicación. En el caso 2 marcó 16 problemas, pero ninguno era la copia. Por eso agregamos jscpd.
-
-**Acción:** `npm run duplicados-caso2` y mostrar "Found 3 clones".
-
----
-
-## Parte 3b · Enfoque: la refactorización (4:30 – 6:00) · Juan
-
-**Pantalla:** `caso1_nombres/despues.ts`.
-
-> Con la guía lista, refactorizamos. En el caso 1 cada nombre dice lo que es: `calcularTotalConIgv`, `aplicarDescuento`, `TASA_IGV`. El `any` se reemplazó por el tipo `LineaDeVenta`, así que TypeScript rechaza una línea mal formada.
-
-**Acción:** `caso2_duplicacion/despues.ts`.
-
-> En el caso 2 aplicamos DRY: la validación vive en `validarMovimiento` y compra y devolución se unieron en `registrarEntrada`. Los errores ahora son excepciones: el negocio no imprime nada, eso le toca a la pantalla.
-
-**Acción:** `caso3_funcion_larga/despues.ts`, mostrar `procesarVenta`.
-
-> En el caso 3 la función principal se lee como un índice de cinco pasos. Cada paso es una función pequeña, y el SQL es una constante con signos de interrogación.
-
-**Acción:** `casos.test.ts` y en la terminal `npx vitest run --project casos`.
-
-> ¿Cómo sabemos que no rompimos nada? Antes de refactorizar escribimos pruebas que comparan el código viejo con el nuevo. Las 11 pasan: el comportamiento es el mismo y las violaciones bajaron de 58 a 0. Esta prueba, además, confirma que el ataque de inyección SQL ya no funciona.
-
----
-
-## Parte 4a · Demostración: capas y templates (6:00 – 7:30) · Nicole
-
-**Pantalla:** explorador de VS Code con `backend/src` desplegado.
-
-> El miniproducto está en tres capas. El negocio, en `negocio/`, tiene las reglas y no conoce Express ni la base de datos. Los datos, en `datos/`, solo guardan y leen, siempre con consultas parametrizadas. La API traduce HTTP a llamadas del servicio, y el frontend en React solo muestra y captura datos.
-
-**Acción:** abrir `plantillas/README.md`, luego `negocio.plantilla.ts`.
-
-> Para que una entidad nueva nazca cumpliendo la guía, hicimos un template por capa. Si mañana agregamos Proveedor, copiamos este archivo y reemplazamos `Entidad`. Ya trae los comentarios, los errores con nombre, la validación y la inyección de dependencias.
-
-**Acción:** en la terminal, `docker compose run --rm calidad`.
-
-> Y aquí está la verificación completa corriendo en su contenedor de Docker: formato, reglas, tipos, cero duplicados y 38 pruebas en verde.
-
----
-
-## Parte 4b · Demostración: la app funcionando (7:30 – 9:00) · Nicol
-
-**Pantalla:** navegador en http://localhost:5173.
-
-> Esta es la aplicación. Registramos un producto: código FER-010, urea agrícola de 50 kilos, fertilizantes, precio menos 5, stock 12.
-
-**Acción:** Guardar y mostrar el mensaje rojo.
-
-> El backend rechaza el precio negativo y la pantalla muestra el mensaje de la regla. Corregimos el precio a 145.90 y guardamos.
-
-**Acción:** editar el producto, poner stock 2, guardar.
-
-> Si el stock baja a 5 o menos, aparece la alerta de productos por reponer. Finalmente lo eliminamos.
-
-**Acción:** volver a VS Code, cambiar en `servicioProducto.ts` un nombre por `x`, guardar y mostrar el subrayado rojo de ESLint. Deshacer.
-
-> Y si alguien rompe una regla, por ejemplo usa una variable llamada `x`, ESLint la marca al instante en el editor.
-
----
-
-## Parte 5 · Cierre (9:00 – 10:00) · Los cinco
-
-**Pantalla:** cámaras de todos (Meet o Zoom en vista de galería).
-
-> **Leandro:** Un estándar solo se cumple si se verifica automáticamente; escribirlo no basta.
->
-> **Lourdes:** Las pruebas son las que nos dieron confianza para refactorizar sin miedo.
->
-> **Juan:** Ninguna herramienta lo detecta todo; la revisión entre compañeros sigue siendo necesaria.
->
-> **Nicole:** Los templates hacen que la guía se use todos los días, no solo al final.
->
-> **Nicol:** A veces los principios chocan: repetir un tipo va contra DRY, pero elegimos KISS y dejamos escrita la razón.
->
-> **Leandro:** El código, la guía y el informe están en el repositorio. Gracias.
-
-_(Cada uno puede reemplazar su frase por su propia lección aprendida.)_
-
-## Entrega
-
-- Exportar en MP4, 1080p.
-- Subir a YouTube como "No listado" o a Google Drive con permiso "Cualquier persona con el enlace puede ver".
-- Pegar el enlace en `docs/informe.md` (sección 8. Anexos) y en el README.
+- [ ] Código final en `main` y `docker compose run --rm calidad` en verde.
+- [ ] Actualizar en el guion los números de la escena 4, 6 y 10 si cambian tras la fase 3.
+- [ ] Recolectar los clips 🎤 de los cinco (1080p, audio limpio, pantalla legible, letra ≥ 16 px).
+- [ ] Grabar las pantallas de las escenas 1, 3 y 6 para la voz de IA.
+- [ ] Generar la voz de IA con los textos de "Voz IA" y montar en orden.
+- [ ] Subtítulos y textos sobreimpresos; revisar que dure entre 8 y 12 minutos.
+- [ ] Subir con permiso de visualización y poner el enlace en `docs/informe/08-anexos.md` y en el README.

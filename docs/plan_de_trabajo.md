@@ -1,79 +1,120 @@
 # Plan de trabajo · Tema 3: Código limpio y estándares de codificación
 
-Versión del 10 de diciembre de 2026
+Curso Diseño Detallado de Software (IS040603) · UNAS · 2026-II · Unidad IV, sesiones S27 y S28.
 
-## Qué entregamos
+El repositorio ya tiene un borrador funcional (CRUD, guía de estilo, templates, casos,
+Docker e informe). El equipo **parte de ese borrador**: cada integrante es dueño de un área,
+la revisa, la adapta al caso real y la mejora, y sube sus cambios con **su propia cuenta de
+GitHub**, porque la guía evalúa el aporte individual en el historial de commits.
 
-El tema 3 pide tres productos (miniproducto, video e informe) que valen 65 de los 100 puntos; los otros 35 son profundidad de la investigación (25) y trabajo en equipo (10).
+Regla del equipo: nadie entrega texto ni código que no entienda. Cada uno debe poder explicar su
+parte en la exposición, así que la reescribe con sus palabras donde haga falta.
 
-| Producto                   | Partes que pide la guía                                                                                                                                                                                                                                           | Peso                           | Punto de partida                                                                                                             |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Miniproducto (repositorio) | Guía de estilo del equipo · templates de código por capa (presentación, negocio, datos) · CRUD que los use · README de instalación · historial de commits con el aporte de cada integrante · coherencia con los diseños de datos y GUI de las unidades anteriores | 25 %                           | Borrador listo en `agrotienda.zip` (TypeScript: React + Node/Express + SQLite): 38 pruebas y `npm run verificar` sin errores |
-| Casos de refactorización   | 2 o 3 fragmentos con malas prácticas (nombres ambiguos, duplicación, funciones largas), antes y después                                                                                                                                                           | dentro de investigación (25 %) | 3 casos listos en TypeScript, con pruebas y métricas (58 → 0 violaciones)                                                    |
-| Video tutorial             | 8 a 12 min en 5 partes: presentación, problema, enfoque, demostración, cierre · todos con voz y cámara                                                                                                                                                            | 20 %                           | Guion en `docs/guion_video.md`                                                                                               |
-| Informe                    | 9 secciones, 10 a 15 páginas, APA: carátula, introducción, marco teórico, caso, desarrollo, miniproducto, resultados, referencias, anexos                                                                                                                         | 20 %                           | Borrador completo en el documento "Informe de investigación · Tema 3" (faltan nombres, 3 capturas y enlaces)                 |
+## 1. Qué pide el tema y quién lo responde
 
-El informe debe responder las tres preguntas guía: qué estándares adoptamos y por qué, cómo verificamos que el código los cumple, y qué código refactorizamos y qué mejoró.
+| Lo que pide la guía | Dónde queda en el repo | Responsable |
+| --- | --- | --- |
+| Pregunta 1: ¿qué estándares adopta el equipo y por qué? | `GUIA_ESTILO.md` | Juan |
+| Pregunta 2: ¿cómo se verifica que el código los cumple? | Configuración de ESLint, Prettier, TypeScript, jscpd y GitHub Actions | Juan |
+| Pregunta 3: ¿qué código se refactorizó y qué mejoró? | `casos_refactorizacion/` | Lourdes |
+| Investigar nomenclatura, estructura, comentarios, estándares, DRY, KISS, YAGNI y refactorización continua | `docs/informe/02-marco-teorico.md` | Lourdes |
+| Templates de código para presentación, negocio y datos | `plantillas/` | Nicole (negocio y datos) y Nicol (presentación) |
+| CRUD que use los templates y cumpla la guía | `backend/` y `frontend/` | Nicole (backend) y Nicol (frontend) |
+| Repositorio, Docker, integración y README | raíz del repo | Leandro |
+| Informe de investigación (10 a 15 páginas, APA) | `docs/informe/` | Todos, integra Leandro |
+| Video tutorial (8 a 12 min) | `docs/guion_video.md` | Leandro, al final |
 
-**Importante:** el borrador no tiene historial de Git a propósito. Cada integrante sube su propia parte con sus commits, porque la guía evalúa el aporte individual en el historial.
+## 2. Roles
 
-## Roles
+| Integrante | Área | Código | Informe | Video |
+| --- | --- | --- | --- | --- |
+| **Dávila Isidro, Cristopher Leandro** (coordinador) | Infraestructura e integración | Docker, GitHub Actions, README, `CONTRIBUTING.md`, división del informe | 0. Carátula · 1. Introducción · 6. Resultados y conclusiones · 8. Anexos · integración, PDF y normas CIUNAS | Produce el video con IA a partir del guion |
+| **Lopez González, Lourdes Xiomara** | Investigación y refactorización | `casos_refactorizacion/`: revisar y adaptar los 3 casos, sus pruebas y las métricas | 2. Marco teórico · 4.3 Casos analizados | Revisa que el guion explique bien los casos |
+| **Guevara Cuchilla, Juan Alfredo** | Estándares y verificación | Revisar y ajustar `GUIA_ESTILO.md`, `eslint.config.js`, `.prettierrc.json`, `.jscpd.json` y `npm run verificar` | 4.1 Estándares adoptados · 4.2 Cómo se verifica | Revisa la parte del guion sobre la guía |
+| **Diaz Guzman, Nicole Geraldine** | Backend: negocio, datos y API | Adaptar `backend/` al caso real y al modelo de datos, y los templates de negocio, datos y API | 3. Caso de negocio · 5.1 Diseño y diagrama de capas | Graba la demo del backend |
+| **Vasquez Serafin, Nicol Angely** | Frontend: presentación | Adaptar `frontend/` al prototipo GUI y el template de presentación | 5.2 Pruebas · 5.3 Capturas de pantalla | Graba la demo de la app |
 
-Cada integrante es dueño de un área de punta a punta: su código y sus commits, su sección del informe y su parte del video. Así el aporte de cada uno se ve en los tres productos.
+Cada uno agrega a `docs/informe/07-referencias.md` las fuentes que usó.
 
-| Integrante                                      | Área                                     | En el repositorio                                                                                                     | En el informe                                                                        | En el video                                                     |
-| ----------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| Dávila Isidro, Cristopher Leandro (coordinador) | Guía de estilo y verificación            | `GUIA_ESTILO.md`, `eslint.config.js`, `.prettierrc.json`, `.jscpd.json`, `package.json`, integración continua, README | 1. Introducción · 4.1 Estándares · 4.2 Verificación · integrar y revisar formato APA | 1. Presentación (1 min)                                         |
-| Lopez González, Lourdes Xiomara                 | Investigación y casos de refactorización | `casos_refactorizacion/`, `scripts/medirCasos.mjs`                                                                    | 2. Marco teórico · 4.3 Casos antes y después                                         | 2. Problema (2 min)                                             |
-| Guevara Cuchilla, Juan Alfredo                  | Negocio y API (backend)                  | `backend/src/negocio/`, `backend/src/api/`, `negocio.plantilla.ts`, `api.plantilla.ts`, pruebas del backend           | 3. Caso de negocio · 5.2 Pruebas                                                     | 3. Enfoque (3 min, con Leandro)                                 |
-| Diaz Guzman, Nicole Geraldine                   | Capa de datos (backend)                  | `backend/src/datos/`, `datos.plantilla.ts`; alinear la tabla con el modelo de datos de las unidades anteriores        | 5.1 Diseño y diagrama de capas · 7. Referencias                                      | 4. Demostración: código (1,5 min)                               |
-| Vasquez Serafin, Nicol Angely                   | Capa de presentación (React)             | `frontend/src/`, `presentacion.plantilla.tsx`, pruebas del frontend; alinear las pantallas con el prototipo GUI       | 5.3 Capturas · 6. Resultados y conclusiones · 8. Anexos                              | 4. Demostración: app en ejecución (1,5 min) · edición del video |
+## 3. Tareas en orden
 
-La revisión de código es cruzada: cada cambio lo aprueba otro integrante con la lista de revisión de la guía (sección 9). Propuesta de parejas: Leandro revisa a Lourdes, Lourdes a Juan, Juan a Nicole, Nicole a Nicol y Nicol a Leandro. El cierre del video (1 min) lo hacen los cinco, una lección aprendida cada uno.
+El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
-## Tareas
+### Fase 0 · Arranque
 
-18 tareas en 5 fases; cada una tiene un solo responsable y dice de qué tarea depende para que nadie quede esperando sin saberlo.
+- [ ] **T01 · Todos (reunión):** confirmar el caso de negocio asignado y reunir el modelo de datos y los prototipos GUI de las unidades anteriores en `docs/disenos-previos/`.
+- [ ] **T02 · Todos:** clonar el repo, instalar Docker Desktop y comprobar que `docker compose up --build` y `docker compose run --rm calidad` funcionan en su PC.
+- [ ] **T03 · Leandro:** escribir `CONTRIBUTING.md` con el flujo de ramas, el formato de commits y la revisión cruzada; proteger `main` para que todo entre por pull request.
+- [ ] **T04 · Leandro:** dividir `docs/informe.md` en un archivo por sección dentro de `docs/informe/` (`00-caratula.md` … `08-anexos.md`), para que cada uno edite el suyo sin conflictos.
 
-| #   | Tarea                                                                                                                                                           | Responsable     | Depende de  | Fase               | Estado    |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ----------- | ------------------ | --------- |
-| 1   | Confirmar el caso de negocio asignado; si no es AgroTienda, decidir cómo adaptar el borrador (la tecnología ya está decidida: TypeScript, React, Node y Docker) | Todos (reunión) | —           | F0 Acuerdos        | Pendiente |
-| 2   | Crear el repositorio en GitHub, agregar a los 5 y subir la estructura base y el README                                                                          | Leandro Dávila  | 1           | F0 Acuerdos        | Pendiente |
-| 3   | Leer y fichar fuentes: Martin (2009), documentación de ESLint, TypeScript y React, Fowler (2018), ISO/IEC 25010                                                 | Lourdes Lopez   | 1           | F1 Investigación   | Pendiente |
-| 4   | Revisar la guía de estilo con el equipo y aprobar las reglas y sus límites                                                                                      | Leandro Dávila  | 1           | F1 Investigación   | Pendiente |
-| 5   | Subir `eslint.config.js`, `npm run verificar` y la integración continua                                                                                         | Leandro Dávila  | 2, 4        | F2 Construcción    | Pendiente |
-| 6   | Capas de negocio y API del backend, sus templates y sus pruebas                                                                                                 | Juan Guevara    | 2, 4        | F2 Construcción    | Pendiente |
-| 7   | Capa de datos y su template, alineada con el modelo de datos de unidades anteriores                                                                             | Nicole Diaz     | 6           | F2 Construcción    | Pendiente |
-| 8   | Frontend en React y su template, alineada con el prototipo GUI                                                                                                  | Nicol Vasquez   | 6           | F2 Construcción    | Pendiente |
-| 9   | Casos de refactorización con código del propio caso, pruebas y métricas                                                                                         | Lourdes Lopez   | 3, 5        | F2 Construcción    | Pendiente |
-| 10  | Revisión cruzada de código y `verificar.sh` en verde en `main`                                                                                                  | Todos           | 5 a 9       | F2 Construcción    | Pendiente |
-| 11  | Informe: introducción, 4.1 y 4.2                                                                                                                                | Leandro Dávila  | 4, 5        | F3 Informe y video | Pendiente |
-| 12  | Informe: marco teórico y 4.3                                                                                                                                    | Lourdes Lopez   | 3, 9        | F3 Informe y video | Pendiente |
-| 13  | Informe: caso de negocio y 5.2                                                                                                                                  | Juan Guevara    | 6           | F3 Informe y video | Pendiente |
-| 14  | Informe: 5.1 diseño y referencias APA                                                                                                                           | Nicole Diaz     | 7           | F3 Informe y video | Pendiente |
-| 15  | Informe: capturas, resultados y conclusiones, anexos                                                                                                            | Nicol Vasquez   | 10          | F3 Informe y video | Pendiente |
-| 16  | Grabar el video según el guion, cada uno su parte                                                                                                               | Todos           | 10          | F3 Informe y video | Pendiente |
-| 17  | Editar el video (8 a 12 min) y subirlo con permiso de visualización                                                                                             | Nicol Vasquez   | 16          | F4 Cierre          | Pendiente |
-| 18  | Integrar el informe, revisar APA y 10 a 15 páginas, poner enlaces y entregar                                                                                    | Leandro Dávila  | 11 a 15, 17 | F4 Cierre          | Pendiente |
+### Fase 1 · Investigación y guía de estilo
 
-## Fases y acuerdos
+- [ ] **T05 · Lourdes:** profundizar el marco teórico (nomenclatura, estructura de funciones, comentarios, estándares, DRY, KISS, YAGNI y refactorización continua) con citas de Martin (2009), Fowler (2018) y otras fuentes; reescribirlo con sus palabras en `02-marco-teorico.md`.
+- [ ] **T06 · Juan:** revisar `GUIA_ESTILO.md` con el equipo: confirmar o ajustar cada regla y sus límites, y agregar las que falten (por ejemplo, convenciones de React).
+- [ ] **T07 · Todos:** aprobar la guía en su pull request.
+- [ ] **T08 · Juan:** ajustar `eslint.config.js`, Prettier y jscpd a la guía aprobada, y comprobar que GitHub Actions corre la verificación en cada push.
 
-Las fases van en orden y la fecha de entrega aún no está definida; al conocerla se reparte el tiempo con esta proporción.
+### Fase 2 · Adaptar el CRUD al caso real
 
-1. **F0 Acuerdos (10 % del tiempo):** caso de negocio, lenguaje y repositorio creado.
-2. **F1 Investigación (20 %):** fuentes fichadas y guía de estilo aprobada por los cinco.
-3. **F2 Construcción (35 %):** cada capa subida por su responsable, casos refactorizados y `verificar.sh` en verde.
-4. **F3 Informe y video (25 %):** cada uno redacta su sección y graba su parte.
-5. **F4 Cierre (10 %):** video editado, informe integrado y entrega.
+- [ ] **T09 · Nicole:** adaptar la entidad, las reglas de validación y el servicio al caso de negocio real y al modelo de datos de las unidades anteriores (si el caso no es AgroTienda, reemplazar `Producto`).
+- [ ] **T10 · Nicole:** adaptar la tabla SQLite y el repositorio al modelo de datos; revisar la API y sus pruebas.
+- [ ] **T11 · Nicole:** actualizar los templates de negocio, datos y API en `plantillas/` para que coincidan con el código adaptado.
+- [ ] **T12 · Nicol:** adaptar las pantallas de React al prototipo GUI (campos, textos, colores y orden), y actualizar sus pruebas.
+- [ ] **T13 · Nicol:** actualizar el template de presentación en `plantillas/`.
+- [ ] **T14 · Todos:** cada uno agrega al menos una prueba nueva en su área.
 
-**Acuerdos del equipo**
+### Fase 3 · Refactorización y medición
 
-- Cada integrante hace commits con su propia cuenta de GitHub y mensajes que citan la regla aplicada, por ejemplo `refactor: extrae validar_movimiento (R-D01)`.
-- Nadie sube directo a `main`: se trabaja en una rama y otro integrante revisa antes de unir.
-- El estado de cada tarea se actualiza en la tabla de arriba.
+- [ ] **T15 · Lourdes:** revisar los 3 casos de `casos_refactorizacion/`: adaptarlos a procesos del caso real o reemplazar alguno por un fragmento real que el linter haya rechazado durante la fase 2.
+- [ ] **T16 · Lourdes:** mantener primero la prueba que compara antes y después, y luego refactorizar; volver a medir con `npm run medir-casos` y `npm run duplicados-caso2`.
+- [ ] **T17 · Todos:** `docker compose run --rm calidad` en verde en `main`.
 
-**Preguntas abiertas**
+### Fase 4 · Informe (cada uno su archivo en `docs/informe/`)
 
-- ¿Cuál es la fecha de entrega?
-- ¿Cuál es el caso de negocio asignado y en qué lenguaje lo trabajó el equipo en las unidades anteriores?
-- Los roles se asignaron en el orden de la lista de integrantes; pueden intercambiarlos si alguien prefiere otra área.
+- [ ] **T18 · Nicole:** `03-caso-de-negocio.md` y la sección 5.1 de `05-miniproducto.md` (diseño y diagrama de capas en Mermaid).
+- [ ] **T19 · Juan:** secciones 4.1 y 4.2 de `04-desarrollo.md` (preguntas guía 1 y 2).
+- [ ] **T20 · Lourdes:** sección 4.3 de `04-desarrollo.md` (pregunta guía 3, con código antes y después y la tabla de métricas).
+- [ ] **T21 · Nicol:** secciones 5.2 y 5.3 de `05-miniproducto.md` y las capturas en `docs/capturas/` (incluidas la verificación en verde y GitHub Actions).
+- [ ] **T22 · Leandro:** `00-caratula.md`, `01-introduccion.md`, `06-resultados-y-conclusiones.md` (con una lección aprendida de cada integrante) y `08-anexos.md`.
+- [ ] **T23 · Todos:** agregar sus fuentes a `07-referencias.md`.
+
+### Fase 5 · Cierre (cuando todo lo anterior esté terminado)
+
+- [ ] **T24 · Leandro (con Claude):** revisar la redacción con las normas CIUNAS y crear el script que genera `informe.pdf` desde `docs/informe/` dentro de Docker.
+- [ ] **T25 · Leandro:** producir el video con IA a partir de `docs/guion_video.md` y subirlo con permiso de visualización.
+- [ ] **T26 · Leandro:** poner los enlaces del repo y del video en los anexos, generar el PDF final y entregar.
+
+## 4. Estructura del repositorio
+
+```
+clean-code/
+├─ backend/                 Nicole: negocio, datos y API (Node + Express + TypeScript)
+├─ frontend/                Nicol: presentación (React + TypeScript)
+├─ plantillas/              Nicole y Nicol: un template por capa
+├─ casos_refactorizacion/   Lourdes: 3 casos antes y después
+├─ docs/
+│  ├─ informe/              una sección por archivo (00-caratula.md … 08-anexos.md), T04
+│  ├─ capturas/             Nicol
+│  ├─ disenos-previos/      todos (T01)
+│  ├─ guion_video.md        guion para el video con IA
+│  └─ plan_de_trabajo.md    este archivo
+├─ GUIA_ESTILO.md           Juan
+├─ eslint.config.js …       Juan
+├─ Dockerfile, compose.yaml Leandro
+└─ README.md, CONTRIBUTING.md  Leandro
+```
+
+## 5. Cómo trabajamos
+
+1. Antes de empezar una tarea: `git pull`, y luego `git switch -c <tipo>/<tarea>`, por ejemplo `feat/capa-datos`.
+2. Commits pequeños en español e imperativo, con el tipo delante: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `build` o `ci`. Si aplica una regla de la guía, se cita: `refactor: extrae validarMovimiento (R-D01)`.
+3. Antes de subir: `docker compose run --rm calidad` debe pasar.
+4. Pull request a `main`; lo aprueba otro integrante (Leandro → Lourdes → Juan → Nicole → Nicol → Leandro).
+5. Nadie sube el trabajo de otro: cada commit lo hace su autor con su propia cuenta.
+6. El borrador inicial lo subió Leandro; por eso es importante que los demás tengan commits
+   propios y visibles en su área.
+
+## 6. Pendientes
+
+- Caso de negocio asignado por el docente (T01).
+- Fecha de entrega.
