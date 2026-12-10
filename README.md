@@ -6,6 +6,16 @@ agropecuaria con un backend en **Node.js + Express** y un frontend en **React**,
 ambos en **TypeScript**, siguiendo la [guía de estilo del equipo](GUIA_ESTILO.md)
 y usando los [templates de código por capa](plantillas/README.md).
 
+## Documentación del trabajo
+
+| Documento                                   | Contenido                                                |
+| ------------------------------------------- | -------------------------------------------------------- |
+| [Informe de investigación](docs/informe.md) | Las 9 secciones que pide la guía del curso               |
+| [Guion del video](docs/guion_video.md)      | Texto de cada integrante, tiempos y acciones en pantalla |
+| [Plan de trabajo](docs/plan_de_trabajo.md)  | Roles, 18 tareas y fases del equipo                      |
+| [Guía de estilo](GUIA_ESTILO.md)            | Las 31 reglas del equipo y cómo se verifican             |
+| [Capturas](docs/capturas/)                  | Pantallas de la aplicación para el informe               |
+
 ## Requisitos
 
 - Node.js 22.13 o superior (se recomienda Node 24 LTS). Usa el módulo `node:sqlite`
