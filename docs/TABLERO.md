@@ -39,7 +39,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ✅     | T01 · Reunión: leer este tablero, confirmar el caso del gimnasio con el docente | Todos   |
 | ✅     | T02 · Clonar el repo, instalar Docker Desktop y levantar el proyecto            | Todos   |
 | ✅     | T03 · `CONTRIBUTING.md` (ramas, commits, revisión)                              | Leandro |
-| ⬜     | T04 · Dividir el informe en `docs/informe/00-…08-` (un archivo por sección)     | Leandro |
+| ✅     | T04 · Dividir el informe en `docs/informe/00-…08-` (un archivo por sección)     | Leandro |
 
 ### 1 · Proyecto (código)
 
