@@ -86,7 +86,7 @@ qué herramienta la controla; "Revisión" significa que la controla un compañer
 
 1. **En el editor:** las extensiones de ESLint y Prettier de VS Code marcan y corrigen al guardar.
 2. **Antes de cada commit:** `npm run verificar` ejecuta, en orden: Prettier, ESLint, el compilador de TypeScript, jscpd y Vitest.
-3. **En cada push:** GitHub Actions (`.github/workflows/calidad.yml`) repite la verificación y bloquea el merge si falla.
+3. **En cada push:** GitHub Actions (`.github/workflows/calidad.yml`) repite la verificación y marca en rojo el pull request si falla; por acuerdo del equipo, no se une hasta que esté en verde.
 4. **En la revisión de código:** un compañero revisa las reglas marcadas "Revisión" con la lista de la sección 9.
 
 | Herramienta | Qué detecta                                                                               | Qué no detecta                                    |
