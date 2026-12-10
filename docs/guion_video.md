@@ -20,18 +20,18 @@
 
 ## Resumen de escenas
 
-| #   | Parte de la guía          | Tiempo      | Voz              | Qué se ve                                          |
-| --- | ------------------------- | ----------- | ---------------- | -------------------------------------------------- |
-| 1   | Presentación              | 0:00 – 0:45 | IA               | Portada animada y README                           |
-| 2   | Presentación              | 0:45 – 1:30 | 🎤 Los cinco     | Cada integrante se presenta (5 s c/u) y su área    |
-| 3   | Problema                  | 1:30 – 2:30 | IA               | Los tres `antes.ts`                                |
-| 4   | Problema                  | 2:30 – 3:15 | 🎤 Lourdes       | `npm run medir-casos` con 58 violaciones           |
-| 5   | Enfoque · estándares      | 3:15 – 4:15 | 🎤 Juan          | `GUIA_ESTILO.md` y `eslint.config.js`              |
-| 6   | Enfoque · refactorización | 4:15 – 5:30 | IA + 🎤 Lourdes  | `antes.ts` vs `despues.ts` y la prueba             |
-| 7   | Demostración · capas      | 5:30 – 6:45 | 🎤 Nicole        | Backend por capas y templates                      |
-| 8   | Demostración · app        | 6:45 – 8:00 | 🎤 Nicol         | App en el navegador: crear, error, alerta          |
-| 9   | Demostración · verificar  | 8:00 – 9:00 | 🎤 Leandro       | Docker, `calidad` en verde y GitHub Actions        |
-| 10  | Cierre                    | 9:00 – 10:00 | IA + 🎤 Los cinco | Lecciones y despedida                             |
+| #   | Parte de la guía          | Tiempo       | Voz               | Qué se ve                                       |
+| --- | ------------------------- | ------------ | ----------------- | ----------------------------------------------- |
+| 1   | Presentación              | 0:00 – 0:45  | IA                | Portada animada y README                        |
+| 2   | Presentación              | 0:45 – 1:30  | 🎤 Los cinco      | Cada integrante se presenta (5 s c/u) y su área |
+| 3   | Problema                  | 1:30 – 2:30  | IA                | Los tres `antes.ts`                             |
+| 4   | Problema                  | 2:30 – 3:15  | 🎤 Lourdes        | `npm run medir-casos` con 58 violaciones        |
+| 5   | Enfoque · estándares      | 3:15 – 4:15  | 🎤 Juan           | `GUIA_ESTILO.md` y `eslint.config.js`           |
+| 6   | Enfoque · refactorización | 4:15 – 5:30  | IA + 🎤 Lourdes   | `antes.ts` vs `despues.ts` y la prueba          |
+| 7   | Demostración · capas      | 5:30 – 6:45  | 🎤 Nicole         | Backend por capas y templates                   |
+| 8   | Demostración · app        | 6:45 – 8:00  | 🎤 Nicol          | App en el navegador: crear, error, alerta       |
+| 9   | Demostración · verificar  | 8:00 – 9:00  | 🎤 Leandro        | Docker, `calidad` en verde y GitHub Actions     |
+| 10  | Cierre                    | 9:00 – 10:00 | IA + 🎤 Los cinco | Lecciones y despedida                           |
 
 ---
 
@@ -44,7 +44,7 @@
 > de ordenar y de comentar el código. Con el tiempo, ese sistema se vuelve difícil de leer y
 > de cambiar. En este video mostramos cómo nuestro equipo adoptó un estándar de codificación,
 > cómo lo verificamos de forma automática y qué mejoró al refactorizar código con malas
-> prácticas, usando como caso AgroTienda, una tienda agropecuaria.
+> prácticas, usando como caso FitSelva Gym, un gimnasio de Tingo María.
 
 ## Escena 2 · El equipo (0:45 – 1:30) · 🎤 Los cinco
 
@@ -65,7 +65,7 @@ resaltando las líneas problemáticas.
 
 > Partimos de tres fragmentos con malas prácticas muy comunes. En el primero, una función
 > llamada `calc` recibe parámetros `l`, `d` y `t`: nadie sabe qué calcula sin leerla entera.
-> En el segundo, la misma validación está copiada en la venta y en la entrada de mercadería;
+> En el segundo, la misma validación está copiada en tres funciones que manejan las clases grupales de cada socio;
 > si cambia una regla, hay que acordarse de cambiarla en dos lugares. En el tercero, una sola
 > función valida, calcula, arma una consulta SQL concatenando texto y guarda en la base de
 > datos. Hace demasiadas cosas, y además es vulnerable a inyección SQL.
@@ -78,7 +78,7 @@ la columna "antes".
 
 > No queríamos decir "este código es feo" sin pruebas. Por eso medimos. Este script pasa
 > el linter de nuestra guía sobre cada caso: antes de refactorizar hay 58 violaciones en
-> total, una función de 34 líneas y 16 líneas duplicadas en el segundo caso. Estos números son nuestro punto
+> total, una función de 34 líneas y 13 líneas duplicadas en el segundo caso. Estos números son nuestro punto
 > de partida.
 
 ## Escena 5 · Los estándares que adoptamos (3:15 – 4:15) · 🎤 Juan
@@ -104,7 +104,7 @@ para los tres casos; luego `casos.test.ts` en verde.
 
 > Refactorizar es cambiar la estructura del código sin cambiar lo que hace. `calc` se dividió en
 > `calcularSubtotal`, `aplicarDescuento` y `calcularTotalConIgv`, con nombres que se explican solos. La validación
-> duplicada quedó en una sola función, `validarMovimiento`, que usan la venta y la entrada.
+> duplicada quedó en una sola función, `validarMovimiento`, que usan la asistencia y la compra de clases.
 > Y la función larga se dividió en pasos pequeños, con una consulta SQL parametrizada.
 
 **🎤 Lourdes (pantalla con las pruebas):**
@@ -115,11 +115,11 @@ para los tres casos; luego `casos.test.ts` en verde.
 
 ## Escena 7 · Arquitectura y templates (5:30 – 6:45) · 🎤 Nicole
 
-**En pantalla:** árbol de `backend/src` (negocio, datos, api), `servicioProducto.ts`,
-`repositorioProducto.ts` y la carpeta `plantillas/`.
+**En pantalla:** árbol de `backend/src` (negocio, datos, api), `servicioSocio.ts`,
+`repositorioSocio.ts` y la carpeta `plantillas/`.
 **Texto sobreimpreso:** "Presentación · Negocio · Datos"
 
-> El backend está separado en capas. La capa de negocio tiene las reglas de AgroTienda y no
+> El backend está separado en capas. La capa de negocio tiene las reglas del gimnasio y no
 > sabe nada de Express ni de SQLite. La capa de datos solo guarda y lee, siempre con consultas
 > parametrizadas. Y la API solo traduce peticiones HTTP. Para que todo el equipo escriba igual,
 > creamos templates por capa en `plantillas/`: quien agrega una entidad nueva copia el
@@ -127,14 +127,14 @@ para los tres casos; luego `casos.test.ts` en verde.
 
 ## Escena 8 · La aplicación funcionando (6:45 – 8:00) · 🎤 Nicol
 
-**En pantalla:** navegador en http://localhost:5173: registrar un producto válido, intentar uno
-con precio negativo (aparece el mensaje de error) y ver la alerta de reposición.
-**Texto sobreimpreso:** "CRUD de productos hecho con los templates"
+**En pantalla:** navegador en http://localhost:5173: registrar un socio válido, intentar uno
+con DNI de 3 dígitos y 12 años (aparecen los mensajes de error) y ver la alerta de membresías por renovar.
+**Texto sobreimpreso:** "CRUD de socios hecho con los templates"
 
-> Esta es la interfaz en React. Registro un producto y aparece en la lista. Si ingreso un
-> precio negativo, el sistema lo rechaza con un mensaje claro: esa regla vive en la capa de
-> negocio, no en la pantalla. Cuando un producto tiene poco stock, aparece la alerta de
-> reposición. Los componentes son pequeños y el acceso a la API está solo en la carpeta de
+> Esta es la interfaz en React. Registro a un socio con su plan y el sistema calcula solo la
+> fecha de vencimiento. Si ingreso un DNI incompleto o una edad menor a 14 años, el sistema lo
+> rechaza con un mensaje claro: esa regla vive en la capa de negocio, no en la pantalla. Cuando
+> una membresía vence en una semana o menos, aparece la alerta de renovación. Los componentes son pequeños y el acceso a la API está solo en la carpeta de
 > servicios, como pide la guía.
 
 ## Escena 9 · Verificación automática (8:00 – 9:00) · 🎤 Leandro

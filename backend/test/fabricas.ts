@@ -1,13 +1,13 @@
-import { type DatosProducto, type Producto, crearProducto } from '../src/negocio/producto.ts';
+import { type DatosSocio, type Socio, crearSocio } from '../src/negocio/socio.ts';
 
-export const DATOS_VALIDOS: DatosProducto = {
-  codigo: 'SEM-001',
-  nombre: 'Semilla de maíz amarillo',
-  categoria: 'semillas',
-  precioUnitario: 12.5,
-  stock: 40,
+export const DATOS_VALIDOS: DatosSocio = {
+  dni: '71234567',
+  nombre: 'Ana Torres Ríos',
+  edad: 22,
+  plan: 'mensual',
+  fechaInicio: '2026-12-01',
 };
 
-export function crearProductoDePrueba(cambios: Partial<DatosProducto> = {}): Producto {
-  return crearProducto({ ...DATOS_VALIDOS, ...cambios });
+export function crearSocioDePrueba(cambios: Partial<DatosSocio> = {}): Socio {
+  return crearSocio({ ...DATOS_VALIDOS, ...cambios });
 }

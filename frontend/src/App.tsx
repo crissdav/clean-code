@@ -1,21 +1,21 @@
-/** Pantalla principal: coordina la tabla, el formulario y la alerta de reposición. */
+/** Pantalla principal: coordina la tabla, el formulario y la alerta de renovación. */
 import { useState } from 'react';
 
-import { AlertaReposicion } from './componentes/AlertaReposicion.tsx';
-import { FormularioProducto } from './componentes/FormularioProducto.tsx';
-import { TablaProductos } from './componentes/TablaProductos.tsx';
-import { useProductos } from './servicios/useProductos.ts';
-import type { Producto } from './tipos/producto.ts';
+import { AlertaRenovacion } from './componentes/AlertaRenovacion.tsx';
+import { FormularioSocio } from './componentes/FormularioSocio.tsx';
+import { TablaSocios } from './componentes/TablaSocios.tsx';
+import { useSocios } from './servicios/useSocios.ts';
+import type { DatosDeSocio, Socio } from './tipos/socio.ts';
 
-type Edicion = { modo: 'cerrado' } | { modo: 'nuevo' } | { modo: 'editar'; producto: Producto };
+type Edicion = { modo: 'cerrado' } | { modo: 'nuevo' } | { modo: 'editar'; socio: Socio };
 
-/** Componente raíz de AgroTienda. */
+/** Componente raíz de FitSelva Gym. */
 export function App() {
-  const { productos, porReponer, error, guardar, eliminar } = useProductos();
+  const { socios, porRenovar, error, guardar, eliminar } = useSocios();
   const [edicion, setEdicion] = useState<Edicion>({ modo: 'cerrado' });
 
-  const alGuardar = async (producto: Producto) => {
-    const guardado = await guardar(producto, edicion.modo === 'nuevo');
+  const alGuardar = async (socio: DatosDeSocio) => {
+    const guardado = await guardar(socio, edicion.modo === 'nuevo');
     if (guardado) {
       setEdicion({ modo: 'cerrado' });
     }
@@ -23,21 +23,21 @@ export function App() {
 
   return (
     <main>
-      <h1>AgroTienda · Gestión de productos</h1>
+      <h1>FitSelva Gym · Socios y membresías</h1>
       {error && <p className="error">{error}</p>}
-      <AlertaReposicion productos={porReponer} />
+      <AlertaRenovacion socios={porRenovar} />
       {edicion.modo === 'cerrado' ? (
-        <button onClick={() => setEdicion({ modo: 'nuevo' })}>+ Registrar producto</button>
+        <button onClick={() => setEdicion({ modo: 'nuevo' })}>+ Registrar socio</button>
       ) : (
-        <FormularioProducto
-          productoInicial={edicion.modo === 'editar' ? edicion.producto : undefined}
+        <FormularioSocio
+          socioInicial={edicion.modo === 'editar' ? edicion.socio : undefined}
           alGuardar={alGuardar}
           alCancelar={() => setEdicion({ modo: 'cerrado' })}
         />
       )}
-      <TablaProductos
-        productos={productos}
-        alEditar={(producto) => setEdicion({ modo: 'editar', producto })}
+      <TablaSocios
+        socios={socios}
+        alEditar={(socio) => setEdicion({ modo: 'editar', socio })}
         alEliminar={eliminar}
       />
     </main>

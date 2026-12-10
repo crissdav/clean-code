@@ -1,4 +1,4 @@
-// Caso 1 (antes): nombres ambiguos y números mágicos.
+// Caso 1 (antes): nombres ambiguos y números mágicos al cobrar membresías y servicios.
 export function calc(l: any[], d: number, t: number) {
   var x = 0;
   for (var i = 0; i < l.length; i++) {

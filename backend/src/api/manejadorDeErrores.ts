@@ -2,9 +2,9 @@
 import type { NextFunction, Request, Response } from 'express';
 
 import {
-  CodigoDuplicadoError,
-  ProductoInvalidoError,
-  ProductoNoEncontradoError,
+  DniDuplicadoError,
+  SocioInvalidoError,
+  SocioNoEncontradoError,
 } from '../negocio/errores.ts';
 import {
   HTTP_CONFLICTO,
@@ -14,9 +14,9 @@ import {
 } from './codigosHttp.ts';
 
 const CODIGO_HTTP_POR_ERROR = new Map<string, number>([
-  [ProductoInvalidoError.name, HTTP_SOLICITUD_INVALIDA],
-  [ProductoNoEncontradoError.name, HTTP_NO_ENCONTRADO],
-  [CodigoDuplicadoError.name, HTTP_CONFLICTO],
+  [SocioInvalidoError.name, HTTP_SOLICITUD_INVALIDA],
+  [SocioNoEncontradoError.name, HTTP_NO_ENCONTRADO],
+  [DniDuplicadoError.name, HTTP_CONFLICTO],
 ]);
 
 /** Middleware de Express que responde { error: mensaje } con el código adecuado. */

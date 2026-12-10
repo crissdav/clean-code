@@ -10,16 +10,16 @@ Versión: borrador del 10 de diciembre de 2026 · Equipo del Tema 3
 | Curso           | Diseño Detallado de Software (IS040603), ciclo VI, semestre 2026-II                                                                                                  |
 | Unidad          | IV: Diseño de aplicación, integración y calidad (sesiones S27 y S28)                                                                                                 |
 | Tema            | 3. Código limpio y estándares de codificación                                                                                                                        |
-| Caso de negocio | AgroTienda: gestión de productos de una tienda agropecuaria (supuesto, ver abajo)                                                                                    |
+| Caso de negocio | FitSelva Gym: gestión de socios y membresías de un gimnasio de Tingo María                                                                                           |
 | Integrantes     | Dávila Isidro, Cristopher Leandro · Lopez González, Lourdes Xiomara · Guevara Cuchilla, Juan Alfredo · Diaz Guzman, Nicole Geraldine · Vasquez Serafin, Nicol Angely |
 | Docente         | (completar)                                                                                                                                                          |
 | Fecha           | Tingo María, diciembre de 2026                                                                                                                                       |
 
 **Supuestos de este borrador (revisar antes de entregar):**
 
-1. **Caso de negocio.** La guía menciona "el caso de negocio asignado en el curso" sin nombrarlo. Se usó una tienda agropecuaria (AgroTienda) con un CRUD de productos. Si el curso asignó otro caso, se cambian la entidad `Producto` y los textos; la guía de estilo, los templates y los casos siguen sirviendo.
+1. **Caso de negocio.** El equipo eligió un gimnasio (FitSelva Gym, nombre ficticio) con un CRUD de socios y sus membresías. Si el curso exige el caso de las unidades anteriores, se cambian la entidad `Socio` y los textos; la guía de estilo, los templates y los casos siguen sirviendo.
 2. **Tecnología.** El equipo eligió TypeScript, con un backend en Node.js + Express y un frontend en React. La base de datos es SQLite mediante el módulo `node:sqlite` incluido en Node, para no instalar un servidor de base de datos.
-3. **Coherencia con las unidades anteriores.** No se tuvo acceso al modelo de datos ni a los prototipos GUI del equipo; la tabla `producto` y las pantallas son una propuesta mínima que se debe alinear con ellos.
+3. **Coherencia con las unidades anteriores.** No se tuvo acceso al modelo de datos ni a los prototipos GUI del equipo; la tabla `socio` y las pantallas son una propuesta mínima que se debe alinear con ellos.
 4. **Capturas y enlaces.** Hay dos capturas de la aplicación en `docs/capturas`; las demás capturas, el enlace al repositorio y el enlace al video quedan marcados para completar.
 
 ## 1. Introducción y objetivo
@@ -77,19 +77,20 @@ Refactorizar es cambiar la estructura interna del código sin cambiar su comport
 
 ## 3. Descripción del caso de negocio
 
-AgroTienda es una tienda agropecuaria de Tingo María que vende semillas, fertilizantes, herramientas y productos veterinarios, y necesita controlar su catálogo y su stock (caso supuesto; reemplazar por el caso asignado).
+FitSelva Gym es un gimnasio de Tingo María (nombre ficticio) que ofrece membresías mensuales, trimestrales, semestrales y anuales, además de clases grupales como spinning y crossfit.
 
-Hoy el registro se lleva en hojas de cálculo copiadas entre vendedores, lo que produce precios desactualizados y productos agotados sin aviso. La prueba de concepto cubre el proceso central: **gestionar productos**.
+Hoy los socios se anotan en un cuaderno y en hojas de cálculo que cada recepcionista copia a su manera. Eso produce DNI repetidos, fechas de vencimiento mal calculadas y socios que siguen entrenando con la membresía vencida sin que nadie lo note. La prueba de concepto cubre el proceso central: **gestionar socios y sus membresías**.
 
-| Requisito            | Regla del negocio                                                                                   |
-| -------------------- | --------------------------------------------------------------------------------------------------- |
-| Registrar producto   | El código es único; el nombre tiene de 1 a 80 caracteres; la categoría es una de las cuatro válidas |
-| Consultar productos  | La lista se muestra ordenada por nombre                                                             |
-| Actualizar producto  | Solo se actualiza un producto existente; el precio es mayor que cero y el stock no es negativo      |
-| Eliminar producto    | Solo se elimina un producto existente                                                               |
-| Alerta de reposición | Un producto con 5 unidades o menos aparece en la alerta de "por reponer"                            |
+| Requisito            | Regla del negocio                                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Registrar socio      | El DNI tiene 8 dígitos y es único; el nombre tiene de 1 a 80 caracteres; la edad está entre 14 y 90 años           |
+| Elegir plan          | El plan es mensual, trimestral, semestral o anual; el vencimiento se calcula solo, sumando 1, 3, 6 o 12 meses      |
+| Consultar socios     | La lista se muestra ordenada por nombre, con su fecha de inicio y de vencimiento                                   |
+| Actualizar o renovar | Solo se actualiza un socio existente; al cambiar el plan o la fecha de inicio se recalcula el vencimiento          |
+| Eliminar socio       | Solo se elimina un socio existente                                                                                 |
+| Alerta de renovación | Un socio cuya membresía vence en 7 días o menos, o que ya venció, aparece en la alerta de "membresías por renovar" |
 
-Entidad principal: `Producto` (código, nombre, categoría, precio unitario en soles, stock). Los casos de refactorización usan procesos vecinos del mismo negocio: cálculo del total de una venta con IGV, movimientos de inventario y emisión de boleta o factura.
+Entidad principal: `Socio` (DNI, nombre, edad, plan, fecha de inicio y fecha de vencimiento). Los casos de refactorización usan procesos vecinos del mismo negocio: cobro de membresías y servicios con IGV, saldo de clases grupales de cada socio e inscripción a clases con boleta o factura.
 
 ## 4. Desarrollo
 
@@ -112,7 +113,7 @@ La guía completa está en `GUIA_ESTILO.md` del repositorio. Cada regla tiene un
 **Decisiones descartadas.**
 
 - _JavaScript sin tipos:_ se descartó porque TypeScript en modo `strict` detecta al compilar errores que en JavaScript solo aparecen al ejecutar, y los tipos documentan el contrato entre capas.
-- _Un paquete compartido de tipos entre backend y frontend:_ se descartó por KISS. El tipo `Producto` se repite en el frontend con un comentario que explica por qué; para dos aplicaciones pequeñas, el paquete agrega más configuración de la que ahorra.
+- _Un paquete compartido de tipos entre backend y frontend:_ se descartó por KISS. El tipo `Socio` se repite en el frontend con un comentario que explica por qué; para dos aplicaciones pequeñas, el paquete agrega más configuración de la que ahorra.
 - _Una capa de repositorio abstracta con varias implementaciones:_ se descartó por YAGNI. Basta una `interface` que define el contrato y una implementación SQLite.
 
 ### 4.2 Cómo se verifica el cumplimiento
@@ -125,9 +126,9 @@ Un solo comando, `npm run verificar`, ejecuta cinco herramientas en orden; se us
 | ESLint + typescript-eslint | Nombres, tamaño, complejidad, documentación, `any`, números mágicos, SQL armado con texto | R-E01 = `max-statements` y `max-lines-per-function`; R-E02 = `complexity`; R-S01 = `no-restricted-syntax` sobre `prepare` y `exec` |
 | Compilador de TypeScript   | Tipos y variables sin usar                                                                | R-D03 = `noUnusedLocals`                                                                                                           |
 | jscpd                      | Bloques duplicados de 5 líneas o más                                                      | R-D01 (DRY)                                                                                                                        |
-| Vitest                     | Comportamiento: 38 pruebas                                                                | R-P01 y R-P03                                                                                                                      |
+| Vitest                     | Comportamiento: 50 pruebas                                                                | R-P01 y R-P03                                                                                                                      |
 
-**Evidencia: la herramienta corrigió al propio equipo.** El primer borrador del frontend tenía 8 errores de ESLint que nadie había notado al escribirlo. El hook de estado se llamaba `usarProductos`, y React exige que los hooks empiecen con `use` (5 errores); el formulario tenía 63 líneas; el código HTTP 204 aparecía como número mágico. Al corregirlos, ESLint detectó un problema más sutil: el hook actualizaba el estado dentro de un efecto de forma que provoca renderizados en cascada. El formulario se dividió en `FormularioProducto`, `CamposDeProducto`, `SelectorCategoria` y `Campo`, y se agregó la excepción del prefijo `use` a la regla R-N01.
+**Evidencia: la herramienta corrigió al propio equipo.** El primer borrador del frontend tenía 8 errores de ESLint que nadie había notado al escribirlo. El hook de estado se llamaba `usarProductos` (en la primera versión del caso), y React exige que los hooks empiecen con `use` (5 errores); el formulario tenía 63 líneas; el código HTTP 204 aparecía como número mágico. Al corregirlos, ESLint detectó un problema más sutil: el hook actualizaba el estado dentro de un efecto de forma que provoca renderizados en cascada. El formulario se dividió en componentes pequeños (hoy `FormularioSocio`, `CamposDeSocio`, `SelectorPlan` y `Campo`), y se agregó la excepción del prefijo `use` a la regla R-N01.
 
 **Límites de cada herramienta.** ESLint no detecta un nombre válido pero poco expresivo ni código duplicado. En el caso 2, ESLint marcó 16 violaciones pero ninguna sobre la duplicación; jscpd, en cambio, encontró 3 bloques clonados con 29 líneas repetidas. Por eso la guía combina varias herramientas y mantiene la revisión humana.
 
@@ -138,14 +139,14 @@ Los tres fragmentos están en `casos_refactorizacion/`. Para cada uno se escribi
 | Caso                | Violaciones ESLint antes → después | Función más larga (líneas) | Líneas duplicadas |
 | ------------------- | ---------------------------------- | -------------------------- | ----------------- |
 | 1. Nombres ambiguos | 18 → 0                             | 10 → 8                     | 0 → 0             |
-| 2. Duplicación      | 16 → 0                             | 17 → 8                     | 16 → 2            |
-| 3. Función larga    | 24 → 0                             | 34 → 15                    | 5 → 2             |
+| 2. Duplicación      | 16 → 0                             | 17 → 8                     | 13 → 2            |
+| 3. Función larga    | 24 → 0                             | 34 → 15                    | 5 → 3             |
 
 Fuente: `npm run medir-casos`. Las reglas más violadas antes fueron números mágicos (13), `console.log` (10), nombres de una letra (9), `==` en lugar de `===` (8) y `any` (6). Las 2 líneas repetidas que quedan en el caso 2 son las llamadas a `validarMovimiento`, que es justamente la lógica extraída.
 
 #### Caso 1: nombres ambiguos y números mágicos
 
-Antes, la función que calcula el total de una venta no dice qué recibe ni qué significa cada número:
+Antes, la función que calcula el total a cobrar a un socio (membresía y servicios) no dice qué recibe ni qué significa cada número:
 
 ```typescript
 export function calc(l: any[], d: number, t: number) {
@@ -171,9 +172,9 @@ export enum TipoDeDescuento {
   MontoFijo = 2,
 }
 
-/** Calcula el total a cobrar: subtotal, menos descuento, más IGV. */
+/** Calcula el total a cobrar al socio: subtotal, menos descuento, más IGV. */
 export function calcularTotalConIgv(
-  lineas: LineaDeVenta[],
+  lineas: LineaDeCobro[],
   descuento: number,
   tipo: TipoDeDescuento,
 ): number {
@@ -182,46 +183,46 @@ export function calcularTotalConIgv(
 }
 ```
 
-Qué mejoró: si la tasa del IGV cambia, se edita una sola constante; `any` se reemplazó por el tipo `LineaDeVenta`, así que el compilador rechaza una línea mal formada (R-N04, R-N05, R-E05).
+Qué mejoró: si la tasa del IGV cambia, se edita una sola constante; `any` se reemplazó por el tipo `LineaDeCobro` (servicio, precio mensual y meses), así que el compilador rechaza una línea mal formada (R-N04, R-N05, R-E05).
 
 #### Caso 2: lógica duplicada
 
-Antes, `registrarVenta`, `registrarCompra` y `registrarDevolucion` copiaban las mismas validaciones; compra y devolución eran idénticas. Los errores se informaban con `console.log` y `return false`:
+Antes, `registrarAsistencia`, `registrarCompraDePaquete` y `registrarBonificacion` (que manejan el saldo de clases grupales de cada socio) copiaban las mismas validaciones; la compra de paquete y la bonificación eran idénticas. Los errores se informaban con `console.log` y `return false`:
 
 ```typescript
-export function registrarCompra(inventario: any, codigo: string, cantidad: number) {
-  if (inventario[codigo] === undefined) {
-    console.log('Error: producto no existe');
+export function registrarCompraDePaquete(saldos: any, dni: string, clases: number) {
+  if (saldos[dni] === undefined) {
+    console.log('Error: socio no existe');
     return false;
   }
-  if (cantidad <= 0) {
+  if (clases <= 0) {
     console.log('Error: cantidad invalida');
     return false;
   }
-  inventario[codigo] = inventario[codigo] + cantidad;
-  console.log('Movimiento registrado: ' + codigo + ' ' + cantidad);
+  saldos[dni] = saldos[dni] + clases;
+  console.log('Movimiento registrado: ' + dni + ' ' + clases);
   return true;
 }
-// registrarVenta y registrarDevolucion repiten las mismas líneas
+// registrarAsistencia y registrarBonificacion repiten las mismas líneas
 ```
 
-Después, la validación vive en un solo lugar y compra y devolución se unen en `registrarEntrada`:
+Después, la validación vive en un solo lugar, y la compra de paquete y la bonificación se unen en `registrarIngresoDeClases`:
 
 ```typescript
-/** Verifica que el producto exista y que la cantidad sea positiva. */
-export function validarMovimiento(inventario: Inventario, codigo: string, cantidad: number) {
-  if (!(codigo in inventario)) {
-    throw new MovimientoInvalidoError(`El producto ${codigo} no existe`);
+/** Verifica que el socio exista y que la cantidad de clases sea positiva. */
+export function validarMovimiento(saldos: SaldoDeClases, dni: string, clases: number) {
+  if (!(dni in saldos)) {
+    throw new MovimientoInvalidoError(`El socio ${dni} no existe`);
   }
-  if (cantidad <= 0) {
-    throw new MovimientoInvalidoError('La cantidad debe ser mayor que cero');
+  if (clases <= 0) {
+    throw new MovimientoInvalidoError('La cantidad de clases debe ser mayor que cero');
   }
 }
 
-/** Suma al stock las unidades compradas o devueltas por un cliente. */
-export function registrarEntrada(inventario: Inventario, codigo: string, cantidad: number) {
-  validarMovimiento(inventario, codigo, cantidad);
-  inventario[codigo]! += cantidad;
+/** Suma al saldo las clases compradas en un paquete o regaladas como bonificación. */
+export function registrarIngresoDeClases(saldos: SaldoDeClases, dni: string, clases: number) {
+  validarMovimiento(saldos, dni, clases);
+  saldos[dni]! += clases;
 }
 ```
 
@@ -229,11 +230,11 @@ Qué mejoró: una regla de validación nueva se escribe una vez y no tres (R-D01
 
 #### Caso 3: función larga con SQL inseguro
 
-Antes, `procesar(db, cliente, items, tipo)` tenía 34 líneas y hacía cinco cosas: validaba, consultaba precios, calculaba el total, descontaba stock y armaba el comprobante. Devolvía códigos de error de -1 a -5 y armaba el SQL concatenando texto:
+Antes, `procesar(db, cliente, items, tipo)` tenía 34 líneas y hacía cinco cosas al inscribir a un cliente en clases grupales: validaba, consultaba precios, calculaba el total, descontaba cupos y armaba el comprobante. Devolvía códigos de error de -1 a -5 y armaba el SQL concatenando texto:
 
 ```typescript
 const fila: any = db
-  .prepare("SELECT precio_unitario, stock FROM producto WHERE codigo = '" + items[i][0] + "'")
+  .prepare("SELECT precio, cupos FROM clase WHERE codigo = '" + items[i][0] + "'")
   .get();
 if (!fila) return -3;
 ```
@@ -241,20 +242,20 @@ if (!fila) return -3;
 Después, la función principal se lee como un resumen de cinco pasos, cada uno en su propia función:
 
 ```typescript
-/** Valida la venta, descuenta el stock y devuelve el texto del comprobante. */
-export function procesarVenta(
+/** Valida la inscripción a clases grupales, descuenta los cupos y devuelve el comprobante. */
+export function procesarInscripcion(
   db: DatabaseSync,
   cliente: string,
-  lineas: LineaDeVenta[],
+  lineas: LineaDeInscripcion[],
   tipo: string,
 ): string {
-  validarCabeceraDeVenta(cliente, lineas, tipo);
+  validarCabeceraDeInscripcion(cliente, lineas, tipo);
   const subtotal = lineas.reduce(
-    (suma, [codigo, cantidad]) => suma + obtenerImporteDeLinea(db, codigo, cantidad),
+    (suma, [codigo, cupos]) => suma + obtenerImporteDeLinea(db, codigo, cupos),
     0,
   );
   const total = Math.round(subtotal * (1 + TASA_IGV) * CENTIMOS_POR_SOL) / CENTIMOS_POR_SOL;
-  descontarStock(db, lineas);
+  descontarCupos(db, lineas);
   return armarComprobante(TITULO_POR_COMPROBANTE[tipo]!, cliente, lineas, total);
 }
 ```
@@ -263,26 +264,26 @@ Qué mejoró: la función más larga bajó de 34 a 15 líneas; los errores son e
 
 ## 5. Miniproducto
 
-El miniproducto es un CRUD de productos con frontend en React y backend en Node.js + Express, todo en TypeScript; pasa las 38 pruebas y `npm run verificar` sin errores, y se probó en el navegador.
+El miniproducto es un CRUD de socios y membresías con frontend en React y backend en Node.js + Express, todo en TypeScript; pasa las 50 pruebas y `npm run verificar` sin errores, y se probó en el navegador.
 
 ### 5.1 Diseño
 
 ```mermaid
 flowchart TB
   subgraph PRES["Presentación · React (frontend)"]
-    P1["componentes/*.tsx · servicios/apiProductos.ts, useProductos.ts"]
+    P1["componentes/*.tsx · servicios/apiSocios.ts, useSocios.ts"]
   end
   subgraph API["API · Express (backend)"]
-    A1["controladorProducto.ts · manejadorDeErrores.ts"]
+    A1["controladorSocio.ts · manejadorDeErrores.ts"]
   end
   subgraph NEG["Negocio"]
-    N1["producto.ts · servicioProducto.ts · errores.ts"]
+    N1["socio.ts · fechas.ts · servicioSocio.ts · errores.ts"]
   end
   subgraph DAT["Datos"]
-    D1["repositorioProducto.ts"]
+    D1["repositorioSocio.ts"]
   end
-  DB[("agrotienda.db · node:sqlite")]
-  PRES -- "fetch /api/productos (JSON)" --> API
+  DB[("gimnasio.db · node:sqlite")]
+  PRES -- "fetch /api/socios (JSON)" --> API
   API -- "llama al servicio" --> NEG
   NEG -- "llama al repositorio (interface)" --> DAT
   DAT -- "SQL constante con ?" --> DB
@@ -291,35 +292,37 @@ flowchart TB
 
 _Figura 1. Arquitectura del miniproducto: cada capa solo llama a la de abajo y cada una tiene su template._
 
-React solo conoce el cliente HTTP de `servicios/`; la API solo conoce al servicio; el servicio solo conoce una `interface` que el repositorio cumple, y solo el repositorio toca SQLite. Cada capa tiene su template en `plantillas/`, que ya trae resueltas las reglas de la guía: para agregar una entidad nueva (por ejemplo, Proveedor) se copia el template y se reemplaza `Entidad`.
+React solo conoce el cliente HTTP de `servicios/`; la API solo conoce al servicio; el servicio solo conoce una `interface` que el repositorio cumple, y solo el repositorio toca SQLite. Cada capa tiene su template en `plantillas/`, que ya trae resueltas las reglas de la guía: para agregar una entidad nueva (por ejemplo, ClaseGrupal o Entrenador) se copia el template y se reemplaza `Entidad`.
 
-| Capa         | Archivo                                    | Responsabilidad                                                                                                                  |
-| ------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Presentación | `frontend/src/componentes/*.tsx`           | `TablaProductos`, `FormularioProducto`, `AlertaReposicion` y `Campo`: muestran y capturan datos                                  |
-| Presentación | `frontend/src/servicios/`                  | `apiProductos.ts` (cliente HTTP) y `useProductos.ts` (estado de la pantalla)                                                     |
-| API          | `backend/src/api/`                         | `ControladorProducto` con un método por endpoint; `manejarErrores` traduce errores del negocio a 400, 404 o 409 en un solo lugar |
-| Negocio      | `backend/src/negocio/`                     | `crearProducto` valida con una tabla de 5 reglas; `ServicioProducto` con los casos de uso; errores con nombre                    |
-| Datos        | `backend/src/datos/repositorioProducto.ts` | 4 consultas SQL constantes y parametrizadas                                                                                      |
-| Composición  | `backend/src/app.ts`                       | Crea repositorio, servicio y rutas e inyecta cada uno en el siguiente                                                            |
+| Capa         | Archivo                                 | Responsabilidad                                                                                                                        |
+| ------------ | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Presentación | `frontend/src/componentes/*.tsx`        | `TablaSocios`, `FormularioSocio`, `AlertaRenovacion` y `Campo`: muestran y capturan datos                                              |
+| Presentación | `frontend/src/servicios/`               | `apiSocios.ts` (cliente HTTP) y `useSocios.ts` (estado de la pantalla)                                                                 |
+| API          | `backend/src/api/`                      | `ControladorSocio` con un método por endpoint; `manejarErrores` traduce errores del negocio a 400, 404 o 409 en un solo lugar          |
+| Negocio      | `backend/src/negocio/`                  | `crearSocio` valida con una tabla de 5 reglas y calcula el vencimiento; `fechas.ts` opera fechas; `ServicioSocio` con los casos de uso |
+| Datos        | `backend/src/datos/repositorioSocio.ts` | 4 consultas SQL constantes y parametrizadas                                                                                            |
+| Composición  | `backend/src/app.ts`                    | Crea repositorio, servicio y rutas e inyecta cada uno en el siguiente                                                                  |
 
 ### 5.2 Pruebas
 
-| Archivo de pruebas                      | Pruebas | Qué comprueba                                                     |
-| --------------------------------------- | ------- | ----------------------------------------------------------------- |
-| `backend/test/producto.test.ts`         | 9       | Las reglas de validación y la alerta de reposición                |
-| `backend/test/servicioProducto.test.ts` | 6       | Los casos de uso del CRUD, incluido el código duplicado           |
-| `backend/test/api.test.ts`              | 6       | Los endpoints con sus códigos HTTP 200, 201, 204, 400, 404 y 409  |
-| `frontend/test/*.test.tsx`              | 5       | Formulario, tabla y alerta, como los usa una persona              |
-| `casos_refactorizacion/casos.test.ts`   | 11      | Que cada caso refactorizado da el mismo resultado que el original |
-| `plantillas/plantilla.test.ts`          | 1       | Que el template de prueba funciona                                |
+| Archivo de pruebas                    | Pruebas | Qué comprueba                                                      |
+| ------------------------------------- | ------- | ------------------------------------------------------------------ |
+| `backend/test/socio.test.ts`          | 13      | Las reglas de validación, el vencimiento y la alerta de renovación |
+| `backend/test/fechas.test.ts`         | 8       | Fechas válidas, suma de meses y días entre fechas                  |
+| `backend/test/servicioSocio.test.ts`  | 6       | Los casos de uso del CRUD, incluido el DNI duplicado               |
+| `backend/test/api.test.ts`            | 6       | Los endpoints con sus códigos HTTP 200, 201, 204, 400, 404 y 409   |
+| `frontend/test/*.test.tsx`            | 5       | Formulario, tabla y alerta, como los usa una persona               |
+| `casos_refactorizacion/casos.test.ts` | 11      | Que cada caso refactorizado da el mismo resultado que el original  |
+| `plantillas/plantilla.test.ts`        | 1       | Que el template de prueba funciona                                 |
 
 ### 5.3 Capturas de pantalla
 
-- [x] Captura 1 (`docs/capturas/captura_error.png`): formulario con el error "El precio unitario debe ser mayor que cero" y la alerta de reposición.
-- [x] Captura 2 (`docs/capturas/captura_lista.png`): lista de productos después de registrar la urea.
-      ![Formulario con error de validación](capturas/captura_error.png)
+- [x] Captura 1 (`docs/capturas/captura_error.png`): formulario con los errores "El DNI debe tener 8 dígitos" y "La edad debe estar entre 14 y 90 años", y la alerta de membresías por renovar.
+- [x] Captura 2 (`docs/capturas/captura_lista.png`): lista de socios con su plan y su fecha de vencimiento.
 
-![Lista de productos](capturas/captura_lista.png)
+![Formulario con error de validación](capturas/captura_error.png)
+
+![Lista de socios](capturas/captura_lista.png)
 
 - [ ] Captura 3: terminal con `npm run verificar` en verde.
 - [ ] Captura 4: terminal con `npm run medir-casos` mostrando 58 violaciones antes y 0 después.
@@ -333,10 +336,10 @@ React solo conoce el cliente HTTP de `servicios/`; la API solo conoce al servici
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Reglas de la guía de estilo                              | 31, de las cuales 15 se verifican con herramientas y el resto en revisión de código |
 | Errores de ESLint, TypeScript y jscpd en el miniproducto | 0 (incluidos los templates)                                                         |
-| Pruebas automatizadas                                    | 38, todas aprobadas                                                                 |
+| Pruebas automatizadas                                    | 50, todas aprobadas                                                                 |
 | Violaciones de ESLint en los casos, antes → después      | 58 → 0                                                                              |
 | Función más larga del caso 3                             | 34 → 15 líneas                                                                      |
-| Líneas duplicadas del caso 2                             | 16 → 2                                                                              |
+| Líneas duplicadas del caso 2                             | 13 → 2                                                                              |
 
 **Conclusiones.**
 
@@ -344,7 +347,7 @@ React solo conoce el cliente HTTP de `servicios/`; la API solo conoce al servici
 2. Ninguna herramienta cubre todo: ESLint no vio la duplicación del caso 2, que sí encontró jscpd, y ninguna herramienta juzga si un nombre válido es expresivo. La revisión humana sigue siendo necesaria.
 3. Las pruebas son la condición para refactorizar con seguridad. Las 11 pruebas de los casos demostraron que las tres refactorizaciones conservaron el comportamiento.
 4. Los templates por capa convierten la guía en algo práctico: una entidad nueva nace cumpliendo las reglas en lugar de corregirse después.
-5. DRY, KISS y YAGNI también se contradicen a veces: repetir el tipo `Producto` en el frontend va contra DRY, pero el equipo eligió KISS y dejó escrita la razón.
+5. DRY, KISS y YAGNI también se contradicen a veces: repetir el tipo `Socio` en el frontend va contra DRY, pero el equipo eligió KISS y dejó escrita la razón.
 
 **Lecciones aprendidas.** (Completar: una por integrante.)
 

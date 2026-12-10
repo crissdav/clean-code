@@ -1,8 +1,8 @@
-# AgroTienda en Docker.
+# FitSelva Gym en Docker.
 #   Desarrollo:     docker compose up            -> app en http://localhost:5173
 #   Verificación:   docker compose run --rm calidad
 #   Producción:     docker compose --profile produccion up --build  -> http://localhost:8080
-name: agrotienda
+name: gimnasio
 
 x-desarrollo: &desarrollo
   build:
@@ -27,7 +27,7 @@ services:
       - '3000:3000'
     environment:
       <<: *entorno-desarrollo
-      RUTA_BD: /datos/agrotienda.db
+      RUTA_BD: /datos/gimnasio.db
     volumes:
       - ./:/app
       - /app/node_modules

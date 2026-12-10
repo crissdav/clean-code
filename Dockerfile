@@ -20,7 +20,7 @@ RUN npm run build --workspace frontend
 FROM dependencias AS api
 COPY backend backend
 WORKDIR /app/backend
-ENV RUTA_BD=/datos/agrotienda.db
+ENV RUTA_BD=/datos/gimnasio.db
 EXPOSE 3000
 CMD ["npx", "tsx", "src/servidor.ts"]
 

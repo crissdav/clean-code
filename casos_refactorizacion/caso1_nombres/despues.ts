@@ -3,7 +3,8 @@
 const TASA_IGV = 0.18;
 const CENTIMOS_POR_SOL = 100;
 
-export type LineaDeVenta = [producto: string, precioUnitario: number, cantidad: number];
+/** Un servicio cobrado: membresía, clases o entrenador, por cierta cantidad de meses. */
+export type LineaDeCobro = [servicio: string, precioMensual: number, meses: number];
 
 export enum TipoDeDescuento {
   Ninguno = 0,
@@ -11,9 +12,9 @@ export enum TipoDeDescuento {
   MontoFijo = 2,
 }
 
-/** Suma precio unitario por cantidad de cada línea de la venta. */
-export function calcularSubtotal(lineas: LineaDeVenta[]): number {
-  return lineas.reduce((suma, [, precioUnitario, cantidad]) => suma + precioUnitario * cantidad, 0);
+/** Suma precio mensual por meses de cada servicio cobrado. */
+export function calcularSubtotal(lineas: LineaDeCobro[]): number {
+  return lineas.reduce((suma, [, precioMensual, meses]) => suma + precioMensual * meses, 0);
 }
 
 /** Resta el descuento según su tipo: porcentual (0.10 = 10 %) o monto fijo en soles. */
@@ -29,9 +30,9 @@ export function redondearACentimos(monto: number): number {
   return Math.round(monto * CENTIMOS_POR_SOL) / CENTIMOS_POR_SOL;
 }
 
-/** Calcula el total a cobrar: subtotal, menos descuento, más IGV. */
+/** Calcula el total a cobrar al socio: subtotal, menos descuento, más IGV. */
 export function calcularTotalConIgv(
-  lineas: LineaDeVenta[],
+  lineas: LineaDeCobro[],
   descuento: number,
   tipo: TipoDeDescuento,
 ): number {

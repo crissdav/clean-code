@@ -4,70 +4,75 @@ import type { DatabaseSync } from 'node:sqlite';
 const TASA_IGV = 0.18;
 const CENTIMOS_POR_SOL = 100;
 const TITULO_POR_COMPROBANTE: Record<string, string> = { F: 'FACTURA', B: 'BOLETA' };
-const SQL_PRECIO_Y_STOCK = 'SELECT precio_unitario, stock FROM producto WHERE codigo = ?';
-const SQL_DESCONTAR_STOCK = 'UPDATE producto SET stock = stock - ? WHERE codigo = ?';
+const SQL_PRECIO_Y_CUPOS = 'SELECT precio, cupos FROM clase WHERE codigo = ?';
+const SQL_DESCONTAR_CUPOS = 'UPDATE clase SET cupos = cupos - ? WHERE codigo = ?';
 
-export type LineaDeVenta = [codigo: string, cantidad: number];
+/** Una clase grupal (spinning, crossfit, baile...) y cuántos cupos se reservan. */
+export type LineaDeInscripcion = [codigoClase: string, cupos: number];
 
-/** La venta no cumple las reglas del negocio. */
-export class VentaInvalidaError extends Error {}
+/** La inscripción no cumple las reglas del negocio. */
+export class InscripcionInvalidaError extends Error {}
 
-/** Valida la venta, descuenta el stock y devuelve el texto del comprobante. */
-export function procesarVenta(
+/** Valida la inscripción a clases grupales, descuenta los cupos y devuelve el comprobante. */
+export function procesarInscripcion(
   db: DatabaseSync,
   cliente: string,
-  lineas: LineaDeVenta[],
+  lineas: LineaDeInscripcion[],
   tipo: string,
 ): string {
-  validarCabeceraDeVenta(cliente, lineas, tipo);
+  validarCabeceraDeInscripcion(cliente, lineas, tipo);
   const subtotal = lineas.reduce(
-    (suma, [codigo, cantidad]) => suma + obtenerImporteDeLinea(db, codigo, cantidad),
+    (suma, [codigo, cupos]) => suma + obtenerImporteDeLinea(db, codigo, cupos),
     0,
   );
   const total = Math.round(subtotal * (1 + TASA_IGV) * CENTIMOS_POR_SOL) / CENTIMOS_POR_SOL;
-  descontarStock(db, lineas);
+  descontarCupos(db, lineas);
   return armarComprobante(TITULO_POR_COMPROBANTE[tipo]!, cliente, lineas, total);
 }
 
-/** Verifica cliente, que haya productos y que el tipo de comprobante exista. */
-export function validarCabeceraDeVenta(cliente: string, lineas: LineaDeVenta[], tipo: string) {
+/** Verifica el cliente, que haya clases y que el tipo de comprobante exista. */
+export function validarCabeceraDeInscripcion(
+  cliente: string,
+  lineas: LineaDeInscripcion[],
+  tipo: string,
+) {
   if (!cliente) {
-    throw new VentaInvalidaError('El cliente es obligatorio');
+    throw new InscripcionInvalidaError('El cliente es obligatorio');
   }
   if (lineas.length === 0) {
-    throw new VentaInvalidaError('La venta no tiene productos');
+    throw new InscripcionInvalidaError('La inscripción no tiene clases');
   }
   if (!(tipo in TITULO_POR_COMPROBANTE)) {
-    throw new VentaInvalidaError(`Tipo de comprobante desconocido: ${tipo}`);
+    throw new InscripcionInvalidaError(`Tipo de comprobante desconocido: ${tipo}`);
   }
 }
 
-/** Devuelve precio por cantidad, verificando existencia y stock del producto. */
-export function obtenerImporteDeLinea(db: DatabaseSync, codigo: string, cantidad: number) {
-  const fila = db.prepare(SQL_PRECIO_Y_STOCK).get(codigo) as
-    { precio_unitario: number; stock: number } | undefined;
+/** Devuelve precio por cupos, verificando que la clase exista y tenga cupos libres. */
+export function obtenerImporteDeLinea(db: DatabaseSync, codigo: string, cupos: number) {
+  const fila = db.prepare(SQL_PRECIO_Y_CUPOS).get(codigo) as
+    { precio: number; cupos: number } | undefined;
   if (!fila) {
-    throw new VentaInvalidaError(`El producto ${codigo} no existe`);
+    throw new InscripcionInvalidaError(`La clase ${codigo} no existe`);
   }
-  if (fila.stock < cantidad) {
-    throw new VentaInvalidaError(`Stock insuficiente de ${codigo}`);
+  if (fila.cupos < cupos) {
+    throw new InscripcionInvalidaError(`No hay cupos suficientes en ${codigo}`);
   }
-  return fila.precio_unitario * cantidad;
+  return fila.precio * cupos;
 }
 
-/** Resta del stock las cantidades vendidas. */
-export function descontarStock(db: DatabaseSync, lineas: LineaDeVenta[]): void {
-  const descontar = db.prepare(SQL_DESCONTAR_STOCK);
-  lineas.forEach(([codigo, cantidad]) => descontar.run(cantidad, codigo));
+/** Resta los cupos reservados de cada clase. */
+export function descontarCupos(db: DatabaseSync, lineas: LineaDeInscripcion[]): void {
+  const descontar = db.prepare(SQL_DESCONTAR_CUPOS);
+  lineas.forEach(([codigo, cupos]) => descontar.run(cupos, codigo));
 }
 
-/** Devuelve el comprobante como texto, una línea por producto. */
+/** Devuelve el comprobante como texto, una línea por clase. */
 export function armarComprobante(
   titulo: string,
   cliente: string,
-  lineas: LineaDeVenta[],
+  lineas: LineaDeInscripcion[],
   total: number,
 ): string {
-  const detalle = lineas.map(([codigo, cantidad]) => `${codigo} x ${cantidad}`);
+  const detalle = lineas.map(([codigo, cupos]) => `${codigo} x ${cupos}`);
   return [titulo, `Cliente: ${cliente}`, ...detalle, `Total: ${total}`].join('\n');
 }

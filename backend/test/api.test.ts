@@ -3,15 +3,15 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { crearApp } from '../src/app.ts';
 
-const PRODUCTO_VALIDO = {
-  codigo: 'fer-010',
-  nombre: 'Urea agrícola 50 kg',
-  categoria: 'fertilizantes',
-  precioUnitario: 145.9,
-  stock: 12,
+const SOCIO_VALIDO = {
+  dni: '71234567',
+  nombre: 'Ana Torres Ríos',
+  edad: 22,
+  plan: 'mensual',
+  fechaInicio: '2026-12-01',
 };
 
-describe('API /api/productos', () => {
+describe('API /api/socios', () => {
   let api: ReturnType<typeof request>;
 
   beforeEach(() => {
@@ -19,51 +19,50 @@ describe('API /api/productos', () => {
   });
 
   it('empieza con la lista vacía', async () => {
-    const respuesta = await api.get('/api/productos');
+    const respuesta = await api.get('/api/socios');
 
     expect(respuesta.status).toBe(200);
     expect(respuesta.body).toEqual([]);
   });
 
-  it('registra un producto y responde 201', async () => {
-    const respuesta = await api.post('/api/productos').send(PRODUCTO_VALIDO);
+  it('registra un socio, calcula su vencimiento y responde 201', async () => {
+    const respuesta = await api.post('/api/socios').send(SOCIO_VALIDO);
 
     expect(respuesta.status).toBe(201);
-    expect(respuesta.body.codigo).toBe('FER-010');
+    expect(respuesta.body.fechaVencimiento).toBe('2027-01-01');
   });
 
   it('responde 400 con el mensaje de la regla incumplida', async () => {
-    const respuesta = await api
-      .post('/api/productos')
-      .send({ ...PRODUCTO_VALIDO, precioUnitario: -1 });
+    const respuesta = await api.post('/api/socios').send({ ...SOCIO_VALIDO, edad: 10 });
 
     expect(respuesta.status).toBe(400);
-    expect(respuesta.body.error).toBe('El precio unitario debe ser mayor que cero');
+    expect(respuesta.body.error).toBe('La edad debe estar entre 14 y 90 años');
   });
 
-  it('responde 409 si el código ya existe', async () => {
-    await api.post('/api/productos').send(PRODUCTO_VALIDO);
+  it('responde 409 si el DNI ya existe', async () => {
+    await api.post('/api/socios').send(SOCIO_VALIDO);
 
-    const respuesta = await api.post('/api/productos').send(PRODUCTO_VALIDO);
+    const respuesta = await api.post('/api/socios').send(SOCIO_VALIDO);
 
     expect(respuesta.status).toBe(409);
   });
 
-  it('actualiza, alerta reposición y elimina', async () => {
-    await api.post('/api/productos').send(PRODUCTO_VALIDO);
+  it('avisa la renovación, renueva el plan y elimina', async () => {
+    await api.post('/api/socios').send(SOCIO_VALIDO);
 
-    await api.put('/api/productos/FER-010').send({ ...PRODUCTO_VALIDO, stock: 2 });
-    const porReponer = await api.get('/api/productos/por-reponer');
-    expect(porReponer.body.map((producto: { codigo: string }) => producto.codigo)).toEqual([
-      'FER-010',
-    ]);
+    const porRenovar = await api.get('/api/socios/por-renovar?hoy=2026-12-28');
+    expect(porRenovar.body.map((socio: { dni: string }) => socio.dni)).toEqual(['71234567']);
 
-    const eliminado = await api.delete('/api/productos/FER-010');
+    await api.put('/api/socios/71234567').send({ ...SOCIO_VALIDO, plan: 'anual' });
+    const despuesDeRenovar = await api.get('/api/socios/por-renovar?hoy=2026-12-28');
+    expect(despuesDeRenovar.body).toEqual([]);
+
+    const eliminado = await api.delete('/api/socios/71234567');
     expect(eliminado.status).toBe(204);
   });
 
-  it('responde 404 para un producto inexistente', async () => {
-    const respuesta = await api.get('/api/productos/NO-EXISTE');
+  it('responde 404 para un socio inexistente', async () => {
+    const respuesta = await api.get('/api/socios/00000000');
 
     expect(respuesta.status).toBe(404);
   });

@@ -3,32 +3,33 @@
  * Mostrar mensajes al usuario es tarea de la presentación, por eso aquí no hay console.log.
  */
 
-export type Inventario = Record<string, number>;
+/** Clases grupales que le quedan a cada socio, por DNI. */
+export type SaldoDeClases = Record<string, number>;
 
-/** El movimiento de inventario no se puede realizar. */
+/** El movimiento de clases no se puede realizar. */
 export class MovimientoInvalidoError extends Error {}
 
-/** Verifica que el producto exista y que la cantidad sea positiva. */
-export function validarMovimiento(inventario: Inventario, codigo: string, cantidad: number) {
-  if (!(codigo in inventario)) {
-    throw new MovimientoInvalidoError(`El producto ${codigo} no existe`);
+/** Verifica que el socio exista y que la cantidad de clases sea positiva. */
+export function validarMovimiento(saldos: SaldoDeClases, dni: string, clases: number) {
+  if (!(dni in saldos)) {
+    throw new MovimientoInvalidoError(`El socio ${dni} no existe`);
   }
-  if (cantidad <= 0) {
-    throw new MovimientoInvalidoError('La cantidad debe ser mayor que cero');
+  if (clases <= 0) {
+    throw new MovimientoInvalidoError('La cantidad de clases debe ser mayor que cero');
   }
 }
 
-/** Descuenta del stock las unidades vendidas. */
-export function registrarVenta(inventario: Inventario, codigo: string, cantidad: number) {
-  validarMovimiento(inventario, codigo, cantidad);
-  if (inventario[codigo]! < cantidad) {
-    throw new MovimientoInvalidoError(`Stock insuficiente de ${codigo}`);
+/** Descuenta del saldo las clases a las que asistió el socio. */
+export function registrarAsistencia(saldos: SaldoDeClases, dni: string, clases: number) {
+  validarMovimiento(saldos, dni, clases);
+  if (saldos[dni]! < clases) {
+    throw new MovimientoInvalidoError(`El socio ${dni} no tiene clases suficientes`);
   }
-  inventario[codigo]! -= cantidad;
+  saldos[dni]! -= clases;
 }
 
-/** Suma al stock las unidades compradas o devueltas por un cliente. */
-export function registrarEntrada(inventario: Inventario, codigo: string, cantidad: number) {
-  validarMovimiento(inventario, codigo, cantidad);
-  inventario[codigo]! += cantidad;
+/** Suma al saldo las clases compradas en un paquete o regaladas como bonificación. */
+export function registrarIngresoDeClases(saldos: SaldoDeClases, dni: string, clases: number) {
+  validarMovimiento(saldos, dni, clases);
+  saldos[dni]! += clases;
 }

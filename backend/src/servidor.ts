@@ -3,8 +3,8 @@ import { crearApp } from './app.ts';
 
 const PUERTO_POR_DEFECTO = 3000;
 const puerto = Number(process.env.PUERTO ?? PUERTO_POR_DEFECTO);
-const rutaBaseDeDatos = process.env.RUTA_BD ?? 'agrotienda.db';
+const rutaBaseDeDatos = process.env.RUTA_BD ?? 'gimnasio.db';
 
 crearApp(rutaBaseDeDatos).listen(puerto, () => {
-  console.info(`API de AgroTienda en http://localhost:${puerto}/api/productos`);
+  console.info(`API de FitSelva Gym en http://localhost:${puerto}/api/socios`);
 });

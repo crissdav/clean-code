@@ -9,10 +9,11 @@ import * as caso2Despues from './caso2_duplicacion/despues.ts';
 import * as caso3Antes from './caso3_funcion_larga/antes.ts';
 import * as caso3Despues from './caso3_funcion_larga/despues.ts';
 
-const LINEAS: caso1Despues.LineaDeVenta[] = [
-  ['SEM-001', 12.5, 4],
-  ['FER-010', 145.9, 1],
+const LINEAS: caso1Despues.LineaDeCobro[] = [
+  ['Membresía mensual', 80, 3],
+  ['Entrenador personal', 150.5, 1],
 ];
+const DNI = '71234567';
 
 vi.spyOn(console, 'log').mockImplementation(() => undefined);
 
@@ -30,66 +31,66 @@ describe('Caso 1: nombres', () => {
 
 describe('Caso 2: duplicación', () => {
   it.each([
-    [caso2Antes.registrarVenta, caso2Despues.registrarVenta, 7],
-    [caso2Antes.registrarCompra, caso2Despues.registrarEntrada, 13],
-    [caso2Antes.registrarDevolucion, caso2Despues.registrarEntrada, 13],
-  ])('deja el mismo stock antes y después', (funcionAntes, funcionDespues, stockEsperado) => {
-    const inventarioAntes = { 'SEM-001': 10 };
-    const inventarioDespues = { 'SEM-001': 10 };
+    [caso2Antes.registrarAsistencia, caso2Despues.registrarAsistencia, 7],
+    [caso2Antes.registrarCompraDePaquete, caso2Despues.registrarIngresoDeClases, 13],
+    [caso2Antes.registrarBonificacion, caso2Despues.registrarIngresoDeClases, 13],
+  ])('deja el mismo saldo antes y después', (funcionAntes, funcionDespues, saldoEsperado) => {
+    const saldosAntes = { [DNI]: 10 };
+    const saldosDespues = { [DNI]: 10 };
 
-    funcionAntes(inventarioAntes, 'SEM-001', 3);
-    funcionDespues(inventarioDespues, 'SEM-001', 3);
+    funcionAntes(saldosAntes, DNI, 3);
+    funcionDespues(saldosDespues, DNI, 3);
 
-    expect(inventarioDespues).toEqual(inventarioAntes);
-    expect(inventarioDespues['SEM-001']).toBe(stockEsperado);
+    expect(saldosDespues).toEqual(saldosAntes);
+    expect(saldosDespues[DNI]).toBe(saldoEsperado);
   });
 
   it.each([
-    ['NO-EXISTE', 1],
-    ['SEM-001', 0],
-    ['SEM-001', 99],
-  ])('rechaza el movimiento inválido %s x %s en ambas versiones', (codigo, cantidad) => {
-    expect(caso2Antes.registrarVenta({ 'SEM-001': 10 }, codigo, cantidad)).toBe(false);
-    expect(() => caso2Despues.registrarVenta({ 'SEM-001': 10 }, codigo, cantidad)).toThrow(
+    ['00000000', 1],
+    [DNI, 0],
+    [DNI, 99],
+  ])('rechaza el movimiento inválido %s x %s en ambas versiones', (dni, clases) => {
+    expect(caso2Antes.registrarAsistencia({ [DNI]: 10 }, dni, clases)).toBe(false);
+    expect(() => caso2Despues.registrarAsistencia({ [DNI]: 10 }, dni, clases)).toThrow(
       caso2Despues.MovimientoInvalidoError,
     );
   });
 });
 
-function crearBaseConProductos(): DatabaseSync {
+function crearBaseConClases(): DatabaseSync {
   const db = new DatabaseSync(':memory:');
-  db.exec('CREATE TABLE producto (codigo TEXT, precio_unitario REAL, stock INTEGER)');
-  db.exec("INSERT INTO producto VALUES ('SEM-001', 12.5, 40), ('FER-010', 145.9, 3)");
+  db.exec('CREATE TABLE clase (codigo TEXT, precio REAL, cupos INTEGER)');
+  db.exec("INSERT INTO clase VALUES ('SPIN-01', 12.5, 20), ('CROSS-02', 18.9, 3)");
   return db;
 }
 
 describe('Caso 3: función larga', () => {
-  const consultaStock = 'SELECT codigo, stock FROM producto ORDER BY codigo';
+  const consultaCupos = 'SELECT codigo, cupos FROM clase ORDER BY codigo';
 
-  it('da el mismo comprobante y el mismo stock antes y después', () => {
-    const [dbAntes, dbDespues] = [crearBaseConProductos(), crearBaseConProductos()];
-    const lineas: caso3Despues.LineaDeVenta[] = [
-      ['SEM-001', 4],
-      ['FER-010', 1],
+  it('da el mismo comprobante y los mismos cupos antes y después', () => {
+    const [dbAntes, dbDespues] = [crearBaseConClases(), crearBaseConClases()];
+    const lineas: caso3Despues.LineaDeInscripcion[] = [
+      ['SPIN-01', 4],
+      ['CROSS-02', 1],
     ];
 
-    const comprobanteAntes = caso3Antes.procesar(dbAntes, 'Agrícola Tulumayo', lineas, 'F');
-    const comprobanteDespues = caso3Despues.procesarVenta(
+    const comprobanteAntes = caso3Antes.procesar(dbAntes, 'Club Deportivo Huallaga', lineas, 'F');
+    const comprobanteDespues = caso3Despues.procesarInscripcion(
       dbDespues,
-      'Agrícola Tulumayo',
+      'Club Deportivo Huallaga',
       lineas,
       'F',
     );
 
     expect(comprobanteDespues).toBe(comprobanteAntes);
-    expect(dbDespues.prepare(consultaStock).all()).toEqual(dbAntes.prepare(consultaStock).all());
+    expect(dbDespues.prepare(consultaCupos).all()).toEqual(dbAntes.prepare(consultaCupos).all());
   });
 
   it('después ya no permite inyección SQL', () => {
-    const db = crearBaseConProductos();
+    const db = crearBaseConClases();
 
-    expect(() => caso3Despues.procesarVenta(db, 'Cliente', [["x' OR '1'='1", 1]], 'B')).toThrow(
-      caso3Despues.VentaInvalidaError,
-    );
+    expect(() =>
+      caso3Despues.procesarInscripcion(db, 'Cliente', [["x' OR '1'='1", 1]], 'B'),
+    ).toThrow(caso3Despues.InscripcionInvalidaError);
   });
 });

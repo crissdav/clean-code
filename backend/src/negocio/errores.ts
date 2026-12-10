@@ -14,11 +14,11 @@ export class ReglaDeNegocioError extends Error {
   }
 }
 
-/** Los datos del producto no cumplen las reglas del negocio. */
-export class ProductoInvalidoError extends ReglaDeNegocioError {}
+/** Los datos del socio no cumplen las reglas del negocio. */
+export class SocioInvalidoError extends ReglaDeNegocioError {}
 
-/** No existe un producto con el código buscado. */
-export class ProductoNoEncontradoError extends ReglaDeNegocioError {}
+/** No existe un socio con el DNI buscado. */
+export class SocioNoEncontradoError extends ReglaDeNegocioError {}
 
-/** Ya existe un producto registrado con el mismo código. */
-export class CodigoDuplicadoError extends ReglaDeNegocioError {}
+/** Ya existe un socio registrado con el mismo DNI. */
+export class DniDuplicadoError extends ReglaDeNegocioError {}

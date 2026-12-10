@@ -1,36 +1,37 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { AlertaReposicion } from '../src/componentes/AlertaReposicion.tsx';
-import { TablaProductos } from '../src/componentes/TablaProductos.tsx';
-import type { Producto } from '../src/tipos/producto.ts';
+import { AlertaRenovacion } from '../src/componentes/AlertaRenovacion.tsx';
+import { TablaSocios } from '../src/componentes/TablaSocios.tsx';
+import type { Socio } from '../src/tipos/socio.ts';
 
-const UREA: Producto = {
-  codigo: 'FER-010',
-  nombre: 'Urea agrícola',
-  categoria: 'fertilizantes',
-  precioUnitario: 145.9,
-  stock: 2,
+const ANA: Socio = {
+  dni: '71234567',
+  nombre: 'Ana Torres',
+  edad: 22,
+  plan: 'mensual',
+  fechaInicio: '2026-12-01',
+  fechaVencimiento: '2027-01-01',
 };
 
-describe('TablaProductos y AlertaReposicion', () => {
-  it('muestra un mensaje cuando no hay productos', () => {
-    render(<TablaProductos productos={[]} alEditar={vi.fn()} alEliminar={vi.fn()} />);
+describe('TablaSocios y AlertaRenovacion', () => {
+  it('muestra un mensaje cuando no hay socios', () => {
+    render(<TablaSocios socios={[]} alEditar={vi.fn()} alEliminar={vi.fn()} />);
 
-    expect(screen.getByText('Aún no hay productos registrados.')).toBeInTheDocument();
+    expect(screen.getByText('Aún no hay socios registrados.')).toBeInTheDocument();
   });
 
-  it('muestra el precio con dos decimales', () => {
-    render(<TablaProductos productos={[UREA]} alEditar={vi.fn()} alEliminar={vi.fn()} />);
+  it('muestra la fecha de vencimiento de la membresía', () => {
+    render(<TablaSocios socios={[ANA]} alEditar={vi.fn()} alEliminar={vi.fn()} />);
 
-    expect(screen.getByText('145.90')).toBeInTheDocument();
+    expect(screen.getByText('2027-01-01')).toBeInTheDocument();
   });
 
-  it('la alerta lista los productos por reponer y se oculta si no hay', () => {
-    const { rerender } = render(<AlertaReposicion productos={[UREA]} />);
-    expect(screen.getByText('Productos por reponer: Urea agrícola')).toBeInTheDocument();
+  it('la alerta lista las membresías por renovar y se oculta si no hay', () => {
+    const { rerender } = render(<AlertaRenovacion socios={[ANA]} />);
+    expect(screen.getByText('Membresías por renovar: Ana Torres')).toBeInTheDocument();
 
-    rerender(<AlertaReposicion productos={[]} />);
-    expect(screen.queryByText(/Productos por reponer/)).not.toBeInTheDocument();
+    rerender(<AlertaRenovacion socios={[]} />);
+    expect(screen.queryByText(/Membresías por renovar/)).not.toBeInTheDocument();
   });
 });

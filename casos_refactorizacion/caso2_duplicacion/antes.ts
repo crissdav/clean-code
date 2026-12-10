@@ -1,46 +1,46 @@
-// Caso 2 (antes): la misma lógica copiada en la venta, la compra y la devolución.
-export function registrarVenta(inventario: any, codigo: string, cantidad: number) {
-  if (inventario[codigo] === undefined) {
-    console.log('Error: producto no existe');
+// Caso 2 (antes): la misma lógica copiada en la asistencia, la compra de paquete y la bonificación.
+export function registrarAsistencia(saldos: any, dni: string, clases: number) {
+  if (saldos[dni] === undefined) {
+    console.log('Error: socio no existe');
     return false;
   }
-  if (cantidad <= 0) {
+  if (clases <= 0) {
     console.log('Error: cantidad invalida');
     return false;
   }
-  if (inventario[codigo] - cantidad < 0) {
-    console.log('Error: stock insuficiente');
+  if (saldos[dni] - clases < 0) {
+    console.log('Error: clases insuficientes');
     return false;
   }
-  inventario[codigo] = inventario[codigo] - cantidad;
-  console.log('Movimiento registrado: ' + codigo + ' ' + -cantidad);
+  saldos[dni] = saldos[dni] - clases;
+  console.log('Movimiento registrado: ' + dni + ' ' + -clases);
   return true;
 }
 
-export function registrarCompra(inventario: any, codigo: string, cantidad: number) {
-  if (inventario[codigo] === undefined) {
-    console.log('Error: producto no existe');
+export function registrarCompraDePaquete(saldos: any, dni: string, clases: number) {
+  if (saldos[dni] === undefined) {
+    console.log('Error: socio no existe');
     return false;
   }
-  if (cantidad <= 0) {
+  if (clases <= 0) {
     console.log('Error: cantidad invalida');
     return false;
   }
-  inventario[codigo] = inventario[codigo] + cantidad;
-  console.log('Movimiento registrado: ' + codigo + ' ' + cantidad);
+  saldos[dni] = saldos[dni] + clases;
+  console.log('Movimiento registrado: ' + dni + ' ' + clases);
   return true;
 }
 
-export function registrarDevolucion(inventario: any, codigo: string, cantidad: number) {
-  if (inventario[codigo] === undefined) {
-    console.log('Error: producto no existe');
+export function registrarBonificacion(saldos: any, dni: string, clases: number) {
+  if (saldos[dni] === undefined) {
+    console.log('Error: socio no existe');
     return false;
   }
-  if (cantidad <= 0) {
+  if (clases <= 0) {
     console.log('Error: cantidad invalida');
     return false;
   }
-  inventario[codigo] = inventario[codigo] + cantidad;
-  console.log('Movimiento registrado: ' + codigo + ' ' + cantidad);
+  saldos[dni] = saldos[dni] + clases;
+  console.log('Movimiento registrado: ' + dni + ' ' + clases);
   return true;
 }

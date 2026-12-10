@@ -7,11 +7,11 @@ export function procesar(db: DatabaseSync, cliente: string, items: any[], tipo: 
   let total = 0;
   for (let i = 0; i < items.length; i++) {
     const fila: any = db
-      .prepare("SELECT precio_unitario, stock FROM producto WHERE codigo = '" + items[i][0] + "'")
+      .prepare("SELECT precio, cupos FROM clase WHERE codigo = '" + items[i][0] + "'")
       .get();
     if (!fila) return -3;
-    if (fila.stock < items[i][1]) return -4;
-    total = total + fila.precio_unitario * items[i][1];
+    if (fila.cupos < items[i][1]) return -4;
+    total = total + fila.precio * items[i][1];
   }
   if (tipo == 'F') {
     total = total * 1.18;
@@ -22,7 +22,7 @@ export function procesar(db: DatabaseSync, cliente: string, items: any[], tipo: 
   }
   for (let i = 0; i < items.length; i++) {
     db.exec(
-      'UPDATE producto SET stock = stock - ' + items[i][1] + " WHERE codigo = '" + items[i][0] + "'",
+      'UPDATE clase SET cupos = cupos - ' + items[i][1] + " WHERE codigo = '" + items[i][0] + "'",
     );
   }
   let texto = '';
