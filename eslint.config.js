@@ -79,7 +79,14 @@ const reglasDeLaGuia = {
 };
 
 export default tseslint.config(
-  { ignores: ['**/node_modules', '**/dist', 'casos_refactorizacion/*/antes.ts'] },
+  {
+    ignores: [
+      '**/node_modules',
+      '**/dist',
+      'casos_refactorizacion/*/antes.ts',
+      '.github/modernize/',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

@@ -3,3 +3,4 @@
 **/*.db
 .git
 *.zip
+.github/modernize/

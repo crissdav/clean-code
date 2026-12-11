@@ -4,13 +4,17 @@ Para agregar una entidad nueva del caso de negocio (por ejemplo `ClaseGrupal`),
 copie el template de cada capa a su carpeta, reemplace `Entidad`/`entidad` por el
 nombre real y complete lo marcado con `PENDIENTE`.
 
-| Capa                 | Template                     | Destino                                                 | Ejemplo real                      |
-| -------------------- | ---------------------------- | ------------------------------------------------------- | --------------------------------- |
-| Presentación (React) | `presentacion.plantilla.tsx` | `frontend/src/componentes/` y `frontend/src/servicios/` | `TablaSocios.tsx`, `apiSocios.ts` |
-| API (backend)        | `api.plantilla.ts`           | `backend/src/api/`                                      | `controladorSocio.ts`             |
-| Negocio              | `negocio.plantilla.ts`       | `backend/src/negocio/`                                  | `socio.ts`, `servicioSocio.ts`    |
-| Datos                | `datos.plantilla.ts`         | `backend/src/datos/`                                    | `repositorioSocio.ts`             |
-| Pruebas              | `plantilla.test.ts`          | `backend/test/` o `frontend/test/`                      | `servicioSocio.test.ts`           |
+| Capa                 | Template                     | Destino                            | Ejemplo real                   |
+| -------------------- | ---------------------------- | ---------------------------------- | ------------------------------ |
+| Presentación (React) | `presentacion.plantilla.tsx` | `frontend/src/componentes/`        | `TablaSocios.tsx`              |
+| API (backend)        | `api.plantilla.ts`           | `backend/src/api/`                 | `controladorSocio.ts`          |
+| Negocio              | `negocio.plantilla.ts`       | `backend/src/negocio/`             | `socio.ts`, `servicioSocio.ts` |
+| Datos                | `datos.plantilla.ts`         | `backend/src/datos/`               | `repositorioSocio.ts`          |
+| Pruebas              | `plantilla.test.ts`          | `backend/test/` o `frontend/test/` | `servicioSocio.test.ts`        |
+
+El template de presentación solo trae el componente. La llamada a la API no tiene template: se
+copia de los ejemplos reales `apiSocios.ts` (fetch y errores) y `useSocios.ts` (estado y acciones),
+porque los componentes nunca llaman a fetch (R-A01).
 
 ## Pasos para una entidad nueva en el backend
 

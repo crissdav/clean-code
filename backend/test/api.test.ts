@@ -67,6 +67,14 @@ describe('API /api/socios', () => {
     expect(respuesta.body.precio).toBe(210);
   });
 
+  it('devuelve los días que faltan para vencer según la fecha de referencia', async () => {
+    await api.post('/api/socios').send(SOCIO_VALIDO);
+
+    const respuesta = await api.get('/api/socios?hoy=2026-12-28');
+
+    expect(respuesta.body[0].diasParaVencer).toBe(4);
+  });
+
   it('responde 400 si el cuerpo no es un JSON válido', async () => {
     const respuesta = await api
       .post('/api/socios')

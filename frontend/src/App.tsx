@@ -27,7 +27,9 @@ export function App() {
       {error && <p className="error">{error}</p>}
       <AlertaRenovacion socios={porRenovar} />
       {edicion.modo === 'cerrado' ? (
-        <button onClick={() => setEdicion({ modo: 'nuevo' })}>+ Registrar socio</button>
+        <button className="boton-primario" onClick={() => setEdicion({ modo: 'nuevo' })}>
+          + Registrar socio
+        </button>
       ) : (
         <FormularioSocio
           socioInicial={edicion.modo === 'editar' ? edicion.socio : undefined}
