@@ -26,7 +26,7 @@
 | Ciclo       | VI · Semestre 2026-II                                                |
 | Unidad      | IV: Diseño de aplicación, integración y calidad (sesiones S27 y S28) |
 | Tema        | 3. Código limpio y estándares de codificación                        |
-| Docente     | [PENDIENTE: nombre completo del docente]                             |
+| Docente     | Acevedo Aliaga, Alberto Lucio                                        |
 | Integrantes | Dávila Isidro, Cristopher Leandro                                    |
 |             | Diaz Guzman, Nicole Geraldine                                        |
 |             | Guevara Cuchilla, Juan Alfredo                                       |
