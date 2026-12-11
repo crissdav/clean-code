@@ -112,7 +112,7 @@ clean-code/
 1. Antes de empezar una tarea: `git pull`, y luego `git switch -c <nombre>/<tarea>`, por ejemplo `nicole/t09-reglas-socio` (detalle en [`CONTRIBUTING.md`](../CONTRIBUTING.md)).
 2. Commits pequeños en español e imperativo, con el tipo delante: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `build` o `ci`. Si aplica una regla de la guía, se cita: `refactor: extrae validarMovimiento (R-D01)`.
 3. Antes de subir: `docker compose run --rm calidad` debe pasar.
-4. Pull request a `main`; lo aprueba otro integrante (Leandro → Lourdes → Juan → Nicole → Nicol → Leandro).
+4. Pull request a `main`; se une cuando GitHub Actions está en verde, sin esperar aprobación. La revisión de otro integrante es opcional (rueda: Leandro → Lourdes → Juan → Nicole → Nicol → Leandro).
 5. Nadie sube el trabajo de otro: cada commit lo hace su autor con su propia cuenta.
 6. El borrador inicial lo subió Leandro; por eso es importante que los demás tengan commits
    propios y visibles en su área.
