@@ -76,7 +76,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 - [ ] **T18 · Nicole:** `03-caso-de-negocio.md` y la sección 5.1 de `05-miniproducto.md` (diseño y diagrama de capas en Mermaid).
 - [ ] **T19 · Juan:** secciones 4.1 y 4.2 de `04-desarrollo.md` (preguntas guía 1 y 2).
-- [ ] **T20 · Lourdes:** sección 4.3 de `04-desarrollo.md` (pregunta guía 3, con código antes y después y la tabla de métricas).
+- [x] **T20 · Lourdes:** sección 4.3 de `04-desarrollo.md` (pregunta guía 3, con código antes y después y la tabla de métricas).
 - [ ] **T21 · Nicol:** secciones 5.2 y 5.3 de `05-miniproducto.md` y las capturas en `docs/capturas/` (incluidas la verificación en verde y GitHub Actions).
 - [ ] **T22 · Leandro:** `00-caratula.md`, `01-introduccion.md`, `06-resultados-y-conclusiones.md` (con una lección aprendida de cada integrante) y `08-anexos.md`.
 - [ ] **T23 · Todos:** agregar sus fuentes a `07-referencias.md`.
