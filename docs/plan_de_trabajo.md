@@ -64,7 +64,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 - [x] **T11 · Nicole:** actualizar los templates de negocio, datos y API en `plantillas/` para que coincidan con el código adaptado.
 - [x] **T12 · Nicol:** mejorar la pantalla de socios en React (colores del gimnasio, días que faltan para vencer, confirmar antes de eliminar) y actualizar sus pruebas.
 - [x] **T13 · Nicol:** actualizar el template de presentación en `plantillas/`.
-- [ ] **T14 · Todos:** cada uno agrega al menos una prueba nueva en su área.
+- [x] **T14 · Todos:** cada uno agrega al menos una prueba nueva en su área.
 
 ### Fase 3 · Refactorización y medición
 

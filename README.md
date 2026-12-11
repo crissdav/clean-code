@@ -63,7 +63,7 @@ Si cambian `package.json`, vuelvan a ejecutar `docker compose up --build`.
 ## Verificar que el código cumple la guía
 
 ```bash
-npm run verificar         # Prettier + ESLint + TypeScript + jscpd + 88 pruebas
+npm run verificar         # Prettier + ESLint + TypeScript + jscpd + 92 pruebas
 npm run medir-casos       # violaciones, función más larga y duplicación, antes y después
 npm run duplicados-caso2  # jscpd encuentra la duplicación que ESLint no ve
 ```

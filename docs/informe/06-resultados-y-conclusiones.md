@@ -6,7 +6,7 @@
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Reglas de la guía de estilo                              | 35: 22 se verifican con herramientas, total o parcialmente, y 13 en revisión de código |
 | Errores de ESLint, TypeScript y jscpd en el miniproducto | 0 (incluidos los templates)                                                            |
-| Pruebas automatizadas                                    | 88, todas aprobadas                                                                    |
+| Pruebas automatizadas                                    | 92, todas aprobadas                                                                    |
 | Violaciones de ESLint en los casos, antes → después      | 58 → 0                                                                                 |
 | Función más larga del caso 3                             | 34 → 15 líneas                                                                         |
 | Líneas duplicadas del caso 2                             | 13 → 2                                                                                 |
