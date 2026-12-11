@@ -43,20 +43,20 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 ### 1 · Proyecto (código)
 
-| Estado | Tarea                                                                                       | Quién            |
-| ------ | ------------------------------------------------------------------------------------------- | ---------------- |
-| 🟡     | T06 · Revisar con el equipo las 31 reglas de `GUIA_ESTILO.md`                               | Juan             |
-| ⬜     | T07 · Aprobar la guía en su pull request                                                    | Todos            |
-| ✅     | T08 · Ajustar ESLint, Prettier y jscpd a la guía; GitHub Actions en verde                   | Juan             |
-| ✅     | T09 · Revisar `Socio`: reglas, cálculo del vencimiento y servicio                           | Nicole           |
-| ✅     | T10 · Revisar tabla `socio`, repositorio y API (opcional: entidad `ClaseGrupal`)            | Nicole           |
-| ✅     | T11 · Templates de negocio, datos y API en `plantillas/`                                    | Nicole           |
-| ✅     | T12 · Mejorar la pantalla de socios en React (colores, días para vencer, confirmar borrado) | Nicol            |
-| ✅     | T13 · Template de presentación en `plantillas/`                                             | Nicol            |
-| 🟡     | T14 · Una prueba nueva en tu área                                                           | Todos (Nicol ✅) |
-| ⬜     | T15 · Revisar y mejorar los 3 casos de `casos_refactorizacion/`                             | Lourdes          |
-| ⬜     | T16 · Volver a medir: `npm run medir-casos` y `npm run duplicados-caso2`                    | Lourdes          |
-| ⬜     | T17 · `docker compose run --rm calidad` en verde en `main`                                  | Todos            |
+| Estado | Tarea                                                                                       | Quién         |
+| ------ | ------------------------------------------------------------------------------------------- | ------------- |
+| 🟡     | T06 · Revisar con el equipo las reglas de `GUIA_ESTILO.md` (ahora 35)                       | Juan          |
+| ⬜     | T07 · Aprobar la guía en su pull request                                                    | Todos         |
+| ✅     | T08 · Ajustar ESLint, Prettier y jscpd a la guía; GitHub Actions en verde                   | Juan          |
+| ✅     | T09 · Revisar `Socio`: reglas, cálculo del vencimiento y servicio                           | Nicole        |
+| ✅     | T10 · Revisar tabla `socio`, repositorio y API (opcional: entidad `ClaseGrupal`)            | Nicole        |
+| ✅     | T11 · Templates de negocio, datos y API en `plantillas/`                                    | Nicole        |
+| ✅     | T12 · Mejorar la pantalla de socios en React (colores, días para vencer, confirmar borrado) | Nicol         |
+| ✅     | T13 · Template de presentación en `plantillas/`                                             | Nicol         |
+| 🟡     | T14 · Una prueba nueva en tu área                                                           | Falta Leandro |
+| ⬜     | T15 · Revisar y mejorar los 3 casos de `casos_refactorizacion/`                             | Lourdes       |
+| ⬜     | T16 · Volver a medir: `npm run medir-casos` y `npm run duplicados-caso2`                    | Lourdes       |
+| ⬜     | T17 · `docker compose run --rm calidad` en verde en `main`                                  | Todos         |
 
 ### 2 · Informe (`docs/informe/`)
 
@@ -68,7 +68,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ✅     | T20 · 4.3 Casos analizados (antes y después, con métricas)                            | Lourdes |
 | ⬜     | T21 · 5.2 Pruebas y 5.3 Capturas                                                      | Nicol   |
 | ⬜     | T22 · Carátula, 1. Introducción, 6. Conclusiones (una lección por persona), 8. Anexos | Leandro |
-| ⬜     | T23 · Agregar tus fuentes a `07-referencias.md`                                       | Todos   |
+| 🟡     | T23 · Agregar tus fuentes a `07-referencias.md`                                       | Todos   |
 | ⬜     | T24 · Normas CIUNAS y script que genera el PDF (al final)                             | Leandro |
 
 ### 3 · Guion y video con IA (`docs/guion_video.md`)
