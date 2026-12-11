@@ -14,33 +14,35 @@ _Capas del miniproducto y dependencias entre sus módulos_
 ```mermaid
 flowchart TB
   subgraph presentacion["Presentación · frontend (React)"]
-    componentes["componentes/<br/>TablaSocios, FormularioSocio,<br/>AlertaRenovacion, Campo"]
-    servicios["servicios/<br/>useSocios (estado)<br/>apiSocios (cliente HTTP)"]
-    componentes --> servicios
+    paginas["paginas/<br/>PaginaInicio, PaginaLogin,<br/>PaginaSocios"]
+    componentes["componentes/<br/>TablaSocios, FormularioSocio,<br/>AlertaRenovacion, BarraSuperior…"]
+    servicios["servicios/<br/>useSocios, usePlanes (estado)<br/>clienteHttp (único fetch)"]
+    paginas --> componentes
+    paginas --> servicios
   end
 
   subgraph api["API · backend/src/api (Express)"]
-    controlador["controladorSocio<br/>rutas /api/socios"]
+    controlador["controladorSocio<br/>controladorAutenticacion<br/>controladorPlanes"]
     manejador["manejadorDeErrores<br/>error → código HTTP"]
   end
 
   subgraph negocio["Negocio · backend/src/negocio"]
-    servicio["ServicioSocio<br/>casos de uso"]
-    socio["socio.ts<br/>entidad, planes y reglas"]
+    servicio["ServicioSocio<br/>ServicioAutenticacion"]
+    socio["socio.ts, contrasenas.ts<br/>reglas y catálogo de planes"]
     fechas["fechas.ts"]
     errores["errores.ts"]
-    contrato[["RepositorioDeSocios<br/>(interfaz)"]]
+    contrato[["RepositorioDeSocios<br/>RepositorioDeUsuarios<br/>(interfaces)"]]
     servicio --> socio --> fechas
     servicio --> contrato
   end
 
   subgraph datos["Datos · backend/src/datos"]
-    repositorio["RepositorioSocio"]
+    repositorio["RepositorioSocio<br/>RepositorioUsuario"]
   end
 
-  bd[("SQLite<br/>tabla socio")]
+  bd[("SQLite<br/>tablas socio y usuario")]
 
-  servicios -- "HTTP + JSON" --> controlador
+  servicios -- "HTTP + JSON + token" --> controlador
   controlador --> servicio
   manejador --> errores
   repositorio -. "implementa" .-> contrato
@@ -50,10 +52,14 @@ flowchart TB
 _Nota._ Elaboración propia. La flecha punteada indica que la capa de datos implementa una interfaz
 definida por la capa de negocio.
 
-**Presentación.** Es la interfaz en React. Los componentes solo muestran datos y capturan lo que
-escribe el usuario; no validan reglas del negocio ni llaman a la API directamente. Todo el acceso a
-la API está en `servicios/`: `apiSocios.ts` envía las peticiones y `useSocios.ts` guarda el estado
-de la pantalla.
+**Presentación.** Es la interfaz en React, con tres pantallas: la landing pública (`/`), el login
+(`/login`) y la pantalla de socios (`/socios`), que solo se muestra con la sesión iniciada. Las
+páginas coordinan componentes y servicios; los componentes solo muestran datos y capturan lo que
+escribe el usuario. Ninguno valida reglas del negocio ni llama a la API directamente. Todo el
+acceso a la API está en `servicios/`: `clienteHttp.ts` es el único que llama a `fetch`, agrega el
+token de la sesión y traduce los errores; `apiSocios.ts`, `apiAutenticacion.ts` y `apiPlanes.ts`
+definen las rutas, y `useSocios.ts` guarda el estado de la pantalla. El estilo visual se describe
+en `docs/estilo_visual.md`.
 
 **API.** `controladorSocio.ts` asocia cada URL con un caso de uso y convierte el resultado en JSON.
 Los errores no se manejan en cada ruta, sino en un solo lugar, `manejadorDeErrores.ts`, que traduce
@@ -89,19 +95,25 @@ lugar, `backend/src/app.ts`.
 ### Endpoints de la API
 
 **Tabla 4**
-_Endpoints de la API de socios_
+_Endpoints de la API_
 
 | Método | Ruta                      | Qué hace                                       | Respuesta correcta | Errores posibles |
 | ------ | ------------------------- | ---------------------------------------------- | ------------------ | ---------------- |
-| GET    | `/api/socios`             | Lista los socios ordenados por nombre          | 200                | —                |
-| GET    | `/api/socios/por-renovar` | Lista las membresías vencidas o por vencer     | 200                | —                |
-| GET    | `/api/socios/:dni`        | Devuelve un socio                              | 200                | 404              |
-| POST   | `/api/socios`             | Registra un socio y calcula vencimiento/precio | 201                | 400, 409         |
-| PUT    | `/api/socios/:dni`        | Actualiza o renueva un socio                   | 200                | 400, 404         |
-| DELETE | `/api/socios/:dni`        | Elimina un socio                               | 204                | 404              |
+| GET    | `/api/planes`             | Lista los planes con su duración y precio      | 200                | —                |
+| POST   | `/api/auth/login`         | Inicia sesión y devuelve un token              | 200                | 401              |
+| POST   | `/api/auth/logout`        | Cierra la sesión del token enviado             | 204                | —                |
+| GET    | `/api/socios`             | Lista los socios ordenados por nombre          | 200                | 401              |
+| GET    | `/api/socios/por-renovar` | Lista las membresías vencidas o por vencer     | 200                | 401              |
+| GET    | `/api/socios/:dni`        | Devuelve un socio                              | 200                | 401, 404         |
+| POST   | `/api/socios`             | Registra un socio y calcula vencimiento/precio | 201                | 400, 401, 409    |
+| PUT    | `/api/socios/:dni`        | Actualiza o renueva un socio                   | 200                | 400, 401, 404    |
+| DELETE | `/api/socios/:dni`        | Elimina un socio                               | 204                | 401, 404         |
 
-_Nota._ 400: datos que incumplen una regla o JSON mal formado; 404: el DNI no existe; 409: el DNI
-ya está registrado.
+_Nota._ 400: datos que incumplen una regla o JSON mal formado; 401: credenciales incorrectas, o
+petición sin una sesión válida (cabecera `Authorization: Bearer <token>`); 404: el DNI no existe;
+409: el DNI ya está registrado. Las rutas `/api/socios` pasan antes por el middleware
+`exigirSesion`. Las contraseñas se guardan cifradas con scrypt y una sal aleatoria, y la sesión
+vence a las 8 horas.
 
 ### Flujo de un registro
 
@@ -141,7 +153,7 @@ _Nota._ Elaboración propia.
 
 ### Modelo de datos
 
-La base de datos tiene una sola tabla, `socio`, con el DNI como clave primaria. Se guardan también
+La tabla principal es `socio`, con el DNI como clave primaria. Se guardan también
 la fecha de vencimiento y el precio, aunque los calcula el negocio, por dos razones: la consulta de
 membresías por renovar no necesita recalcularlos para cada socio, y el precio debe conservar el
 monto que el socio pagó aunque la tarifa cambie después.
@@ -155,6 +167,9 @@ monto que el socio pagó aunque la tarifa cambie después.
 | `fecha_inicio`      | TEXT    | Fecha de inicio, formato `AAAA-MM-DD`                |
 | `fecha_vencimiento` | TEXT    | Calculada por el negocio al registrar o renovar      |
 | `precio`            | REAL    | Soles cobrados según el plan, al registrar o renovar |
+
+La tabla `usuario` guarda al personal que puede iniciar sesión: `nombre_usuario` (clave primaria)
+y `contrasena_cifrada`, con la sal y el resultado de scrypt. Nunca se guarda la contraseña.
 
 ### Templates por capa
 

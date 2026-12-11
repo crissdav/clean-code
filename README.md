@@ -2,7 +2,8 @@
 
 Miniproducto del **Tema 3** de la Unidad IV del curso _Diseño Detallado de Software_
 (IS040603, UNAS, 2026-II). Implementa el CRUD de socios y membresías de un
-gimnasio de Tingo María, con alerta de membresías por vencer, un backend en **Node.js + Express** y un frontend en **React**,
+gimnasio de Tingo María, con alerta de membresías por vencer, una landing pública con los planes
+y un login para el personal. Tiene un backend en **Node.js + Express** y un frontend en **React**,
 ambos en **TypeScript**, siguiendo la [guía de estilo del equipo](GUIA_ESTILO.md)
 y usando los [templates de código por capa](plantillas/README.md).
 
@@ -16,6 +17,7 @@ y usando los [templates de código por capa](plantillas/README.md).
 | [Plan de trabajo](docs/plan_de_trabajo.md) | Roles, 26 tareas y fases del equipo                 |
 | [Cómo contribuir](CONTRIBUTING.md)         | Ramas, commits, pull requests y revisión cruzada    |
 | [Guía de estilo](GUIA_ESTILO.md)           | Las 35 reglas del equipo y cómo se verifican        |
+| [Estilo visual](docs/estilo_visual.md)     | Pantallas, paleta, accesibilidad y decisiones       |
 | [Capturas](docs/capturas/)                 | Pantallas de la aplicación para el informe          |
 
 ## Requisitos
@@ -24,13 +26,32 @@ y usando los [templates de código por capa](plantillas/README.md).
   incluido en Node, así que no hace falta instalar ninguna base de datos.
 - Git y VS Code con las extensiones ESLint y Prettier.
 
+## Pantallas y usuario inicial
+
+| Dirección                    | Pantalla                                    |
+| ---------------------------- | ------------------------------------------- |
+| http://localhost:5173/       | Landing pública con los planes y su precio  |
+| http://localhost:5173/login  | Inicio de sesión del personal               |
+| http://localhost:5173/socios | CRUD de socios; solo con la sesión iniciada |
+
+La API de socios responde **401** sin sesión. El primer usuario se crea al arrancar el backend con
+las variables `USUARIO_ADMIN` y `CONTRASENA_ADMIN`, que **no se escriben en el código** (R-S02):
+
+```bash
+cp .env.example .env   # luego cambia la contraseña dentro de .env
+```
+
+`.env` no se sube al repositorio. Docker lo lee solo; sin Docker, define las dos variables en la
+terminal antes de arrancar el backend. Si el usuario ya existe, cambiar `.env` no cambia su
+contraseña: borra el volumen `datos-desarrollo` (o `backend/gimnasio.db`) para crearlo de nuevo.
+
 ## Instalación y ejecución sin Docker
 
 ```bash
 git clone <URL-del-repositorio>
 cd clean-code
 npm install
-npm run dev --workspace backend     # terminal 1: API en http://localhost:3000/api/socios
+npm run dev --workspace backend     # terminal 1: API en http://localhost:3000/api
 npm run dev --workspace frontend    # terminal 2: app en http://localhost:5173
 ```
 
@@ -51,6 +72,7 @@ Node ni dependencias en la PC: todo corre en contenedores.
 | `api` + `web` | Versión de producción con nginx, en http://localhost:8080 | `docker compose --profile produccion up --build` |
 
 ```bash
+cp .env.example .env             # primera vez: usuario inicial (cambia la contraseña)
 docker compose up --build        # primera vez (descarga e instala todo)
 docker compose up                # las siguientes veces
 docker compose down              # detener
@@ -65,7 +87,7 @@ Si cambian `package.json`, vuelvan a ejecutar `docker compose up --build`.
 ## Verificar que el código cumple la guía
 
 ```bash
-npm run verificar         # Prettier + ESLint + TypeScript + jscpd + 92 pruebas
+npm run verificar         # Prettier + ESLint + TypeScript + jscpd + 111 pruebas
 npm run medir-casos       # violaciones, función más larga y duplicación, antes y después
 npm run duplicados-caso2  # jscpd encuentra la duplicación que ESLint no ve
 ```
@@ -74,12 +96,18 @@ npm run duplicados-caso2  # jscpd encuentra la duplicación que ESLint no ve
 
 ```
 backend/src/
-  api/        controladorSocio.ts, manejadorDeErrores.ts     (adaptador HTTP)
-  negocio/    socio.ts, servicioSocio.ts, fechas.ts, errores.ts (reglas del negocio)
-  datos/      repositorioSocio.ts (SQLite)                    (acceso a datos)
+  api/        controladorSocio.ts, controladorAutenticacion.ts, controladorPlanes.ts,
+              manejadorDeErrores.ts                                 (adaptador HTTP)
+  negocio/    socio.ts, servicioSocio.ts, servicioAutenticacion.ts, contrasenas.ts,
+              fechas.ts, errores.ts                                 (reglas del negocio)
+  datos/      repositorioSocio.ts, repositorioUsuario.ts (SQLite)   (acceso a datos)
 frontend/src/
-  componentes/  TablaSocios, FormularioSocio, AlertaRenovacion, Campo  (presentación)
-  servicios/    apiSocios.ts (cliente HTTP), useSocios.ts (estado)
+  paginas/      PaginaInicio, PaginaLogin, PaginaSocios              (pantallas)
+  componentes/  BarraSuperior, TarjetaPlan, TablaSocios, FormularioSocio,
+                AlertaRenovacion, Campo                              (presentación)
+  servicios/    clienteHttp.ts (único fetch), apiSocios, apiAutenticacion, apiPlanes,
+                useSocios, usePlanes, sesion.ts, navegacion.ts
+frontend/public/imagenes/   foto de la portada
 plantillas/     templates de código para cada capa y para pruebas
 casos_refactorizacion/
   caso1_nombres/        nombres ambiguos y números mágicos

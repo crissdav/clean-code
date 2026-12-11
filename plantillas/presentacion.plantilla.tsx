@@ -4,8 +4,8 @@
  * lo marcado con PENDIENTE. Ejemplo real: TablaSocios.tsx.
  *
  * La llamada a la API no va aquí, sino en frontend/src/servicios/ (R-A01): copie apiSocios.ts
- * (fetch y RespuestaDeApiError) y useSocios.ts (estado y acciones). Así el componente solo
- * muestra datos y avisa por callbacks, y se prueba sin levantar el servidor.
+ * (rutas de la API, que usan enviar() de clienteHttp.ts) y useSocios.ts (estado y acciones). Así
+ * el componente solo muestra datos y avisa por callbacks, y se prueba sin levantar el servidor.
  */
 import type { Entidad } from './negocio.plantilla.ts'; // PENDIENTE: importe desde '../tipos/'.
 

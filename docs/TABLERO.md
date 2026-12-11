@@ -57,6 +57,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ⬜     | T15 · Revisar y mejorar los 3 casos de `casos_refactorizacion/`                             | Lourdes |
 | ⬜     | T16 · Volver a medir: `npm run medir-casos` y `npm run duplicados-caso2`                    | Lourdes |
 | ⬜     | T17 · `docker compose run --rm calidad` en verde en `main`                                  | Todos   |
+| 🟡     | T27 · Landing, login con usuarios en el backend y rediseño oscuro con magenta               | Nicol   |
 
 ### 2 · Informe (`docs/informe/`)
 
