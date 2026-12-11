@@ -28,8 +28,11 @@ describe Fowler (2018) y con la regla R-P03 de la guía de estilo:
    longitud de la función más larga y las líneas repetidas; con `npm run duplicados-caso2` se midió
    la duplicación del caso 2 con jscpd.
 
-Las 11 pruebas de `casos_refactorizacion/casos.test.ts` pasan, lo que confirma que en los tres
-casos el comportamiento observable no cambió.
+Las 16 pruebas de `casos_refactorizacion/casos.test.ts` pasan, lo que confirma que en los tres
+casos el comportamiento observable no cambió. Las pruebas cubren tanto los datos válidos como los
+inválidos: en el caso 3, por ejemplo, se comprueba que cada uno de los cinco códigos de error de la
+versión original (del `-1` al `-5`) corresponde ahora a una excepción, y que una inscripción
+rechazada no descuenta ningún cupo.
 
 ### Resultados generales
 
