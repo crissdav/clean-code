@@ -173,14 +173,3 @@ una futura `ClaseGrupal`.
 ## 5.3 Capturas de pantalla
 
 <!-- PENDIENTE: Nicol (T21). -->
-
----
-
-<!-- Referencias de esta sección: copiarlas a 07-referencias.md (tarea T23). -->
-
-## Referencias usadas en este capítulo
-
-Fowler, M. (2002). _Patterns of enterprise application architecture_. Addison-Wesley.
-
-Martin, R. C. (2017). _Clean architecture: A craftsman's guide to software structure and design_.
-Prentice Hall.
