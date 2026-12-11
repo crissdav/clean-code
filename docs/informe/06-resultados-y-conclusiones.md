@@ -20,3 +20,9 @@
 5. DRY, KISS y YAGNI también se contradicen a veces: repetir el tipo `Socio` en el frontend va contra DRY, pero el equipo eligió KISS y dejó escrita la razón.
 
 **Lecciones aprendidas.** (Completar: una por integrante.)
+
+- **Nicole Diaz:** "Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie ve."
+  Todas las pruebas del vencimiento usaban fechas de inicio a comienzo o a mitad de mes, y pasaban,
+  pero un plan mensual iniciado el 31 de enero vencía el 3 de marzo. El error apareció recién al
+  probar a propósito un caso límite: fin de mes y año bisiesto. Desde entonces, cada regla se prueba
+  también en sus bordes, no solo con datos típicos.
