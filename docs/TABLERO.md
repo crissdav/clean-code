@@ -27,7 +27,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 1. Cada uno trabaja en una rama propia: `git switch -c nombre/tarea` (ejemplo: `nicole/t09-reglas-socio`). Todo el flujo está en [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 2. Antes de subir: `docker compose run --rm calidad` en verde.
-3. Pull request a `main` y lo revisa otro integrante: Leandro → Lourdes → Juan → Nicole → Nicol → Leandro.
+3. Pull request a `main`; cada uno une el suyo cuando GitHub Actions está en verde. La revisión de otro integrante es opcional.
 4. Nadie sube el trabajo de otro. Nadie entrega lo que no entiende.
 
 ## Tablero
