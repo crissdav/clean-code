@@ -34,7 +34,7 @@ docker compose run --rm calidad            # debe pasar en verde antes de subir
 git push -u origin nombre/tarea
 ```
 
-Luego abre un **pull request a `main`** en GitHub y asigna a tu revisor (sección 5).
+Luego abre un **pull request a `main`** en GitHub (sección 5).
 
 ### Nombre de la rama
 
@@ -80,14 +80,14 @@ docker compose run --rm calidad   # o, sin Docker: npm run verificar
 Ejecuta Prettier, ESLint, TypeScript, jscpd y las pruebas. Si falla, se corrige antes de hacer
 push. Para corregir solo el formato: `npm run formato:corregir`.
 
-## 5. Pull request y revisión cruzada
+## 5. Pull request y revisión
 
-Nadie sube directo a `main`: todo entra por pull request con **una aprobación** y **GitHub
-Actions en verde** (regla R-G02). GitHub no lo impide, porque el repositorio es privado y no tiene
-protección de ramas: es un acuerdo del equipo y cada uno es responsable de cumplirlo. Si GitHub
-Actions marca en rojo un pull request, no se une hasta corregirlo.
+Nadie sube directo a `main`: todo entra por pull request con **GitHub Actions en verde** (regla
+R-G02). Si GitHub Actions marca en rojo un pull request, no se une hasta corregirlo. GitHub no lo
+impide, porque el repositorio es privado y no tiene protección de ramas: es un acuerdo del equipo.
 
-Cada pull request lo revisa la persona que sigue en la rueda:
+**No hace falta esperar una aprobación** para unir el pull request. La revisión es opcional: si
+quieres que alguien mire tu cambio, pídeselo a la persona que sigue en la rueda:
 
 | Autor del pull request | Lo revisa |
 | ---------------------- | --------- |
@@ -102,16 +102,15 @@ Cada pull request lo revisa la persona que sigue en la rueda:
 - Qué tarea cierra (`T09`) y qué cambió, en dos o tres líneas.
 - Cómo probarlo, si aplica (qué pantalla abrir o qué orden ejecutar).
 
-**El revisor**:
+**El revisor**, si se le pide revisar:
 
-- Usa la [lista de revisión](GUIA_ESTILO.md#9-lista-de-revisión-de-código-para-el-revisor) de la
+- Usa la [lista de revisión](GUIA_ESTILO.md#10-lista-de-revisión-de-código-para-el-revisor) de la
   guía de estilo.
-- Comenta en las líneas concretas y pide cambios si algo no cumple la guía. El formato no se
-  discute: lo decide Prettier (R-F02).
-- Aprueba cuando todo está bien. Intenta revisar en menos de 48 horas.
+- Comenta en las líneas concretas si algo no cumple la guía. El formato no se discute: lo decide
+  Prettier (R-F02).
 
-**El autor** hace el merge después de la aprobación con **Create a merge commit** (no _Squash_),
-para que se conserven sus commits en el historial. Luego borra su rama.
+**El autor** une su pull request con **Create a merge commit** (no _Squash_), para que se conserven
+sus commits en el historial. Luego borra su rama.
 
 ## 6. Si algo sale mal
 
