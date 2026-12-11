@@ -1,47 +1,19 @@
-/** Pantalla principal: coordina la tabla, el formulario y la alerta de renovación. */
-import { useState } from 'react';
-
-import { AlertaRenovacion } from './componentes/AlertaRenovacion.tsx';
-import { FormularioSocio } from './componentes/FormularioSocio.tsx';
-import { TablaSocios } from './componentes/TablaSocios.tsx';
-import { useSocios } from './servicios/useSocios.ts';
-import type { DatosDeSocio, Socio } from './tipos/socio.ts';
-
-type Edicion = { modo: 'cerrado' } | { modo: 'nuevo' } | { modo: 'editar'; socio: Socio };
+/** Elige la pantalla según la dirección del navegador. */
+import { PaginaInicio } from './paginas/PaginaInicio.tsx';
+import { PaginaLogin } from './paginas/PaginaLogin.tsx';
+import { PaginaSocios } from './paginas/PaginaSocios.tsx';
+import { RUTAS, useRutaActual } from './servicios/navegacion.ts';
+import { leerSesion } from './servicios/sesion.ts';
 
 /** Componente raíz de FitSelva Gym. */
 export function App() {
-  const { socios, porRenovar, error, guardar, eliminar } = useSocios();
-  const [edicion, setEdicion] = useState<Edicion>({ modo: 'cerrado' });
-
-  const alGuardar = async (socio: DatosDeSocio) => {
-    const guardado = await guardar(socio, edicion.modo === 'nuevo');
-    if (guardado) {
-      setEdicion({ modo: 'cerrado' });
-    }
-  };
-
-  return (
-    <main>
-      <h1>FitSelva Gym · Socios y membresías</h1>
-      {error && <p className="error">{error}</p>}
-      <AlertaRenovacion socios={porRenovar} />
-      {edicion.modo === 'cerrado' ? (
-        <button className="boton-primario" onClick={() => setEdicion({ modo: 'nuevo' })}>
-          + Registrar socio
-        </button>
-      ) : (
-        <FormularioSocio
-          socioInicial={edicion.modo === 'editar' ? edicion.socio : undefined}
-          alGuardar={alGuardar}
-          alCancelar={() => setEdicion({ modo: 'cerrado' })}
-        />
-      )}
-      <TablaSocios
-        socios={socios}
-        alEditar={(socio) => setEdicion({ modo: 'editar', socio })}
-        alEliminar={eliminar}
-      />
-    </main>
-  );
+  const ruta = useRutaActual();
+  if (ruta === RUTAS.login) {
+    return <PaginaLogin />;
+  }
+  if (ruta === RUTAS.socios) {
+    // Sin sesión, /socios muestra el login; al entrar, la misma dirección muestra los socios.
+    return leerSesion() ? <PaginaSocios /> : <PaginaLogin />;
+  }
+  return <PaginaInicio />;
 }

@@ -2,13 +2,16 @@
 import type { NextFunction, Request, Response } from 'express';
 
 import {
+  CredencialesInvalidasError,
   DniDuplicadoError,
+  SesionInvalidaError,
   SocioInvalidoError,
   SocioNoEncontradoError,
 } from '../negocio/errores.ts';
 import {
   HTTP_CONFLICTO,
   HTTP_ERROR_INTERNO,
+  HTTP_NO_AUTORIZADO,
   HTTP_NO_ENCONTRADO,
   HTTP_SOLICITUD_INVALIDA,
 } from './codigosHttp.ts';
@@ -17,6 +20,8 @@ const CODIGO_HTTP_POR_ERROR = new Map<string, number>([
   [SocioInvalidoError.name, HTTP_SOLICITUD_INVALIDA],
   [SocioNoEncontradoError.name, HTTP_NO_ENCONTRADO],
   [DniDuplicadoError.name, HTTP_CONFLICTO],
+  [CredencialesInvalidasError.name, HTTP_NO_AUTORIZADO],
+  [SesionInvalidaError.name, HTTP_NO_AUTORIZADO],
 ]);
 // express.json() marca así el error cuando el cuerpo de la petición no es un JSON válido.
 const TIPO_JSON_INVALIDO = 'entity.parse.failed';

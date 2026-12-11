@@ -25,3 +25,10 @@ export interface Socio {
 
 /** Lo que el usuario escribe en el formulario; el backend calcula el vencimiento, precio y días. */
 export type DatosDeSocio = Omit<Socio, 'fechaVencimiento' | 'precio' | 'diasParaVencer'>;
+
+/** Plan con su duración en meses y su precio en soles, como lo devuelve GET /api/planes. */
+export interface PlanDeMembresia {
+  plan: Plan;
+  meses: number;
+  precio: number;
+}

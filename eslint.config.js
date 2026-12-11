@@ -113,8 +113,8 @@ export default tseslint.config(
     },
   },
   {
-    // R-A01: los componentes React no llaman a la API directamente; usan servicios/
-    files: ['frontend/src/componentes/**'],
+    // R-A01: los componentes y las páginas React no llaman a la API directamente; usan servicios/
+    files: ['frontend/src/componentes/**', 'frontend/src/paginas/**'],
     rules: {
       'no-restricted-globals': [
         'error',

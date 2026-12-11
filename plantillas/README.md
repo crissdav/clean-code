@@ -13,8 +13,10 @@ nombre real y complete lo marcado con `PENDIENTE`.
 | Pruebas              | `plantilla.test.ts`          | `backend/test/` o `frontend/test/` | `servicioSocio.test.ts`        |
 
 El template de presentación solo trae el componente. La llamada a la API no tiene template: se
-copia de los ejemplos reales `apiSocios.ts` (fetch y errores) y `useSocios.ts` (estado y acciones),
-porque los componentes nunca llaman a fetch (R-A01).
+copia de los ejemplos reales `apiSocios.ts` (rutas de la API) y `useSocios.ts` (estado y acciones),
+porque los componentes y las páginas nunca llaman a fetch (R-A01). Ninguno de los dos llama a
+`fetch` directamente: usan `enviar()` de `clienteHttp.ts`, que agrega el token de la sesión y
+traduce los errores en un solo lugar.
 
 ## Pasos para una entidad nueva en el backend
 

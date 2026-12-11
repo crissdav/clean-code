@@ -29,6 +29,9 @@ services:
     environment:
       <<: *entorno-desarrollo
       RUTA_BD: /datos/gimnasio.db
+      # Usuario para entrar la primera vez; se lee del archivo .env (ver .env.example, R-S02).
+      USUARIO_ADMIN: ${USUARIO_ADMIN:-}
+      CONTRASENA_ADMIN: ${CONTRASENA_ADMIN:-}
     volumes:
       - ./:/app
       - /app/node_modules
@@ -64,6 +67,9 @@ services:
     build:
       context: .
       target: api
+    environment:
+      USUARIO_ADMIN: ${USUARIO_ADMIN:-}
+      CONTRASENA_ADMIN: ${CONTRASENA_ADMIN:-}
     volumes:
       - datos-produccion:/datos
     profiles: [produccion]
