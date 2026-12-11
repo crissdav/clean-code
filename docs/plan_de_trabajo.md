@@ -47,7 +47,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 - [x] **T01 · Todos (reunión):** confirmar el caso del gimnasio con el docente y, si existen, reunir el modelo de datos y los prototipos GUI de las unidades anteriores en `docs/disenos-previos/`.
 - [x] **T02 · Todos:** clonar el repo, instalar Docker Desktop y comprobar que `docker compose up --build` y `docker compose run --rm calidad` funcionan en su PC.
-- [x] **T03 · Leandro:** escribir `CONTRIBUTING.md` con el flujo de ramas, el formato de commits y la revisión cruzada. No se protege `main` (el repo es privado): que todo entre por pull request es un acuerdo del equipo.
+- [x] **T03 · Leandro:** escribir `CONTRIBUTING.md` con el flujo de ramas, el formato de commits y la revisión (opcional). No se protege `main` (el repo es privado): que todo entre por pull request es un acuerdo del equipo.
 - [x] **T04 · Leandro:** dividir `docs/informe.md` en un archivo por sección dentro de `docs/informe/` (`00-caratula.md` … `08-anexos.md`), para que cada uno edite el suyo sin conflictos.
 
 ### Fase 1 · Investigación y guía de estilo
@@ -65,26 +65,27 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 - [x] **T12 · Nicol:** mejorar la pantalla de socios en React (colores del gimnasio, días que faltan para vencer, confirmar antes de eliminar) y actualizar sus pruebas.
 - [x] **T13 · Nicol:** actualizar el template de presentación en `plantillas/`.
 - [x] **T14 · Todos:** cada uno agrega al menos una prueba nueva en su área.
+- [ ] **T27 · Nicol:** landing pública con los planes, login del personal con usuarios en el backend (la API de socios exige sesión) y rediseño con tema oscuro y acentos magenta; el estilo está en `docs/estilo_visual.md`.
 
 ### Fase 3 · Refactorización y medición
 
 - [ ] **T15 · Lourdes:** revisar los 3 casos de `casos_refactorizacion/`: mejorarlos o reemplazar alguno por un fragmento real que el linter haya rechazado durante la fase 2.
 - [ ] **T16 · Lourdes:** mantener primero la prueba que compara antes y después, y luego refactorizar; volver a medir con `npm run medir-casos` y `npm run duplicados-caso2`.
-- [ ] **T17 · Todos:** `docker compose run --rm calidad` en verde en `main`.
+- [x] **T17 · Todos:** `docker compose run --rm calidad` en verde en `main`.
 
 ### Fase 4 · Informe (cada uno su archivo en `docs/informe/`)
 
 - [x] **T18 · Nicole:** `03-caso-de-negocio.md` y la sección 5.1 de `05-miniproducto.md` (diseño y diagrama de capas en Mermaid).
 - [x] **T19 · Juan:** secciones 4.1 y 4.2 de `04-desarrollo.md` (preguntas guía 1 y 2).
 - [x] **T20 · Lourdes:** sección 4.3 de `04-desarrollo.md` (pregunta guía 3, con código antes y después y la tabla de métricas).
-- [ ] **T21 · Nicol:** secciones 5.2 y 5.3 de `05-miniproducto.md` y las capturas en `docs/capturas/` (incluidas la verificación en verde y GitHub Actions).
+- [x] **T21 · Leandro (en lugar de Nicol, que estaba con la T27):** secciones 5.2 (tabla de las 111 pruebas por grupo) y 5.3 (capturas del login y de la pantalla de socios) de `05-miniproducto.md`. Las capturas de la verificación en verde y de GitHub Actions se dejaron fuera por el límite de páginas.
 - [ ] **T22 · Leandro:** `00-caratula.md`, `01-introduccion.md`, `06-resultados-y-conclusiones.md` (con una lección aprendida de cada integrante) y `08-anexos.md`.
 - [ ] **T23 · Todos:** agregar sus fuentes a `07-referencias.md`.
 
 ### Fase 5 · Cierre (cuando todo lo anterior esté terminado)
 
 - [ ] **T24 · Leandro (con Claude):** revisar la redacción con las normas CIUNAS y crear el script que genera `informe.pdf` desde `docs/informe/` dentro de Docker.
-- [ ] **T25 · Leandro:** elegir con el equipo cómo se hará el video con IA (herramienta, voces y si se agregan clips reales) a partir del guion; producirlo y subirlo con permiso de visualización.
+- [ ] **T25 · Leandro:** elegir con el equipo cómo se hará el video con IA (herramienta, voces y si se agregan clips reales) a partir del guion; producirlo y subirlo con permiso de visualización. Propuesta en curso: las escenas animadas se hacen con Remotion en `video/` (ya está la parte 1: escenas 1 y 3).
 - [ ] **T26 · Leandro:** poner los enlaces del repo y del video en los anexos, generar el PDF final y entregar.
 
 ## 4. Estructura del repositorio
@@ -100,7 +101,10 @@ clean-code/
 │  ├─ capturas/             Nicol
 │  ├─ disenos-previos/      todos (T01)
 │  ├─ guion_video.md        guion para el video con IA
+│  ├─ estilo_visual.md      colores y tipografía de la interfaz, Nicol
 │  └─ plan_de_trabajo.md    este archivo
+├─ video/                   Leandro: escenas animadas del video (Remotion)
+├─ scripts/generarInforme.mjs  Leandro: genera informe.pdf (T24)
 ├─ GUIA_ESTILO.md           Juan
 ├─ eslint.config.js …       Juan
 ├─ Dockerfile, compose.yaml Leandro

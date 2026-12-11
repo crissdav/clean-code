@@ -56,7 +56,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ✅     | T14 · Una prueba nueva en tu área                                                           | Todos   |
 | ⬜     | T15 · Revisar y mejorar los 3 casos de `casos_refactorizacion/`                             | Lourdes |
 | ⬜     | T16 · Volver a medir: `npm run medir-casos` y `npm run duplicados-caso2`                    | Lourdes |
-| ⬜     | T17 · `docker compose run --rm calidad` en verde en `main`                                  | Todos   |
+| ✅     | T17 · `docker compose run --rm calidad` en verde en `main`                                  | Todos   |
 | 🟡     | T27 · Landing, login con usuarios en el backend y rediseño oscuro con magenta               | Nicol   |
 
 ### 2 · Informe (`docs/informe/`)
@@ -67,7 +67,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ✅     | T18 · 3. Caso de negocio y 5.1 Diseño (diagrama de capas)                             | Nicole  |
 | ✅     | T19 · 4.1 Estándares adoptados y 4.2 Cómo se verifica                                 | Juan    |
 | ✅     | T20 · 4.3 Casos analizados (antes y después, con métricas)                            | Lourdes |
-| ⬜     | T21 · 5.2 Pruebas y 5.3 Capturas                                                      | Nicol   |
+| ✅     | T21 · 5.2 Pruebas y 5.3 Capturas                                                      | Leandro |
 | 🟡     | T22 · Carátula, 1. Introducción, 6. Conclusiones (una lección por persona), 8. Anexos | Leandro |
 | 🟡     | T23 · Agregar tus fuentes a `07-referencias.md`                                       | Todos   |
 | 🟡     | T24 · Normas CIUNAS y script que genera el PDF (al final)                             | Leandro |
@@ -79,7 +79,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | 🟡     | G1 · Leer el guion y corregir el texto de las escenas de tu área                           | Todos   |
 | ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas                | Lourdes |
 | ⬜     | G3 · Elegir juntos cómo se hará el video con IA (herramienta, voces y si van clips reales) | Todos   |
-| ⬜     | T25 · Producir el video con IA y subirlo                                                   | Leandro |
+| 🟡     | T25 · Producir el video y subirlo (animaciones en `video/` con Remotion; parte 1 lista)    | Leandro |
 | ⬜     | T26 · Enlaces en los anexos, PDF final y entrega                                           | Leandro |
 
 ## Escenas del guion por área

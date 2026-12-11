@@ -9,7 +9,9 @@ gestión, sino mostrar cómo se aplica y se verifica un estándar de codificaci�
 
 **Alcance.** El sistema registra, consulta, actualiza (o renueva) y elimina socios; calcula la
 fecha de vencimiento y el precio de cada membresía, y avisa qué membresías vencieron o vencen en
-los próximos siete días. Quedan fuera los pagos, la asistencia y las clases grupales.
+los próximos siete días. Solo el personal del gimnasio puede gestionar socios, después de iniciar
+sesión; el público ve una página de inicio con los planes y sus precios. Quedan fuera los pagos,
+la asistencia y las clases grupales.
 
 **Planes.** Hay cuatro planes, con precios de referencia que bajan el costo mensual a mayor
 permanencia: mensual (S/ 80), trimestral (S/ 210), semestral (S/ 390) y anual (S/ 720). Duración y

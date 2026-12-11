@@ -146,11 +146,14 @@ para los tres casos; luego `casos.test.ts` en verde.
 
 ## Escena 8 · La aplicación funcionando (6:45 – 8:00) · 🎤 Nicol
 
-**En pantalla:** navegador en http://localhost:5173: registrar un socio válido, intentar uno
-con DNI de 3 dígitos y 12 años (aparecen los mensajes de error) y ver la alerta de membresías por renovar.
-**Texto sobreimpreso:** "CRUD de socios hecho con los templates"
+**En pantalla:** navegador en http://localhost:5173: la landing con los planes, el login (primero
+con una contraseña incorrecta, luego la correcta), registrar un socio válido, intentar uno con DNI
+de 3 dígitos y 12 años (aparecen los mensajes de error) y ver la alerta de membresías por renovar.
+**Texto sobreimpreso:** "CRUD de socios hecho con los templates · solo con sesión iniciada"
 
-> Esta es la interfaz en React. Registro a un socio con su plan y el sistema calcula solo la
+> Esta es la interfaz en React. La landing muestra los planes a cualquiera, pero la gestión de
+> socios es solo para el personal: sin sesión, la API responde 401. Si la contraseña es
+> incorrecta, el mensaje no dice cuál de los dos datos falló. Ya dentro, registro a un socio con su plan y el sistema calcula solo la
 > fecha de vencimiento. Si ingreso un DNI incompleto o una edad menor a 14 años, el sistema lo
 > rechaza con un mensaje claro: esa regla vive en la capa de negocio, no en la pantalla. Cuando
 > una membresía vence en una semana o menos, aparece la alerta de renovación. Los componentes son pequeños y el acceso a la API está solo en la carpeta de

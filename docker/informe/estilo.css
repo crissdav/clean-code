@@ -193,6 +193,10 @@ figure svg {
   max-width: 100%;
   max-height: 18cm;
 }
+/* Captura con su número, título y nota: no se separan entre páginas. */
+.figura {
+  break-inside: avoid;
+}
 figcaption {
   font-size: 11pt;
   text-align: justify;
