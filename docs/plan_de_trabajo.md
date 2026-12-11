@@ -55,7 +55,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 - [x] **T05 · Lourdes:** profundizar el marco teórico (nomenclatura, estructura de funciones, comentarios, estándares, DRY, KISS, YAGNI y refactorización continua) con citas de Martin (2009), Fowler (2018) y otras fuentes; reescribirlo con sus palabras en `02-marco-teorico.md`.
 - [ ] **T06 · Juan:** revisar `GUIA_ESTILO.md` con el equipo: confirmar o ajustar cada regla y sus límites, y agregar las que falten (por ejemplo, convenciones de React).
 - [ ] **T07 · Todos:** aprobar la guía en su pull request.
-- [ ] **T08 · Juan:** ajustar `eslint.config.js`, Prettier y jscpd a la guía aprobada, y comprobar que GitHub Actions corre la verificación en cada push.
+- [x] **T08 · Juan:** ajustar `eslint.config.js`, Prettier y jscpd a la guía aprobada, y comprobar que GitHub Actions corre la verificación en cada push.
 
 ### Fase 2 · Mejorar el CRUD del gimnasio
 
@@ -75,7 +75,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 ### Fase 4 · Informe (cada uno su archivo en `docs/informe/`)
 
 - [ ] **T18 · Nicole:** `03-caso-de-negocio.md` y la sección 5.1 de `05-miniproducto.md` (diseño y diagrama de capas en Mermaid).
-- [ ] **T19 · Juan:** secciones 4.1 y 4.2 de `04-desarrollo.md` (preguntas guía 1 y 2).
+- [x] **T19 · Juan:** secciones 4.1 y 4.2 de `04-desarrollo.md` (preguntas guía 1 y 2).
 - [x] **T20 · Lourdes:** sección 4.3 de `04-desarrollo.md` (pregunta guía 3, con código antes y después y la tabla de métricas).
 - [ ] **T21 · Nicol:** secciones 5.2 y 5.3 de `05-miniproducto.md` y las capturas en `docs/capturas/` (incluidas la verificación en verde y GitHub Actions).
 - [ ] **T22 · Leandro:** `00-caratula.md`, `01-introduccion.md`, `06-resultados-y-conclusiones.md` (con una lección aprendida de cada integrante) y `08-anexos.md`.
