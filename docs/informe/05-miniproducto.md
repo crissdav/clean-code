@@ -61,7 +61,7 @@ cada error del negocio al código HTTP que le corresponde (tabla 4). Si ocurre u
 responde 500 con un mensaje genérico y registra el detalle en la consola del servidor, para no
 mostrar información interna al usuario.
 
-**Negocio.** Contiene las reglas del gimnasio descritas en la sección 3.4: la entidad `Socio`, el
+**Negocio.** Contiene las reglas del gimnasio descritas en la sección 3: la entidad `Socio`, el
 catálogo de planes, el cálculo del vencimiento y del precio, y el servicio con los casos de uso.
 Esta capa no importa Express, React ni SQLite; ESLint lo impide con la regla
 `no-restricted-imports` (R-A01), de modo que la separación no depende solo de la disciplina del
