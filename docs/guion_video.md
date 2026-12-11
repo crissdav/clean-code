@@ -181,8 +181,10 @@ con la marca verde y el historial de commits de los cinco.
 > GitHub. Y qué mejoró: el código refactorizado pasó de 58 violaciones a cero, con menos
 > duplicación y funciones más cortas, sin cambiar su comportamiento.
 
-**🎤 Cada integrante (una frase, 5 s):** la lección que se lleva. Ejemplo: "Aprendí que un buen
-nombre ahorra un comentario."
+**🎤 Cada integrante (una frase, 5 s):** la lección que se lleva.
+
+- **Nicole:** "Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie ve."
+- **Leandro, Lourdes, Juan y Nicol:** pendiente.
 
 **Texto final:** enlace al repositorio · "Gracias".
 
