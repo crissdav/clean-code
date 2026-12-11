@@ -75,7 +75,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 | Estado | Tarea                                                                                      | Quién   |
 | ------ | ------------------------------------------------------------------------------------------ | ------- |
-| ⬜     | G1 · Leer el guion y corregir el texto de las escenas de tu área                           | Todos   |
+| 🟡     | G1 · Leer el guion y corregir el texto de las escenas de tu área                           | Todos   |
 | ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas                | Lourdes |
 | ⬜     | G3 · Elegir juntos cómo se hará el video con IA (herramienta, voces y si van clips reales) | Todos   |
 | ⬜     | T25 · Producir el video con IA y subirlo                                                   | Leandro |
