@@ -79,14 +79,14 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 - [x] **T19 · Juan:** secciones 4.1 y 4.2 de `04-desarrollo.md` (preguntas guía 1 y 2).
 - [x] **T20 · Lourdes:** sección 4.3 de `04-desarrollo.md` (pregunta guía 3, con código antes y después y la tabla de métricas).
 - [x] **T21 · Leandro (en lugar de Nicol, que estaba con la T27):** secciones 5.2 (tabla de las 111 pruebas por grupo) y 5.3 (capturas del login y de la pantalla de socios) de `05-miniproducto.md`. Las capturas de la verificación en verde y de GitHub Actions se dejaron fuera por el límite de páginas.
-- [ ] **T22 · Leandro:** `00-caratula.md`, `01-introduccion.md`, `06-resultados-y-conclusiones.md` (con una lección aprendida de cada integrante) y `08-anexos.md`.
-- [ ] **T23 · Todos:** agregar sus fuentes a `07-referencias.md`.
+- [x] **T22 · Leandro:** `00-caratula.md`, `01-introduccion.md`, `06-resultados-y-conclusiones.md` (con una lección aprendida de cada integrante) y `08-anexos.md`. Los enlaces de los anexos se ponen en la T26.
+- [x] **T23 · Todos:** agregar sus fuentes a `07-referencias.md`.
 
 ### Fase 5 · Cierre (cuando todo lo anterior esté terminado)
 
 - [x] **T24 · Leandro (con Claude):** revisar la redacción con las normas CIUNAS y crear el script que genera `informe.pdf` desde `docs/informe/` dentro de Docker. Se corrigieron los márgenes (3 y 2 cm), las llamadas a tablas y figuras van en negrita y el informe se recortó a 14 páginas desde la Introducción.
 - [ ] **T28 · Leandro:** probar el miniproducto de punta a punta antes del video: landing, login (correcto e incorrecto), registrar, editar, renovar y eliminar socios, mensajes de error y alerta de renovación; corregir lo que falle.
-- [ ] **T25 · Leandro:** producir el video a partir del guion y subirlo con permiso de visualización. Las escenas animadas se hacen con Remotion en `video/` (ya está la parte 1: escenas 1 y 3) y se les agregan audios: la narración y los clips de cada integrante.
+- [ ] **T25 · Leandro:** producir el video a partir del guion y subirlo con permiso de visualización. Las escenas se arman con Remotion en `video/`: ya están animadas la 1, 3, 6 y 10, y el video completo tiene un espacio para cada audio y clip, que se ajusta solo a su duración (ver `video/README.md`).
 - [ ] **T26 · Leandro:** poner los enlaces del repo y del video en los anexos, generar el PDF final y entregar.
 
 ## 4. Estructura del repositorio

@@ -1,4 +1,6 @@
+import { useContext } from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { Ritmo } from './Ritmo';
 import { COLOR, FUENTE } from './tema';
 
 export interface Frase {
@@ -9,7 +11,8 @@ export interface Frase {
 
 // Subtítulos de la voz de IA: las palabras se encienden a medida que se dicen.
 export const Subtitulos = ({ frases }: { frases: Frase[] }) => {
-  const cuadro = useCurrentFrame();
+  const ritmo = useContext(Ritmo);
+  const cuadro = useCurrentFrame() / ritmo;
   const actual = frases.find((frase) => cuadro >= frase.desde && cuadro < frase.hasta);
   if (!actual) return null;
   const palabras = actual.texto.split(' ');

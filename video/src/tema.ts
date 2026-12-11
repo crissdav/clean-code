@@ -3,8 +3,12 @@ import { loadFont as cargarMono } from '@remotion/google-fonts/JetBrainsMono';
 
 export const { fontFamily: FUENTE } = cargarInter('normal', {
   weights: ['400', '600', '800', '900'],
+  subsets: ['latin'],
 });
-export const { fontFamily: MONO } = cargarMono('normal', { weights: ['400', '700'] });
+export const { fontFamily: MONO } = cargarMono('normal', {
+  weights: ['400', '700'],
+  subsets: ['latin'],
+});
 
 // Paleta: azul noche de fondo, verde FitSelva como color principal y acentos vivos.
 export const COLOR = {
