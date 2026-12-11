@@ -183,8 +183,52 @@ una futura `ClaseGrupal`.
 
 ## 5.2 Pruebas
 
-<!-- PENDIENTE: Nicol (T21). -->
+Las pruebas cumplen la regla R-P01: cada regla del negocio y cada endpoint tiene al menos una. Se
+escriben con Vitest, se describen en español y siguen tres bloques: preparar, actuar y verificar
+(R-P02). La API se prueba con Supertest sobre una base SQLite en memoria, y la interfaz con Testing
+Library, que simula lo que hace el usuario: escribir, hacer clic y leer la pantalla.
+
+**Tabla 5**
+_Pruebas automatizadas por capa_
+
+| Capa                     | Qué comprueban                                                         | Pruebas |
+| ------------------------ | ---------------------------------------------------------------------- | ------- |
+| Negocio                  | Reglas del socio, fechas límite, servicio, contraseñas y sesiones      | 44      |
+| API                      | Códigos HTTP, inicio de sesión, rutas protegidas (401) y planes        | 16      |
+| Presentación             | Formulario, tabla, confirmación al eliminar y navegación entre páginas | 14      |
+| Casos de refactorización | Que cada `antes.ts` y su `despues.ts` den el mismo resultado           | 16      |
+| Templates y verificación | Templates, reglas de ESLint y misma verificación en PC, Docker y CI    | 21      |
+| **Total**                |                                                                        | **111** |
+
+_Nota._ Elaboración propia a partir de los 12 archivos de prueba del repositorio.
+
+Las pruebas de la interfaz no levantan el servidor: reemplazan `fetch` por una API simulada. Así
+comprueban, por ejemplo, que después de iniciar sesión cada petición lleva el token y que, si el
+servidor rechaza una sesión vencida, la aplicación vuelve al login. Todas corren con
+`docker compose run --rm calidad` (figura 5), y GitHub Actions las repite en cada push.
 
 ## 5.3 Capturas de pantalla
 
-<!-- PENDIENTE: Nicol (T21). -->
+La aplicación tiene tres pantallas: la landing pública, el inicio de sesión y la gestión de socios.
+Las figuras 3 y 4 muestran la primera y la última; la figura 5, la verificación completa en verde.
+
+**Figura 3**
+_Landing pública con los planes y su precio_
+
+![](../capturas/captura_landing.png){width=75%}
+
+_Nota._ Los precios se leen de `GET /api/planes`; no están escritos en React (R-D01).
+
+**Figura 4**
+_Pantalla de socios con la alerta de renovación y los días para vencer_
+
+![](../capturas/captura_socios.png){width=75%}
+
+_Nota._ Solo se muestra con la sesión iniciada; eliminar pide confirmación.
+
+**Figura 5**
+_Verificación con `docker compose run --rm calidad`_
+
+![](../capturas/captura_calidad.png){width=75%}
+
+_Nota._ Prettier, ESLint, TypeScript, jscpd y las 111 pruebas terminan sin errores.
