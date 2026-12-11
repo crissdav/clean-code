@@ -197,8 +197,9 @@ con la marca verde y el historial de commits de los cinco.
 
 - **Nicole:** "Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie ve."
 - **Juan:** "Aprendí que una regla del linter también se prueba: puede verse activa sin revisar nada."
+- **Lourdes:** "Aprendí que refactorizar sin una prueba es adivinar."
 - **Nicol:** "Aprendí que proteger solo la pantalla es como cerrar la puerta y dejar la ventana abierta: la seguridad va en el backend."
-- **Leandro y Lourdes:** pendiente.
+- **Leandro:** "Aprendí que 'en mi computadora funciona' no es una prueba."
 
 **Texto final:** enlace al repositorio · "Gracias".
 
@@ -210,7 +211,8 @@ con la marca verde y el historial de commits de los cinco.
 - [ ] Actualizar en el guion los números de la escena 4, 6 y 10 si cambian tras la fase 3.
 - [ ] Recolectar los clips 🎤 de los cinco (1080p, audio limpio, pantalla legible, letra ≥ 16 px).
 - [x] Animar en Remotion las escenas 1 y 3 (parte 1, en `video/`).
-- [ ] Animar en Remotion las escenas que faltan (6 y 10, y las transiciones entre clips).
+- [x] Animar en Remotion las escenas 6 y 10 y armar el video completo con las 10 escenas (`npm run render` en `video/`).
+- [ ] Guardar cada clip y audio con el nombre que indica [`video/README.md`](../video/README.md) y ejecutar `npm run medios`.
 - [ ] Grabar los audios de la narración con los textos de "Voz IA" y sincronizarlos con las animaciones.
 - [ ] Montar en orden las animaciones, los clips 🎤 y las grabaciones de pantalla.
 - [ ] Subtítulos y textos sobreimpresos; revisar que dure entre 8 y 12 minutos.

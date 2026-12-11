@@ -68,20 +68,20 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ✅     | T19 · 4.1 Estándares adoptados y 4.2 Cómo se verifica                                 | Juan    |
 | ✅     | T20 · 4.3 Casos analizados (antes y después, con métricas)                            | Lourdes |
 | ✅     | T21 · 5.2 Pruebas y 5.3 Capturas                                                      | Leandro |
-| 🟡     | T22 · Carátula, 1. Introducción, 6. Conclusiones (una lección por persona), 8. Anexos | Leandro |
-| 🟡     | T23 · Agregar tus fuentes a `07-referencias.md`                                       | Todos   |
+| ✅     | T22 · Carátula, 1. Introducción, 6. Conclusiones (una lección por persona), 8. Anexos | Leandro |
+| ✅     | T23 · Agregar tus fuentes a `07-referencias.md`                                       | Todos   |
 | ✅     | T24 · Normas CIUNAS y script que genera el PDF (al final)                             | Leandro |
 
 ### 3 · Prueba final y video (`docs/guion_video.md` y `video/`)
 
-| Estado | Tarea                                                                                   | Quién   |
-| ------ | --------------------------------------------------------------------------------------- | ------- |
-| 🟡     | G1 · Leer el guion y corregir el texto de las escenas de tu área                        | Todos   |
-| ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas             | Lourdes |
-| 🟡     | G3 · Elegir juntos cómo se hará el video: Remotion + audios; faltan voces y clips       | Todos   |
-| ⬜     | T28 · Probar el miniproducto de punta a punta (login, CRUD, errores y alertas)          | Leandro |
-| 🟡     | T25 · Producir el video y subirlo (animaciones en `video/` con Remotion; parte 1 lista) | Leandro |
-| ⬜     | T26 · Enlaces en los anexos, PDF final y entrega                                        | Leandro |
+| Estado | Tarea                                                                             | Quién   |
+| ------ | --------------------------------------------------------------------------------- | ------- |
+| ✅     | G1 · Leer el guion y corregir el texto de las escenas de tu área                  | Todos   |
+| ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas       | Lourdes |
+| 🟡     | G3 · Elegir juntos cómo se hará el video: Remotion + audios; faltan voces y clips | Todos   |
+| ⬜     | T28 · Probar el miniproducto de punta a punta (login, CRUD, errores y alertas)    | Leandro |
+| 🟡     | T25 · Producir el video: escenas 1, 3, 6 y 10 animadas; faltan audios y clips     | Leandro |
+| ⬜     | T26 · Enlaces en los anexos, PDF final y entrega                                  | Leandro |
 
 ## Escenas del guion por área
 

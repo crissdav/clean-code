@@ -21,14 +21,20 @@
 
 **Lecciones aprendidas.**
 
-<!-- Falta la lección de Leandro y Lourdes: una frase y un ejemplo breve cada uno. -->
-
 - **Nicole Diaz:** "Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie
   ve." Las pruebas del vencimiento pasaban con fechas típicas; el error apareció al probar a
   propósito el fin de mes, y desde entonces cada regla se prueba también en sus bordes.
 - **Juan Guevara:** "Aprendí que una regla del linter también se prueba, porque puede verse activa
   sin revisar nada." La regla R-N03 no se aplicaba a las props declaradas como funciones, y solo
   lo reveló una prueba con un ejemplo que ESLint debía rechazar.
+- **Lourdes Lopez:** "Aprendí que refactorizar sin una prueba es adivinar." En los tres casos
+  escribí primero la prueba que compara `antes.ts` con `despues.ts`; gracias a ella pude dividir la
+  función de 34 líneas del caso 3 en cuatro partes sabiendo, en cada paso, que el resultado no
+  había cambiado.
 - **Nicol Vasquez:** "Aprendí que proteger solo la pantalla es como cerrar la puerta y dejar la
   ventana abierta: la seguridad va en el backend." Ocultar la pantalla de socios no bastaba, porque
   la API respondía a cualquiera; ahora rechaza con 401 toda petición sin una sesión válida.
+- **Leandro Dávila:** "Aprendí que 'en mi computadora funciona' no es una prueba." El proyecto
+  pasaba la verificación en mi equipo, pero al clonarlo en Windows Prettier rechazó 62 archivos
+  por los saltos de línea; un archivo `.gitattributes` y la misma verificación en Docker y en GitHub
+  Actions hicieron que el resultado sea igual en las cinco computadoras.

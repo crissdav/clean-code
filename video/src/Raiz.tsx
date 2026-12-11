@@ -5,7 +5,15 @@ import { slide } from '@remotion/transitions/slide';
 import { wipe } from '@remotion/transitions/wipe';
 import { Escena1 } from './Escena1';
 import { Caso1, Caso2, Caso3, Encabezado } from './Escena3';
+import { CUADROS_DE_LA_ESCENA6, Escena6 } from './Escena6';
+import {
+  CUADROS_DE_LAS_LECCIONES,
+  CUADROS_DE_LAS_PREGUNTAS,
+  CUADROS_DEL_AGRADECIMIENTO,
+  Escena10,
+} from './Escena10';
 import { Personajes } from './Personajes';
+import { CUADROS_DEL_VIDEO, VideoCompleto } from './VideoCompleto';
 
 const TRANSICION = linearTiming({ durationInFrames: 15 });
 
@@ -44,6 +52,32 @@ const Parte1 = () => (
 
 export const Raiz = () => (
   <>
+    <Composition
+      id="VideoCompleto"
+      component={VideoCompleto}
+      durationInFrames={CUADROS_DEL_VIDEO}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Escena6"
+      component={Escena6}
+      durationInFrames={CUADROS_DE_LA_ESCENA6}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Escena10"
+      component={Escena10}
+      durationInFrames={
+        CUADROS_DE_LAS_PREGUNTAS + CUADROS_DE_LAS_LECCIONES + CUADROS_DEL_AGRADECIMIENTO
+      }
+      fps={30}
+      width={1920}
+      height={1080}
+    />
     <Composition
       id="Parte1"
       component={Parte1}
