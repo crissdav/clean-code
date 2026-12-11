@@ -122,15 +122,27 @@ para los tres casos; luego `casos.test.ts` en verde.
 
 ## Escena 7 · Arquitectura y templates (5:30 – 6:45) · 🎤 Nicole
 
-**En pantalla:** árbol de `backend/src` (negocio, datos, api), `servicioSocio.ts`,
-`repositorioSocio.ts` y la carpeta `plantillas/`.
+**Tono:** conversación entre amigos; las capas se explican comparándolas con el gimnasio.
 **Texto sobreimpreso:** "Presentación · Negocio · Datos"
 
-> El backend está separado en capas. La capa de negocio tiene las reglas del gimnasio y no
-> sabe nada de Express ni de SQLite. La capa de datos solo guarda y lee, siempre con consultas
-> parametrizadas. Y la API solo traduce peticiones HTTP. Para que todo el equipo escriba igual,
-> creamos templates por capa en `plantillas/`: quien agrega una entidad nueva copia el
-> template y ya cumple la guía desde el inicio.
+| Tiempo | En pantalla                                                                      | Narración (Nicole)                                                                                                                                                                                                  |
+| ------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 5:30   | Cámara de Nicole, o VS Code con el árbol de `backend/src`                        | "Ya, chicos, imagínense el gimnasio por dentro. Hay una recepción, hay un entrenador que sabe todas las reglas y hay un archivador donde se guardan las fichas. Nuestro sistema está armado igualito: por capas."   |
+| 5:42   | Se resalta la carpeta `api/` y luego `controladorSocio.ts`                       | "La **API** es la recepcionista: recibe tu pedido, se lo pasa a quien corresponde y te devuelve la respuesta. No decide nada, solo pasa recados."                                                                   |
+| 5:52   | `negocio/socio.ts`, con `CONDICIONES_POR_PLAN` y las reglas a la vista           | "El **negocio** es el entrenador, el que se sabe todo: que el DNI tiene 8 dígitos, que tienes que tener mínimo 14 años y cuánto cuesta cada plan. Aquí viven las reglas, y en ningún otro lado."                    |
+| 6:04   | `datos/repositorioSocio.ts`                                                      | "Y los **datos** son el archivador: solo guarda y saca fichas. No opina. Si le pasas un socio de 200 años, lo guarda feliz, porque quien tenía que pararlo es el entrenador."                                       |
+| 6:14   | Se escribe `import express from 'express';` en `negocio/socio.ts` y sale en rojo | "¿Y si alguien se pasa de vivo y mete Express en el negocio? ¡Ni modo! ESLint lo marca en rojo al toque. O sea, las capas no las cuida la buena voluntad: las cuida una máquina."                                   |
+| 6:25   | La carpeta `plantillas/` y su `README.md`                                        | "Y lo último: los **templates**. Son como un molde de galletas: si mañana el gym quiere registrar clases grupales, copias el molde, cambias el nombre y listo. Ya sale cumpliendo la guía, con sus pruebas y todo." |
+| 6:37   | Cámara de Nicole                                                                 | "Así, aunque seamos cinco programando, el código parece escrito por una sola persona. Chévere, ¿no?"                                                                                                                |
+
+**Notas de grabación:**
+
+- Mientras se nombra cada capa, el mouse pasa por su carpeta, para unir la comparación con el código.
+- En el momento del ESLint, el import se escribe de verdad, se espera el subrayado rojo y se
+  deshace con Ctrl+Z.
+- Opcional, si sobra tiempo: "Por cierto, el entrenador antes contaba mal: si te inscribías el 31
+  de enero, te regalaba 3 días gratis. Ya lo arreglamos, sorry." Revisar que la escena siga
+  durando 75 segundos.
 
 ## Escena 8 · La aplicación funcionando (6:45 – 8:00) · 🎤 Nicol
 
