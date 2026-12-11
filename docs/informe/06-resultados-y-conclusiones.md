@@ -26,3 +26,9 @@
   pero un plan mensual iniciado el 31 de enero vencía el 3 de marzo. El error apareció recién al
   probar a propósito un caso límite: fin de mes y año bisiesto. Desde entonces, cada regla se prueba
   también en sus bordes, no solo con datos típicos.
+- **Juan Guevara:** "Aprendí que una regla del linter también se prueba, porque puede verse activa
+  sin revisar nada." Al escribir la prueba de la guía de estilo, descubrí que la regla de nombres
+  R-N03 no se aplicaba a las props declaradas como funciones, porque ESLint las clasifica como
+  métodos y no como propiedades. La configuración se veía bien y la verificación salía en verde,
+  pero esa parte de la regla no hacía nada. Desde entonces, cada regla nueva entra acompañada de un
+  ejemplo que ESLint debe rechazar.
