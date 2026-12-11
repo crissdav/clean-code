@@ -29,7 +29,7 @@
 | 5   | Enfoque · estándares      | 3:15 – 4:15  | 🎤 Juan           | `GUIA_ESTILO.md` y `eslint.config.js`           |
 | 6   | Enfoque · refactorización | 4:15 – 5:30  | IA + 🎤 Lourdes   | `antes.ts` vs `despues.ts` y la prueba          |
 | 7   | Demostración · capas      | 5:30 – 6:45  | 🎤 Nicole         | Backend por capas y templates                   |
-| 8   | Demostración · app        | 6:45 – 8:00  | 🎤 Nicol          | App en el navegador: crear, error, alerta       |
+| 8   | Demostración · app        | 6:45 – 8:00  | 🎤 Nicol          | Landing, login y socios: crear, error, alerta   |
 | 9   | Demostración · verificar  | 8:00 – 9:00  | 🎤 Leandro        | Docker, `calidad` en verde y GitHub Actions     |
 | 10  | Cierre                    | 9:00 – 10:00 | IA + 🎤 Los cinco | Lecciones y despedida                           |
 
@@ -55,7 +55,7 @@
 - **Lourdes:** "Soy Lourdes Lopez; investigué el tema y refactoricé los casos."
 - **Juan:** "Soy Juan Guevara; armé la guía de estilo y las herramientas de verificación."
 - **Nicole:** "Soy Nicole Diaz; desarrollé el backend por capas y sus templates."
-- **Nicol:** "Soy Nicol Vasquez; desarrollé la interfaz en React y su template."
+- **Nicol:** "Soy Nicol Vasquez; desarrollé la interfaz en React: la landing, el login y la pantalla de socios."
 
 ## Escena 3 · El problema (1:30 – 2:30) · Voz IA
 
@@ -146,15 +146,27 @@ para los tres casos; luego `casos.test.ts` en verde.
 
 ## Escena 8 · La aplicación funcionando (6:45 – 8:00) · 🎤 Nicol
 
-**En pantalla:** navegador en http://localhost:5173: registrar un socio válido, intentar uno
-con DNI de 3 dígitos y 12 años (aparecen los mensajes de error) y ver la alerta de membresías por renovar.
-**Texto sobreimpreso:** "CRUD de socios hecho con los templates"
+**Tono:** conversación entre amigos; sigue la comparación con el gimnasio de la escena 7, pero
+ahora desde la puerta: lo que ve la gente.
+**Texto sobreimpreso:** "La vitrina, la puerta y la recepción"
 
-> Esta es la interfaz en React. Registro a un socio con su plan y el sistema calcula solo la
-> fecha de vencimiento. Si ingreso un DNI incompleto o una edad menor a 14 años, el sistema lo
-> rechaza con un mensaje claro: esa regla vive en la capa de negocio, no en la pantalla. Cuando
-> una membresía vence en una semana o menos, aparece la alerta de renovación. Los componentes son pequeños y el acceso a la API está solo en la carpeta de
-> servicios, como pide la guía.
+| Tiempo | En pantalla                                                    | Narración (Nicol)                                                                                                                                                                     |
+| ------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 6:45   | Cámara de Nicol; luego la landing en http://localhost:5173     | "Nicole les mostró el gimnasio por dentro; yo les muestro la puerta, o sea, lo que ve la gente. Esta landing es la vitrina del gym."                                                  |
+| 6:53   | Se baja hasta las tarjetas de los planes                       | "Estos precios no los escribí en la pantalla: se los pide al backend. Si mañana sube el plan mensual, se cambia en un solo sitio. Nada de tener dos pizarras con precios distintos."  |
+| 7:05   | **Ingresar** y una contraseña incorrecta; aparece el error     | "¿Quién entra al sistema? Solo el personal. Pongo una contraseña equivocada… y la puerta no se abre. Ni siquiera dice qué falló, para no darle pistas a nadie."                       |
+| 7:16   | Contraseña correcta; se abre la pantalla de socios             | "Con la correcta me dan algo como la pulserita de un concierto, un token: con ella paso a todas las zonas sin volver a enseñar mi DNI."                                               |
+| 7:27   | Se registra un socio válido; luego uno con DNI `123` y edad 12 | "Registro a un socio y el sistema calcula solito cuándo vence. ¿DNI de tres números y doce años? ¡Rebotado! Y no lo rebota la pantalla: lo rebota el entrenador, la capa de negocio." |
+| 7:41   | Se resaltan la alerta amarilla y la columna **Días**           | "Este cartel amarillo es como el aviso del celular: 'tu plan vence pronto'. Sale solito cuando faltan siete días o menos."                                                            |
+| 7:50   | **Cerrar sesión**; vuelve la landing                           | "Al salir, me cortan la pulsera. Y un secreto por dentro: solo una pieza del código habla con el backend; si otra lo intenta, ESLint la marca en rojo."                               |
+
+**Notas de grabación:**
+
+- Antes de grabar, registrar un socio con plan mensual que empezó hace unos 25 días, para que la
+  alerta amarilla ya aparezca en pantalla.
+- Zoom del navegador al 125 % para que se lean los precios y los mensajes de error.
+- Si la escena pasa de 75 segundos, se quita la frase "Ni siquiera dice qué falló, para no darle
+  pistas a nadie".
 
 ## Escena 9 · Verificación automática (8:00 – 9:00) · 🎤 Leandro
 
