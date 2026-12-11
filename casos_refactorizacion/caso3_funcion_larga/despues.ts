@@ -30,7 +30,10 @@ export function procesarInscripcion(
   return armarComprobante(TITULO_POR_COMPROBANTE[tipo]!, cliente, lineas, total);
 }
 
-/** Verifica el cliente, que haya clases y que el tipo de comprobante exista. */
+/**
+ * Verifica el cliente, que haya clases y que el tipo de comprobante exista.
+ * @throws {InscripcionInvalidaError} Si falta el cliente, no hay clases o el tipo no existe.
+ */
 export function validarCabeceraDeInscripcion(
   cliente: string,
   lineas: LineaDeInscripcion[],
@@ -47,7 +50,10 @@ export function validarCabeceraDeInscripcion(
   }
 }
 
-/** Devuelve precio por cupos, verificando que la clase exista y tenga cupos libres. */
+/**
+ * Devuelve precio por cupos, verificando que la clase exista y tenga cupos libres.
+ * @throws {InscripcionInvalidaError} Si la clase no existe o no le quedan cupos.
+ */
 export function obtenerImporteDeLinea(db: DatabaseSync, codigo: string, cupos: number) {
   const fila = db.prepare(SQL_PRECIO_Y_CUPOS).get(codigo) as
     { precio: number; cupos: number } | undefined;

@@ -9,7 +9,10 @@ export type SaldoDeClases = Record<string, number>;
 /** El movimiento de clases no se puede realizar. */
 export class MovimientoInvalidoError extends Error {}
 
-/** Verifica que el socio exista y que la cantidad de clases sea positiva. */
+/**
+ * Verifica que el socio exista y que la cantidad de clases sea positiva.
+ * @throws {MovimientoInvalidoError} Si el socio no existe o la cantidad no es positiva.
+ */
 export function validarMovimiento(saldos: SaldoDeClases, dni: string, clases: number) {
   if (!(dni in saldos)) {
     throw new MovimientoInvalidoError(`El socio ${dni} no existe`);
@@ -19,7 +22,10 @@ export function validarMovimiento(saldos: SaldoDeClases, dni: string, clases: nu
   }
 }
 
-/** Descuenta del saldo las clases a las que asistió el socio. */
+/**
+ * Descuenta del saldo las clases a las que asistió el socio.
+ * @throws {MovimientoInvalidoError} Si el movimiento no es válido o faltan clases.
+ */
 export function registrarAsistencia(saldos: SaldoDeClases, dni: string, clases: number) {
   validarMovimiento(saldos, dni, clases);
   if (saldos[dni]! < clases) {

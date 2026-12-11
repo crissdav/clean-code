@@ -4,6 +4,15 @@ on:
   push:
   pull_request:
 
+# Solo lee el código; no necesita permisos de escritura sobre el repositorio.
+permissions:
+  contents: read
+
+# Si llega un push nuevo a la misma rama, cancela la verificación anterior.
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verificar:
     runs-on: ubuntu-latest

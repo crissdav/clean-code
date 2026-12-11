@@ -85,16 +85,19 @@ la columna "antes".
 
 ## Escena 5 · Los estándares que adoptamos (3:15 – 4:15) · 🎤 Juan
 
-**En pantalla:** `GUIA_ESTILO.md` (tabla de reglas con sus códigos) y luego `eslint.config.js`
-mostrando `complexity`, `max-lines-per-function` y la regla contra SQL concatenado.
-**Texto sobreimpreso:** "31 reglas · 15 verificadas automáticamente"
+**En pantalla:** `GUIA_ESTILO.md` (tabla de reglas con sus códigos y la sección de React), luego
+`eslint.config.js` mostrando `complexity`, `max-lines-per-function` y la regla que impide que la
+capa de negocio importe Express, y al final `npm run verificar` fallando a propósito con una
+función que lanza un error sin `@throws`.
+**Texto sobreimpreso:** "35 reglas · 22 verificadas automáticamente"
 
-> Nuestra guía tiene 31 reglas agrupadas en nombres, funciones, errores, comentarios, datos,
-> arquitectura y seguridad. Cada regla tiene un código, como R-F01, y un porqué. Elegimos los
-> límites a partir de Clean Code de Robert Martin: funciones de máximo 40 líneas, complejidad
-> de 5 y como máximo 4 parámetros. Una guía que nadie revisa no sirve, así que 15 reglas las
-> verifican ESLint, Prettier, TypeScript y jscpd. Si alguien rompe una, el comando
-> `npm run verificar` falla.
+> Nuestra guía tiene 35 reglas: nombres, formato, funciones, comentarios, diseño, arquitectura,
+> seguridad, React, pruebas y Git. Cada una tiene un código, como R-E01, y una razón. Los límites
+> salen de Clean Code de Robert Martin: funciones de máximo 40 líneas, complejidad de 5 y cuatro
+> parámetros como máximo. Nuestro criterio fue: lo que puede revisar una máquina, no se le deja
+> a una persona. Por eso 22 reglas las comprueban ESLint, Prettier, TypeScript y jscpd, incluso
+> que la capa de negocio no dependa de Express. Y para confiar en el verificador, también lo
+> probamos: si alguien desactiva una regla, una prueba falla y `npm run verificar` se pone en rojo.
 
 ## Escena 6 · Refactorizar sin romper (4:15 – 5:30) · Voz IA + 🎤 Lourdes
 
@@ -158,7 +161,7 @@ de GitHub con la marca verde y el historial de commits de los cinco.
 
 **Voz IA:**
 
-> Respondimos tres preguntas. Qué estándares adoptamos: una guía de 31 reglas basada en
+> Respondimos tres preguntas. Qué estándares adoptamos: una guía de 35 reglas basada en
 > código limpio. Cómo los verificamos: con herramientas automáticas que corren en Docker y en
 > GitHub. Y qué mejoró: el código refactorizado pasó de 58 violaciones a cero, con menos
 > duplicación y funciones más cortas, sin cambiar su comportamiento.

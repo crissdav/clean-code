@@ -14,7 +14,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 - **Con qué:** TypeScript, React (frontend), Node + Express (backend), SQLite, y todo corre en
   **Docker**. Una sola orden revisa que el código cumpla nuestra guía de estilo:
   `docker compose run --rm calidad`.
-- **Qué ya existe:** un borrador completo y funcionando (CRUD, guía de estilo de 31 reglas,
+- **Qué ya existe:** un borrador completo y funcionando (CRUD, guía de estilo de 35 reglas,
   templates por capa, 3 casos de refactorización, informe y guion). **No empezamos de cero:
   cada uno revisa, mejora y entiende su parte**, porque todos debemos poder explicarla.
 - **Tres entregables:** el **proyecto** (repo), el **informe** (10 a 15 páginas, APA, normas
@@ -45,9 +45,9 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 | Estado | Tarea                                                                                       | Quién   |
 | ------ | ------------------------------------------------------------------------------------------- | ------- |
-| ⬜     | T06 · Revisar con el equipo las 31 reglas de `GUIA_ESTILO.md`                               | Juan    |
+| 🟡     | T06 · Revisar con el equipo las 31 reglas de `GUIA_ESTILO.md`                               | Juan    |
 | ⬜     | T07 · Aprobar la guía en su pull request                                                    | Todos   |
-| ⬜     | T08 · Ajustar ESLint, Prettier y jscpd a la guía; GitHub Actions en verde                   | Juan    |
+| ✅     | T08 · Ajustar ESLint, Prettier y jscpd a la guía; GitHub Actions en verde                   | Juan    |
 | ⬜     | T09 · Revisar `Socio`: reglas, cálculo del vencimiento y servicio                           | Nicole  |
 | ⬜     | T10 · Revisar tabla `socio`, repositorio y API (opcional: entidad `ClaseGrupal`)            | Nicole  |
 | ⬜     | T11 · Templates de negocio, datos y API en `plantillas/`                                    | Nicole  |
@@ -64,7 +64,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ------ | ------------------------------------------------------------------------------------- | ------- |
 | ✅     | T05 · 2. Marco teórico (con citas APA)                                                | Lourdes |
 | ⬜     | T18 · 3. Caso de negocio y 5.1 Diseño (diagrama de capas)                             | Nicole  |
-| ⬜     | T19 · 4.1 Estándares adoptados y 4.2 Cómo se verifica                                 | Juan    |
+| ✅     | T19 · 4.1 Estándares adoptados y 4.2 Cómo se verifica                                 | Juan    |
 | ✅     | T20 · 4.3 Casos analizados (antes y después, con métricas)                            | Lourdes |
 | ⬜     | T21 · 5.2 Pruebas y 5.3 Capturas                                                      | Nicol   |
 | ⬜     | T22 · Carátula, 1. Introducción, 6. Conclusiones (una lección por persona), 8. Anexos | Leandro |
