@@ -9,17 +9,17 @@ y usando los [templates de código por capa](plantillas/README.md).
 
 ## Documentación del trabajo
 
-| Documento                                  | Contenido                                           |
-| ------------------------------------------ | --------------------------------------------------- |
-| [Informe de investigación](docs/informe/)  | Las 9 secciones que pide la guía del curso          |
-| [Guion del video](docs/guion_video.md)     | Escenas del video con IA y clips de cada integrante |
-| [Animaciones del video](video/)            | Escenas animadas con Remotion, a partir del guion   |
-| [Tablero del equipo](docs/TABLERO.md)      | Contexto y estado de las tareas de cada integrante  |
-| [Plan de trabajo](docs/plan_de_trabajo.md) | Roles, 27 tareas y fases del equipo                 |
-| [Cómo contribuir](CONTRIBUTING.md)         | Ramas, commits, pull requests y revisión opcional   |
-| [Guía de estilo](GUIA_ESTILO.md)           | Las 35 reglas del equipo y cómo se verifican        |
-| [Estilo visual](docs/estilo_visual.md)     | Pantallas, paleta, accesibilidad y decisiones       |
-| [Capturas](docs/capturas/)                 | Pantallas de la aplicación para el informe          |
+| Documento                                  | Contenido                                          |
+| ------------------------------------------ | -------------------------------------------------- |
+| [Informe de investigación](docs/informe/)  | Las 9 secciones que pide la guía del curso         |
+| [Guion del video](docs/guion_video.md)     | Escenas, narración y clips de cada integrante      |
+| [Animaciones del video](video/)            | Escenas animadas con Remotion, a partir del guion  |
+| [Tablero del equipo](docs/TABLERO.md)      | Contexto y estado de las tareas de cada integrante |
+| [Plan de trabajo](docs/plan_de_trabajo.md) | Roles, 28 tareas y fases del equipo                |
+| [Cómo contribuir](CONTRIBUTING.md)         | Ramas, commits, pull requests y revisión opcional  |
+| [Guía de estilo](GUIA_ESTILO.md)           | Las 35 reglas del equipo y cómo se verifican       |
+| [Estilo visual](docs/estilo_visual.md)     | Pantallas, paleta, accesibilidad y decisiones      |
+| [Capturas](docs/capturas/)                 | Pantallas de la aplicación para el informe         |
 
 ## Requisitos
 
