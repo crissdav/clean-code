@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { AlertaRenovacion } from '../src/componentes/AlertaRenovacion.tsx';
 import { TablaSocios } from '../src/componentes/TablaSocios.tsx';
@@ -16,6 +17,10 @@ const ANA: Socio = {
 };
 
 describe('TablaSocios y AlertaRenovacion', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('muestra un mensaje cuando no hay socios', () => {
     render(<TablaSocios socios={[]} alEditar={vi.fn()} alEliminar={vi.fn()} />);
 
@@ -26,6 +31,27 @@ describe('TablaSocios y AlertaRenovacion', () => {
     render(<TablaSocios socios={[ANA]} alEditar={vi.fn()} alEliminar={vi.fn()} />);
 
     expect(screen.getByText('2027-01-01')).toBeInTheDocument();
+  });
+
+  it('no elimina al socio si el usuario cancela la confirmación', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const alEliminar = vi.fn();
+    render(<TablaSocios socios={[ANA]} alEditar={vi.fn()} alEliminar={alEliminar} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Eliminar' }));
+
+    expect(alEliminar).not.toHaveBeenCalled();
+  });
+
+  it('elimina al socio si el usuario acepta la confirmación que muestra su nombre', async () => {
+    const confirmar = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const alEliminar = vi.fn();
+    render(<TablaSocios socios={[ANA]} alEditar={vi.fn()} alEliminar={alEliminar} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Eliminar' }));
+
+    expect(confirmar).toHaveBeenCalledWith(expect.stringContaining('Ana Torres'));
+    expect(alEliminar).toHaveBeenCalledWith('71234567');
   });
 
   it('la alerta lista las membresías por renovar y se oculta si no hay', () => {

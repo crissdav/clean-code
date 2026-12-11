@@ -31,20 +31,36 @@ export function TablaSocios({ socios, alEditar, alEliminar }: PropiedadesTabla) 
           </tr>
         )}
         {socios.map((socio) => (
-          <tr key={socio.dni}>
-            <td>{socio.dni}</td>
-            <td>{socio.nombre}</td>
-            <td>{socio.edad}</td>
-            <td>{socio.plan}</td>
-            <td>{socio.fechaInicio}</td>
-            <td>{socio.fechaVencimiento}</td>
-            <td>
-              <button onClick={() => alEditar(socio)}>Editar</button>
-              <button onClick={() => alEliminar(socio.dni)}>Eliminar</button>
-            </td>
-          </tr>
+          <FilaSocio key={socio.dni} socio={socio} alEditar={alEditar} alEliminar={alEliminar} />
         ))}
       </tbody>
     </table>
+  );
+}
+
+interface PropiedadesFilaSocio extends Pick<PropiedadesTabla, 'alEditar' | 'alEliminar'> {
+  socio: Socio;
+}
+
+/** Una fila con los datos del socio; eliminar pide confirmación porque no se puede deshacer. */
+function FilaSocio({ socio, alEditar, alEliminar }: PropiedadesFilaSocio) {
+  const confirmarEliminacion = () => {
+    if (window.confirm(`¿Seguro que quieres eliminar a ${socio.nombre}?`)) {
+      alEliminar(socio.dni);
+    }
+  };
+  return (
+    <tr>
+      <td>{socio.dni}</td>
+      <td>{socio.nombre}</td>
+      <td>{socio.edad}</td>
+      <td>{socio.plan}</td>
+      <td>{socio.fechaInicio}</td>
+      <td>{socio.fechaVencimiento}</td>
+      <td>
+        <button onClick={() => alEditar(socio)}>Editar</button>
+        <button onClick={confirmarEliminacion}>Eliminar</button>
+      </td>
+    </tr>
   );
 }
