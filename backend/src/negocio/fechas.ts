@@ -22,11 +22,15 @@ export function esFechaValida(texto: string): boolean {
   return !Number.isNaN(fecha.getTime()) && fecha.toISOString().startsWith(texto);
 }
 
-/** Suma meses a una fecha; si el día no existe en el mes destino, pasa al mes siguiente. */
+/** Suma meses a una fecha; si el día no existe en el mes destino, usa el último día de ese mes. */
 export function sumarMeses(fecha: string, meses: number): string {
-  const resultado = aFechaUtc(fecha);
-  resultado.setUTCMonth(resultado.getUTCMonth() + meses);
-  return resultado.toISOString().slice(0, LONGITUD_FECHA_ISO);
+  const inicio = aFechaUtc(fecha);
+  const anio = inicio.getUTCFullYear();
+  const mesDestino = inicio.getUTCMonth() + meses;
+  // El día 0 del mes siguiente es el último día del mes destino (28, 29, 30 o 31).
+  const ultimoDiaDelMes = new Date(Date.UTC(anio, mesDestino + 1, 0)).getUTCDate();
+  const dia = Math.min(inicio.getUTCDate(), ultimoDiaDelMes);
+  return new Date(Date.UTC(anio, mesDestino, dia)).toISOString().slice(0, LONGITUD_FECHA_ISO);
 }
 
 /** Días que van de una fecha a otra; negativo si la segunda es anterior. */
