@@ -58,8 +58,12 @@ function FilaSocio({ socio, alEditar, alEliminar }: PropiedadesFilaSocio) {
       <td>{socio.fechaInicio}</td>
       <td>{socio.fechaVencimiento}</td>
       <td>
-        <button onClick={() => alEditar(socio)}>Editar</button>
-        <button onClick={confirmarEliminacion}>Eliminar</button>
+        <button className="boton-editar" onClick={() => alEditar(socio)}>
+          Editar
+        </button>
+        <button className="boton-eliminar" onClick={confirmarEliminacion}>
+          Eliminar
+        </button>
       </td>
     </tr>
   );

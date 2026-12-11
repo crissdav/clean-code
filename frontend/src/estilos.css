@@ -1,41 +1,214 @@
+/* Paleta de FitSelva Gym: un solo lugar para cambiar los colores (R-D01). */
+:root {
+  --verde: #2e6b30;
+  --verde-oscuro: #1f4d21;
+  --verde-claro: #e8f3e8;
+  --texto: #1f2a1f;
+  --texto-suave: #5b6b5b;
+  --borde: #d5e0d5;
+  --fondo: #f5f8f4;
+  --blanco: #ffffff;
+  --rojo: #c62828;
+  --rojo-claro: #fde8e8;
+  --ambar: #e69500;
+  --ambar-claro: #fff4e0;
+  --ambar-oscuro: #6b4500;
+  --radio: 6px;
+}
+
 body {
   font-family: system-ui, sans-serif;
   max-width: 960px;
   margin: 2rem auto;
-  color: #1f2a1f;
+  padding: 0 1rem;
+  color: var(--texto);
+  background: var(--fondo);
 }
+
 h1 {
-  color: #2e6b30;
+  color: var(--verde);
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--verde);
 }
+
+h2 {
+  margin-top: 0;
+  color: var(--verde-oscuro);
+}
+
+/* Botones */
+button {
+  margin: 0 0.5rem 0 0;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+.boton-primario {
+  color: var(--blanco);
+  background: var(--verde);
+}
+
+.boton-primario:hover {
+  background: var(--verde-oscuro);
+}
+
+form button {
+  margin-top: 1.25rem;
+}
+
+.boton-secundario {
+  color: var(--verde);
+  background: var(--blanco);
+  border-color: var(--verde);
+}
+
+.boton-secundario:hover {
+  background: var(--verde-claro);
+}
+
+.boton-editar {
+  color: var(--verde-oscuro);
+  background: var(--verde-claro);
+  border-color: var(--borde);
+}
+
+.boton-editar:hover {
+  border-color: var(--verde);
+}
+
+.boton-eliminar {
+  color: var(--rojo);
+  background: var(--blanco);
+  border-color: var(--rojo);
+}
+
+.boton-eliminar:hover {
+  color: var(--blanco);
+  background: var(--rojo);
+}
+
+/* Tabla */
 table {
-  border-collapse: collapse;
   width: 100%;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
 }
+
 th,
 td {
-  border-bottom: 1px solid #ddd;
-  padding: 0.5rem;
+  padding: 0.6rem 0.75rem;
   text-align: left;
+  border-bottom: 1px solid var(--borde);
 }
+
+th {
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  background: var(--verde);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--fondo);
+}
+
+tbody tr:hover {
+  background: var(--verde-claro);
+}
+
+td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+td[colspan] {
+  padding: 1.5rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+/* Formulario */
+form {
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--verde);
+  border-radius: var(--radio);
+}
+
 label {
-  display: block;
-  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 24rem;
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
-button {
-  margin: 0.75rem 0.5rem 0 0;
-}
-.alerta {
-  background: #fff4e0;
-  padding: 0.5rem 1rem;
-  border-left: 4px solid #e69500;
-}
-.error {
-  background: #fde8e8;
-  padding: 0.5rem 1rem;
-  border-left: 4px solid #c62828;
-}
+
 label input,
 label select {
-  margin-left: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  font-weight: normal;
+  color: var(--texto);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+label input:focus,
+label select:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px var(--verde-claro);
+}
+
+label input:disabled {
+  color: var(--texto-suave);
+  background: var(--fondo);
+  cursor: not-allowed;
+}
+
+/* Mensajes */
+.alerta,
+.error {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio);
+}
+
+.alerta {
+  color: var(--ambar-oscuro);
+  background: var(--ambar-claro);
+  border-left: 4px solid var(--ambar);
+}
+
+.error {
+  color: var(--rojo);
+  background: var(--rojo-claro);
+  border-left: 4px solid var(--rojo);
 }

@@ -31,8 +31,10 @@ export function FormularioSocio({ socioInicial, alGuardar, alCancelar }: Propied
     <form onSubmit={enviar}>
       <h2>{esNuevo ? 'Registrar' : 'Editar'} socio</h2>
       <CamposDeSocio socio={socio} esNuevo={esNuevo} alCambiar={setSocio} />
-      <button type="submit">Guardar</button>
-      <button type="button" onClick={alCancelar}>
+      <button type="submit" className="boton-primario">
+        Guardar
+      </button>
+      <button type="button" className="boton-secundario" onClick={alCancelar}>
         Cancelar
       </button>
     </form>
