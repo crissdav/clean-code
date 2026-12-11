@@ -1,6 +1,6 @@
 # 1. Introducción y objetivo
 
-El equipo convirtió las buenas prácticas de código limpio en una guía de estilo con 31 reglas identificadas, en templates de código para las tres capas y en un CRUD que cumple la guía sin ninguna violación detectada por la herramienta.
+El equipo convirtió las buenas prácticas de código limpio en una guía de estilo con 35 reglas identificadas, en templates de código para las tres capas y en un CRUD que cumple la guía sin ninguna violación detectada por la herramienta.
 
 En las unidades anteriores el curso diseñó los datos y la interfaz del caso de negocio. La Unidad IV pide integrarlos en una aplicación mantenible. Un diseño correcto pierde valor si el código que lo implementa es difícil de leer: Martin (2009) señala que el tiempo dedicado a leer código supera con creces al dedicado a escribirlo. Por eso este tema estudia cómo escribir código que otro integrante pueda entender y cambiar sin miedo.
 

@@ -2,20 +2,20 @@
 
 **Resultados.**
 
-| Indicador                                                | Resultado                                                                           |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Reglas de la guía de estilo                              | 31, de las cuales 15 se verifican con herramientas y el resto en revisión de código |
-| Errores de ESLint, TypeScript y jscpd en el miniproducto | 0 (incluidos los templates)                                                         |
-| Pruebas automatizadas                                    | 50, todas aprobadas                                                                 |
-| Violaciones de ESLint en los casos, antes → después      | 58 → 0                                                                              |
-| Función más larga del caso 3                             | 34 → 15 líneas                                                                      |
-| Líneas duplicadas del caso 2                             | 13 → 2                                                                              |
+| Indicador                                                | Resultado                                                                              |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Reglas de la guía de estilo                              | 35: 22 se verifican con herramientas, total o parcialmente, y 13 en revisión de código |
+| Errores de ESLint, TypeScript y jscpd en el miniproducto | 0 (incluidos los templates)                                                            |
+| Pruebas automatizadas                                    | 88, todas aprobadas                                                                    |
+| Violaciones de ESLint en los casos, antes → después      | 58 → 0                                                                                 |
+| Función más larga del caso 3                             | 34 → 15 líneas                                                                         |
+| Líneas duplicadas del caso 2                             | 13 → 2                                                                                 |
 
 **Conclusiones.**
 
 1. Un estándar solo se cumple si se verifica de forma automática. Convertir la guía en reglas de ESLint con límites numéricos permitió detectar 8 errores en el propio código del equipo que nadie había visto.
 2. Ninguna herramienta cubre todo: ESLint no vio la duplicación del caso 2, que sí encontró jscpd, y ninguna herramienta juzga si un nombre válido es expresivo. La revisión humana sigue siendo necesaria.
-3. Las pruebas son la condición para refactorizar con seguridad. Las 11 pruebas de los casos demostraron que las tres refactorizaciones conservaron el comportamiento.
+3. Las pruebas son la condición para refactorizar con seguridad. Las 16 pruebas de los casos demostraron que las tres refactorizaciones conservaron el comportamiento.
 4. Los templates por capa convierten la guía en algo práctico: una entidad nueva nace cumpliendo las reglas en lugar de corregirse después.
 5. DRY, KISS y YAGNI también se contradicen a veces: repetir el tipo `Socio` en el frontend va contra DRY, pero el equipo eligió KISS y dejó escrita la razón.
 
