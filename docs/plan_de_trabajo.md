@@ -59,9 +59,9 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 ### Fase 2 · Mejorar el CRUD del gimnasio
 
-- [ ] **T09 · Nicole:** revisar la entidad `Socio`, sus 5 reglas de validación, el cálculo del vencimiento y el servicio; ajustar las reglas con datos reales de un gimnasio (planes, precios, edad mínima).
-- [ ] **T10 · Nicole:** revisar la tabla `socio`, el repositorio, la API y sus pruebas; opcional: agregar una segunda entidad con los templates (por ejemplo, `ClaseGrupal`).
-- [ ] **T11 · Nicole:** actualizar los templates de negocio, datos y API en `plantillas/` para que coincidan con el código adaptado.
+- [x] **T09 · Nicole:** revisar la entidad `Socio`, sus 5 reglas de validación, el cálculo del vencimiento y el servicio; ajustar las reglas con datos reales de un gimnasio (planes, precios, edad mínima).
+- [x] **T10 · Nicole:** revisar la tabla `socio`, el repositorio, la API y sus pruebas; opcional: agregar una segunda entidad con los templates (por ejemplo, `ClaseGrupal`).
+- [x] **T11 · Nicole:** actualizar los templates de negocio, datos y API en `plantillas/` para que coincidan con el código adaptado.
 - [ ] **T12 · Nicol:** mejorar la pantalla de socios en React (colores del gimnasio, días que faltan para vencer, confirmar antes de eliminar) y actualizar sus pruebas.
 - [ ] **T13 · Nicol:** actualizar el template de presentación en `plantillas/`.
 - [ ] **T14 · Todos:** cada uno agrega al menos una prueba nueva en su área.
@@ -74,7 +74,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 ### Fase 4 · Informe (cada uno su archivo en `docs/informe/`)
 
-- [ ] **T18 · Nicole:** `03-caso-de-negocio.md` y la sección 5.1 de `05-miniproducto.md` (diseño y diagrama de capas en Mermaid).
+- [x] **T18 · Nicole:** `03-caso-de-negocio.md` y la sección 5.1 de `05-miniproducto.md` (diseño y diagrama de capas en Mermaid).
 - [x] **T19 · Juan:** secciones 4.1 y 4.2 de `04-desarrollo.md` (preguntas guía 1 y 2).
 - [x] **T20 · Lourdes:** sección 4.3 de `04-desarrollo.md` (pregunta guía 3, con código antes y después y la tabla de métricas).
 - [ ] **T21 · Nicol:** secciones 5.2 y 5.3 de `05-miniproducto.md` y las capturas en `docs/capturas/` (incluidas la verificación en verde y GitHub Actions).

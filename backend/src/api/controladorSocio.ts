@@ -39,9 +39,9 @@ export class ControladorSocio {
     respuesta.json(this.servicio.obtenerSocio(peticion.params.dni));
   };
 
-  /** POST /api/socios */
+  /** POST /api/socios. Sin cuerpo, el negocio responde qué datos faltan. */
   registrar = (peticion: Request, respuesta: Response): void => {
-    const socio = crearSocio(peticion.body);
+    const socio = crearSocio({ ...peticion.body });
     this.servicio.registrarSocio(socio);
     respuesta.status(HTTP_CREADO).json(socio);
   };
