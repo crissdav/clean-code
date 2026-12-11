@@ -193,8 +193,23 @@ figure svg {
   max-width: 100%;
   max-height: 18cm;
 }
-/* Captura con su número, título y nota: no se separan entre páginas. */
+/* Una captura no se separa de su número, título y nota. */
 .figura {
+  break-inside: avoid;
+}
+/* Sin sangría, para que dos capturas quepan lado a lado. */
+.figura p {
+  text-indent: 0;
+}
+.figura p:has(img) {
+  text-align: center;
+}
+/* El número y el título de una tabla quedan en la misma página que su inicio. */
+.tabla > p:first-child {
+  break-after: avoid;
+}
+.tabla thead,
+.tabla tbody tr:first-child {
   break-inside: avoid;
 }
 figcaption {
