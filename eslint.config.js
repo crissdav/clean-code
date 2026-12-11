@@ -85,6 +85,8 @@ export default tseslint.config(
       '**/dist',
       'casos_refactorizacion/*/antes.ts',
       '.github/modernize/',
+      // El video es animación (tiempos y posiciones en cuadros): no es código del producto.
+      'video/',
     ],
   },
   js.configs.recommended,

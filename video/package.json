@@ -1,0 +1,19 @@
+{
+  "name": "video-fitselva",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Video del Tema 3 hecho con Remotion a partir de docs/guion_video.md",
+  "scripts": {
+    "estudio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Parte1 out/parte1.mp4",
+    "codigo": "node actualizarCodigo.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.549"
+  }
+}
