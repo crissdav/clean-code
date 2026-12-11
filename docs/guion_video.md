@@ -158,13 +158,16 @@ con DNI de 3 dígitos y 12 años (aparecen los mensajes de error) y ver la alert
 
 ## Escena 9 · Verificación automática (8:00 – 9:00) · 🎤 Leandro
 
-**En pantalla:** `docker compose run --rm calidad` terminando en verde; luego la pestaña Actions
-de GitHub con la marca verde y el historial de commits de los cinco.
+**En pantalla:** `docker compose run --rm calidad` terminando en verde; luego
+`verificacion/infraestructura.test.ts` con sus cuatro pruebas; luego la pestaña Actions de GitHub
+con la marca verde y el historial de commits de los cinco.
 **Texto sobreimpreso:** "Una sola orden verifica todo"
 
 > Todo corre en Docker, así que funciona igual en las cinco computadoras. Con una sola orden
 > se revisa el formato, el linter, los tipos, la duplicación y las pruebas. GitHub Actions
-> repite esa verificación en cada push, y aquí se ve el historial con el aporte de cada uno.
+> repite esa verificación en cada push. Y para que nadie la cambie por error en un solo lugar,
+> una prueba comprueba que la computadora, Docker y GitHub Actions ejecutan exactamente la misma
+> verificación con la misma versión de Node. Aquí se ve el historial con el aporte de cada uno.
 
 ## Escena 10 · Cierre (9:00 – 10:00) · Voz IA + 🎤 Los cinco
 
