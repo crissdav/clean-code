@@ -51,9 +51,9 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ✅     | T09 · Revisar `Socio`: reglas, cálculo del vencimiento y servicio                           | Nicole  |
 | ✅     | T10 · Revisar tabla `socio`, repositorio y API (opcional: entidad `ClaseGrupal`)            | Nicole  |
 | ✅     | T11 · Templates de negocio, datos y API en `plantillas/`                                    | Nicole  |
-| ⬜     | T12 · Mejorar la pantalla de socios en React (colores, días para vencer, confirmar borrado) | Nicol   |
-| ⬜     | T13 · Template de presentación en `plantillas/`                                             | Nicol   |
-| ⬜     | T14 · Una prueba nueva en tu área                                                           | Todos   |
+| 🟡     | T12 · Mejorar la pantalla de socios en React (colores, días para vencer, confirmar borrado) | Nicol   |
+| 🟡     | T13 · Template de presentación en `plantillas/`                                             | Nicol   |
+| 🟡     | T14 · Una prueba nueva en tu área                                                           | Todos   |
 | ⬜     | T15 · Revisar y mejorar los 3 casos de `casos_refactorizacion/`                             | Lourdes |
 | ⬜     | T16 · Volver a medir: `npm run medir-casos` y `npm run duplicados-caso2`                    | Lourdes |
 | ⬜     | T17 · `docker compose run --rm calidad` en verde en `main`                                  | Todos   |
