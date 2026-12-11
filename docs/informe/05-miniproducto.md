@@ -183,8 +183,57 @@ una futura `ClaseGrupal`.
 
 ## 5.2 Pruebas
 
-<!-- PENDIENTE: Nicol (T21). -->
+El miniproducto tiene 111 pruebas automáticas escritas con Vitest, repartidas en cinco grupos que
+siguen las capas del diseño (tabla 5). Las pruebas del backend usan una base SQLite en memoria, de
+modo que cada una empieza con datos limpios y no toca la base real; las del frontend dibujan los
+componentes en un navegador simulado (jsdom) y los usan como lo haría la recepcionista: escriben
+en el formulario, pulsan botones y confirman el borrado. Cada regla del negocio de la sección 3
+tiene al menos una prueba con un dato válido y otra con uno inválido (R-P01).
+
+**Tabla 5**
+_Pruebas automáticas del miniproducto por grupo_
+
+| Grupo        | Pruebas | Qué comprueban                         |
+| ------------ | ------: | -------------------------------------- |
+| Negocio      |      36 | Reglas del socio, fechas y servicio    |
+| API y sesión |      24 | Respuestas HTTP, login y sesión        |
+| Pantallas    |      14 | Formulario, tabla, alerta y navegación |
+| Casos        |      16 | Mismo resultado antes y después (4.3)  |
+| Herramientas |      21 | ESLint, infraestructura y templates    |
+| **Total**    | **111** |                                        |
+
+_Nota._ Elaboración propia con el resultado de `npm run test`.
+
+Las pruebas forman parte de `npm run verificar`, así que corren antes de cada commit y en cada pull
+request; ninguna puede fallar para que un cambio entre a `main`. Las de la sesión se agregaron junto
+con el login: comprueban, por ejemplo, que la lista de socios responde 401 sin sesión iniciada y
+que una contraseña incorrecta recibe un mensaje genérico, sin revelar si el usuario existe.
 
 ## 5.3 Capturas de pantalla
 
-<!-- PENDIENTE: Nicol (T21). -->
+La figura 3 muestra el ingreso del personal con una contraseña incorrecta: el mensaje no indica
+cuál de los dos datos falló. La figura 4 muestra la pantalla de socios ya con la sesión iniciada:
+la alerta lista las membresías por renovar y la columna de días indica cuánto falta para cada
+vencimiento.
+
+::: figura
+
+**Figura 3**
+_Pantalla de inicio de sesión con credenciales incorrectas_
+
+![](../capturas/captura_login.png){width=12cm}
+
+_Nota._ Captura propia del miniproducto.
+
+:::
+
+::: figura
+
+**Figura 4**
+_Pantalla de socios y membresías con la alerta de renovación_
+
+![](../capturas/captura_socios.png){width=12cm}
+
+_Nota._ Captura propia del miniproducto.
+
+:::

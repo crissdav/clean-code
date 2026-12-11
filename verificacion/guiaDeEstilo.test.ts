@@ -5,6 +5,10 @@ import { describe, expect, it } from 'vitest';
 // desactiva o debilita una regla, esta prueba falla y el cambio no pasa `npm run verificar`.
 const eslint = new ESLint();
 
+// La primera llamada a ESLint carga la configuración y el parser de TypeScript y puede tardar
+// más de los 5 s que Vitest da por defecto, sobre todo en un servidor de GitHub Actions lento.
+const TIEMPO_MAXIMO_POR_PRUEBA_MS = 30_000;
+
 async function obtenerReglasIncumplidas(codigo: string, archivo: string): Promise<string[]> {
   const [resultado] = await eslint.lintText(codigo, { filePath: archivo });
   return resultado!.messages.map((mensaje) => mensaje.ruleId ?? 'error-de-sintaxis');
@@ -89,33 +93,37 @@ const casosQueLaGuiaRechaza = [
   },
 ];
 
-describe('configuración de ESLint según la guía de estilo', () => {
-  it.each(casosQueLaGuiaRechaza)('rechaza $regla', async ({ archivo, codigo, reglaDeEslint }) => {
-    const reglasIncumplidas = await obtenerReglasIncumplidas(codigo, archivo);
+describe(
+  'configuración de ESLint según la guía de estilo',
+  { timeout: TIEMPO_MAXIMO_POR_PRUEBA_MS },
+  () => {
+    it.each(casosQueLaGuiaRechaza)('rechaza $regla', async ({ archivo, codigo, reglaDeEslint }) => {
+      const reglasIncumplidas = await obtenerReglasIncumplidas(codigo, archivo);
 
-    expect(reglasIncumplidas).toContain(reglaDeEslint);
-  });
+      expect(reglasIncumplidas).toContain(reglaDeEslint);
+    });
 
-  it('acepta código que cumple la guía', async () => {
-    const codigo = [
-      "import { SocioInvalidoError } from './errores.ts';",
-      '',
-      'const EDAD_MINIMA = 16;',
-      '',
-      '/**',
-      ' * Verifica que el socio tenga la edad mínima.',
-      ' * @throws {SocioInvalidoError} Si es menor que la edad mínima.',
-      ' */',
-      'export function validarEdad(edad: number) {',
-      '  if (edad < EDAD_MINIMA) {',
-      "    throw new SocioInvalidoError('El socio no tiene la edad mínima');",
-      '  }',
-      '}',
-      '',
-    ].join('\n');
+    it('acepta código que cumple la guía', async () => {
+      const codigo = [
+        "import { SocioInvalidoError } from './errores.ts';",
+        '',
+        'const EDAD_MINIMA = 16;',
+        '',
+        '/**',
+        ' * Verifica que el socio tenga la edad mínima.',
+        ' * @throws {SocioInvalidoError} Si es menor que la edad mínima.',
+        ' */',
+        'export function validarEdad(edad: number) {',
+        '  if (edad < EDAD_MINIMA) {',
+        "    throw new SocioInvalidoError('El socio no tiene la edad mínima');",
+        '  }',
+        '}',
+        '',
+      ].join('\n');
 
-    const reglasIncumplidas = await obtenerReglasIncumplidas(codigo, ARCHIVO_DE_NEGOCIO);
+      const reglasIncumplidas = await obtenerReglasIncumplidas(codigo, ARCHIVO_DE_NEGOCIO);
 
-    expect(reglasIncumplidas).toEqual([]);
-  });
-});
+      expect(reglasIncumplidas).toEqual([]);
+    });
+  },
+);

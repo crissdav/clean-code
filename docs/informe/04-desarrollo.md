@@ -64,11 +64,12 @@ cuatro momentos, cada uno más estricto que el anterior:
 3. **En cada push.** GitHub Actions repite `npm run verificar` en un servidor limpio y marca el
    pull request en rojo si algo falla (GitHub, s.f.). Por acuerdo del equipo, ningún cambio entra
    a `main` sin esa marca en verde (R-G02).
-4. **En la revisión de código.** Otro integrante revisa las reglas que ninguna herramienta puede
-   comprobar con la lista de la sección 10 de la guía.
+4. **En la revisión de código.** Antes de unir su pull request, el autor repasa las reglas que
+   ninguna herramienta puede comprobar con la lista de la sección 10 de la guía; la revisión de
+   otro integrante es opcional y usa la misma lista.
 
 De las 35 reglas, **22 se verifican de forma automática**, total o parcialmente, y las **13**
-restantes quedan a cargo del revisor; entre ellas están el orden de los imports, que los
+restantes se controlan con esa lista; entre ellas están el orden de los imports, que los
 comentarios expliquen el porqué y no el qué, y que no se escriba código para requisitos que nadie
 pidió. Cada herramienta cubre una parte distinta: Prettier controla el formato; ESLint, los
 nombres, el tamaño y la complejidad de las funciones, la documentación, el uso de `any`, los
@@ -90,7 +91,8 @@ mismo modo, al activar las reglas nuevas, la verificación encontró cinco incum
 revisión manual había dejado pasar: cuatro funciones de los casos de refactorización que lanzaban
 errores sin documentarlos con `@throws` y una clase de error del frontend cuyo nombre no
 terminaba en `Error`. Se corrigieron sin cambiar ninguna de las métricas de la sección 4.3.
-Después de estos ajustes, `npm run verificar` termina en verde con 67 pruebas aprobadas.
+Después de estos ajustes, `npm run verificar` termina en verde; hoy, con el login incluido, pasa
+las 111 pruebas del miniproducto (sección 5.2).
 
 ## 4.3 Casos analizados: antes y después
 
