@@ -94,3 +94,57 @@ describe('Caso 3: función larga', () => {
     ).toThrow(caso3Despues.InscripcionInvalidaError);
   });
 });
+
+interface InscripcionInvalida {
+  motivo: string;
+  cliente: string;
+  lineas: caso3Despues.LineaDeInscripcion[];
+  tipo: string;
+  codigoAntes: number;
+}
+
+const INSCRIPCIONES_INVALIDAS: InscripcionInvalida[] = [
+  { motivo: 'sin cliente', cliente: '', lineas: [['SPIN-01', 1]], tipo: 'F', codigoAntes: -1 },
+  { motivo: 'sin clases', cliente: 'Cliente', lineas: [], tipo: 'F', codigoAntes: -2 },
+  {
+    motivo: 'con una clase inexistente',
+    cliente: 'Cliente',
+    lineas: [['YOGA-09', 1]],
+    tipo: 'B',
+    codigoAntes: -3,
+  },
+  {
+    motivo: 'sin cupos suficientes',
+    cliente: 'Cliente',
+    lineas: [['CROSS-02', 5]],
+    tipo: 'B',
+    codigoAntes: -4,
+  },
+  {
+    motivo: 'con un comprobante desconocido',
+    cliente: 'Cliente',
+    lineas: [['SPIN-01', 1]],
+    tipo: 'X',
+    codigoAntes: -5,
+  },
+];
+
+describe('Caso 3: inscripciones inválidas', () => {
+  const consultaCupos = 'SELECT codigo, cupos FROM clase ORDER BY codigo';
+
+  it.each(INSCRIPCIONES_INVALIDAS)(
+    'rechaza la inscripción $motivo en ambas versiones sin tocar los cupos',
+    ({ cliente, lineas, tipo, codigoAntes }) => {
+      const [dbAntes, dbDespues] = [crearBaseConClases(), crearBaseConClases()];
+      const cuposIniciales = dbDespues.prepare(consultaCupos).all();
+
+      const resultadoAntes = caso3Antes.procesar(dbAntes, cliente, lineas, tipo);
+
+      expect(resultadoAntes).toBe(codigoAntes);
+      expect(() => caso3Despues.procesarInscripcion(dbDespues, cliente, lineas, tipo)).toThrow(
+        caso3Despues.InscripcionInvalidaError,
+      );
+      expect(dbDespues.prepare(consultaCupos).all()).toEqual(cuposIniciales);
+    },
+  );
+});
