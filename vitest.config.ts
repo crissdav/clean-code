@@ -14,6 +14,7 @@ export default defineConfig({
       },
       { test: { name: 'casos', include: ['casos_refactorizacion/**/*.test.ts'] } },
       { test: { name: 'plantillas', include: ['plantillas/**/*.test.ts'] } },
+      { test: { name: 'verificacion', include: ['verificacion/**/*.test.ts'] } },
     ],
   },
 });

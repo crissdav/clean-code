@@ -16,7 +16,7 @@
     "formato": "prettier --check .",
     "formato:corregir": "prettier --write .",
     "lint": "eslint .",
-    "tipos": "tsc -p backend && tsc -p frontend && tsc -p plantillas && tsc -p casos_refactorizacion",
+    "tipos": "tsc -p backend && tsc -p frontend && tsc -p plantillas && tsc -p casos_refactorizacion && tsc -p verificacion",
     "duplicados": "jscpd",
     "test": "vitest run",
     "verificar": "npm run formato && npm run lint && npm run tipos && npm run duplicados && npm run test",
