@@ -67,7 +67,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ✅     | T18 · 3. Caso de negocio y 5.1 Diseño (diagrama de capas)                             | Nicole  |
 | ✅     | T19 · 4.1 Estándares adoptados y 4.2 Cómo se verifica                                 | Juan    |
 | ✅     | T20 · 4.3 Casos analizados (antes y después, con métricas)                            | Lourdes |
-| 🟡     | T21 · 5.2 Pruebas y 5.3 Capturas                                                      | Nicol   |
+| ✅     | T21 · 5.2 Pruebas y 5.3 Capturas                                                      | Nicol   |
 | 🟡     | T22 · Carátula, 1. Introducción, 6. Conclusiones (una lección por persona), 8. Anexos | Leandro |
 | 🟡     | T23 · Agregar tus fuentes a `07-referencias.md`                                       | Todos   |
 | 🟡     | T24 · Normas CIUNAS y script que genera el PDF (al final)                             | Leandro |
