@@ -10,6 +10,17 @@ describe('Socio', () => {
     expect(crearSocioDePrueba({ plan: 'trimestral' }).fechaVencimiento).toBe('2027-03-01');
   });
 
+  it('cobra el precio del plan elegido', () => {
+    expect(crearSocioDePrueba({ plan: 'mensual' }).precio).toBe(80);
+    expect(crearSocioDePrueba({ plan: 'anual' }).precio).toBe(720);
+  });
+
+  it('acepta nombres con tildes, ñ, apóstrofo y guion', () => {
+    const socio = crearSocioDePrueba({ nombre: "María Ñahui D'Angelo-Ríos" });
+
+    expect(socio.nombre).toBe("María Ñahui D'Angelo-Ríos");
+  });
+
   it('quita los espacios del DNI y del nombre', () => {
     const socio = crearSocioDePrueba({ dni: ' 71234567 ', nombre: '  Ana  ' });
 
@@ -21,6 +32,8 @@ describe('Socio', () => {
     { dni: '7123456A' },
     { nombre: '' },
     { nombre: 'x'.repeat(81) },
+    { nombre: 'Ana 123' },
+    { nombre: '   ' },
     { edad: 13 },
     { edad: 91 },
     { edad: 20.5 },

@@ -11,12 +11,13 @@ const SQL_CREAR_TABLA = `
     edad              INTEGER NOT NULL CHECK (edad > 0),
     plan              TEXT NOT NULL,
     fecha_inicio      TEXT NOT NULL,
-    fecha_vencimiento TEXT NOT NULL
+    fecha_vencimiento TEXT NOT NULL,
+    precio            REAL NOT NULL
   )`;
-const COLUMNAS = 'dni, nombre, edad, plan, fecha_inicio, fecha_vencimiento';
+const COLUMNAS = 'dni, nombre, edad, plan, fecha_inicio, fecha_vencimiento, precio';
 const SQL_BUSCAR_POR_DNI = `SELECT ${COLUMNAS} FROM socio WHERE dni = ?`;
 const SQL_LISTAR_TODOS = `SELECT ${COLUMNAS} FROM socio ORDER BY nombre`;
-const SQL_GUARDAR = `INSERT OR REPLACE INTO socio (${COLUMNAS}) VALUES (?, ?, ?, ?, ?, ?)`;
+const SQL_GUARDAR = `INSERT OR REPLACE INTO socio (${COLUMNAS}) VALUES (?, ?, ?, ?, ?, ?, ?)`;
 const SQL_ELIMINAR = 'DELETE FROM socio WHERE dni = ?';
 
 /** Fila tal como la devuelve SQLite (columnas en snake_case). */
@@ -27,6 +28,7 @@ interface FilaSocio {
   plan: string;
   fecha_inicio: string;
   fecha_vencimiento: string;
+  precio: number;
 }
 
 /**
@@ -65,6 +67,7 @@ export class RepositorioSocio implements RepositorioDeSocios {
         socio.plan,
         socio.fechaInicio,
         socio.fechaVencimiento,
+        socio.precio,
       );
   }
 
@@ -83,5 +86,6 @@ function filaASocio(fila: FilaSocio): Socio {
     plan: fila.plan as Plan,
     fechaInicio: fila.fecha_inicio,
     fechaVencimiento: fila.fecha_vencimiento,
+    precio: fila.precio,
   };
 }

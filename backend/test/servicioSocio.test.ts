@@ -18,6 +18,12 @@ describe('ServicioSocio', () => {
     expect(servicio.obtenerSocio('71234567').nombre).toBe('Ana Torres Ríos');
   });
 
+  it('guarda el precio del plan y lo recupera de la base de datos', () => {
+    servicio.registrarSocio(crearSocioDePrueba({ plan: 'semestral' }));
+
+    expect(servicio.obtenerSocio('71234567').precio).toBe(390);
+  });
+
   it('rechaza un DNI duplicado', () => {
     servicio.registrarSocio(crearSocioDePrueba());
 
