@@ -47,6 +47,7 @@ Node ni dependencias en la PC: todo corre en contenedores.
 | `backend`     | API en desarrollo, se reinicia al guardar                 | `docker compose up`                              |
 | `frontend`    | React en desarrollo, en http://localhost:5173             | `docker compose up`                              |
 | `calidad`     | Ejecuta `npm run verificar`                               | `docker compose run --rm calidad`                |
+| `informe`     | Genera `informe.pdf` con el formato CIUNAS                | `docker compose run --rm informe`                |
 | `api` + `web` | Versión de producción con nginx, en http://localhost:8080 | `docker compose --profile produccion up --build` |
 
 ```bash
@@ -54,6 +55,7 @@ docker compose up --build        # primera vez (descarga e instala todo)
 docker compose up                # las siguientes veces
 docker compose down              # detener
 docker compose run --rm calidad  # verificar la guía de estilo antes de cada commit
+docker compose run --rm informe  # generar informe.pdf desde docs/informe/ (formato CIUNAS)
 ```
 
 El código se edita en la carpeta del proyecto con VS Code y los contenedores ven
