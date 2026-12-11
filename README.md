@@ -8,15 +8,15 @@ y usando los [templates de código por capa](plantillas/README.md).
 
 ## Documentación del trabajo
 
-| Documento                                   | Contenido                                           |
-| ------------------------------------------- | --------------------------------------------------- |
-| [Informe de investigación](docs/informe.md) | Las 9 secciones que pide la guía del curso          |
-| [Guion del video](docs/guion_video.md)      | Escenas del video con IA y clips de cada integrante |
-| [Tablero del equipo](docs/TABLERO.md)       | Contexto y estado de las tareas de cada integrante  |
-| [Plan de trabajo](docs/plan_de_trabajo.md)  | Roles, 26 tareas y fases del equipo                 |
-| [Cómo contribuir](CONTRIBUTING.md)          | Ramas, commits, pull requests y revisión cruzada    |
-| [Guía de estilo](GUIA_ESTILO.md)            | Las 35 reglas del equipo y cómo se verifican        |
-| [Capturas](docs/capturas/)                  | Pantallas de la aplicación para el informe          |
+| Documento                                  | Contenido                                           |
+| ------------------------------------------ | --------------------------------------------------- |
+| [Informe de investigación](docs/informe/)  | Las 9 secciones que pide la guía del curso          |
+| [Guion del video](docs/guion_video.md)     | Escenas del video con IA y clips de cada integrante |
+| [Tablero del equipo](docs/TABLERO.md)      | Contexto y estado de las tareas de cada integrante  |
+| [Plan de trabajo](docs/plan_de_trabajo.md) | Roles, 26 tareas y fases del equipo                 |
+| [Cómo contribuir](CONTRIBUTING.md)         | Ramas, commits, pull requests y revisión cruzada    |
+| [Guía de estilo](GUIA_ESTILO.md)           | Las 35 reglas del equipo y cómo se verifican        |
+| [Capturas](docs/capturas/)                 | Pantallas de la aplicación para el informe          |
 
 ## Requisitos
 
