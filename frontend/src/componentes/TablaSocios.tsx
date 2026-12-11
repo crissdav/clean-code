@@ -1,7 +1,7 @@
 /** Tabla con los socios registrados y sus acciones. */
 import type { Socio } from '../tipos/socio.ts';
 
-const CANTIDAD_DE_COLUMNAS = 7;
+const CANTIDAD_DE_COLUMNAS = 8;
 
 interface PropiedadesTabla {
   socios: Socio[];
@@ -21,6 +21,7 @@ export function TablaSocios({ socios, alEditar, alEliminar }: PropiedadesTabla) 
           <th>Plan</th>
           <th>Inicio</th>
           <th>Vence</th>
+          <th>Días</th>
           <th aria-label="Acciones" />
         </tr>
       </thead>
@@ -57,6 +58,7 @@ function FilaSocio({ socio, alEditar, alEliminar }: PropiedadesFilaSocio) {
       <td>{socio.plan}</td>
       <td>{socio.fechaInicio}</td>
       <td>{socio.fechaVencimiento}</td>
+      <td>{socio.diasParaVencer}</td>
       <td>
         <button className="boton-editar" onClick={() => alEditar(socio)}>
           Editar

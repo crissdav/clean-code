@@ -14,6 +14,7 @@ const ANA: Socio = {
   fechaInicio: '2026-12-01',
   fechaVencimiento: '2027-01-01',
   precio: 80,
+  diasParaVencer: 31,
 };
 
 describe('TablaSocios y AlertaRenovacion', () => {
@@ -31,6 +32,13 @@ describe('TablaSocios y AlertaRenovacion', () => {
     render(<TablaSocios socios={[ANA]} alEditar={vi.fn()} alEliminar={vi.fn()} />);
 
     expect(screen.getByText('2027-01-01')).toBeInTheDocument();
+  });
+
+  it('muestra los días que faltan para que venza la membresía', () => {
+    render(<TablaSocios socios={[ANA]} alEditar={vi.fn()} alEliminar={vi.fn()} />);
+
+    expect(screen.getByRole('columnheader', { name: 'Días' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '31' })).toBeInTheDocument();
   });
 
   it('no elimina al socio si el usuario cancela la confirmación', async () => {
