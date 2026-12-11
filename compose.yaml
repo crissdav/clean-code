@@ -2,6 +2,7 @@
 #   Desarrollo:     docker compose up            -> app en http://localhost:5173
 #   Verificación:   docker compose run --rm calidad
 #   Producción:     docker compose --profile produccion up --build  -> http://localhost:8080
+#   Informe PDF:    docker compose run --rm informe   -> informe.pdf
 name: gimnasio
 
 x-desarrollo: &desarrollo
@@ -49,6 +50,14 @@ services:
   calidad:
     <<: *desarrollo
     command: npm run verificar
+    profiles: [herramientas]
+
+  informe:
+    build:
+      context: .
+      target: informe
+    volumes:
+      - ./:/app
     profiles: [herramientas]
 
   api:

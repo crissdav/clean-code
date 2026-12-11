@@ -1,7 +1,9 @@
 # Informe de investigación · Tema 3
 
 El informe está dividido en un archivo por sección para que cada integrante edite el suyo sin
-chocar con los cambios de los demás. Al final (T24) un script los une en orden y genera el PDF.
+chocar con los cambios de los demás. Para ver cómo queda el PDF con el formato CIUNAS (carátula,
+índice, numeración de páginas), ejecuta `docker compose run --rm informe`: genera `informe.pdf`
+en la raíz del repositorio y dice cuántas páginas tiene.
 
 | Archivo                                                            | Sección                             | Responsable | Tarea    |
 | ------------------------------------------------------------------ | ----------------------------------- | ----------- | -------- |

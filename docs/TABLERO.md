@@ -69,7 +69,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ⬜     | T21 · 5.2 Pruebas y 5.3 Capturas                                                      | Nicol   |
 | 🟡     | T22 · Carátula, 1. Introducción, 6. Conclusiones (una lección por persona), 8. Anexos | Leandro |
 | 🟡     | T23 · Agregar tus fuentes a `07-referencias.md`                                       | Todos   |
-| ⬜     | T24 · Normas CIUNAS y script que genera el PDF (al final)                             | Leandro |
+| 🟡     | T24 · Normas CIUNAS y script que genera el PDF (al final)                             | Leandro |
 
 ### 3 · Guion y video con IA (`docs/guion_video.md`)
 
