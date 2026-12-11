@@ -17,7 +17,9 @@ export interface Socio {
   plan: Plan;
   fechaInicio: string;
   fechaVencimiento: string;
+  /** Soles cobrados al registrar o renovar; no cambia si después sube la tarifa. */
+  precio: number;
 }
 
-/** Lo que el usuario escribe en el formulario; el vencimiento lo calcula el backend. */
-export type DatosDeSocio = Omit<Socio, 'fechaVencimiento'>;
+/** Lo que el usuario escribe en el formulario; el vencimiento y el precio los calcula el backend. */
+export type DatosDeSocio = Omit<Socio, 'fechaVencimiento' | 'precio'>;

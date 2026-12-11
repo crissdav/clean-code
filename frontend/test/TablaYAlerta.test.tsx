@@ -12,6 +12,7 @@ const ANA: Socio = {
   plan: 'mensual',
   fechaInicio: '2026-12-01',
   fechaVencimiento: '2027-01-01',
+  precio: 80,
 };
 
 describe('TablaSocios y AlertaRenovacion', () => {
