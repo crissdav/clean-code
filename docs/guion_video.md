@@ -65,10 +65,11 @@ resaltando las líneas problemáticas.
 
 > Partimos de tres fragmentos con malas prácticas muy comunes. En el primero, una función
 > llamada `calc` recibe parámetros `l`, `d` y `t`: nadie sabe qué calcula sin leerla entera.
-> En el segundo, la misma validación está copiada en tres funciones que manejan las clases grupales de cada socio;
-> si cambia una regla, hay que acordarse de cambiarla en dos lugares. En el tercero, una sola
-> función valida, calcula, arma una consulta SQL concatenando texto y guarda en la base de
-> datos. Hace demasiadas cosas, y además es vulnerable a inyección SQL.
+> En el segundo, la misma validación está copiada en tres funciones que manejan las clases
+> grupales de cada socio; si cambia una regla, hay que acordarse de cambiarla en los tres
+> lugares. En el tercero, una sola función valida, calcula, arma una consulta SQL concatenando
+> texto y guarda en la base de datos, y cuando algo falla devuelve un número del -1 al -5 que
+> nadie recuerda qué significa. Hace demasiadas cosas, y además es vulnerable a inyección SQL.
 
 ## Escena 4 · Medir el problema (2:30 – 3:15) · 🎤 Lourdes
 
@@ -78,8 +79,9 @@ la columna "antes".
 
 > No queríamos decir "este código es feo" sin pruebas. Por eso medimos. Este script pasa
 > el linter de nuestra guía sobre cada caso: antes de refactorizar hay 58 violaciones en
-> total, una función de 34 líneas y 13 líneas duplicadas en el segundo caso. Estos números son nuestro punto
-> de partida.
+> total, una función de 34 líneas y 13 líneas duplicadas en el segundo caso. Lo que más se
+> repite son los números mágicos, con 13 casos, y los `console.log` para avisar errores, con 10.
+> Estos números son nuestro punto de partida.
 
 ## Escena 5 · Los estándares que adoptamos (3:15 – 4:15) · 🎤 Juan
 
@@ -103,15 +105,17 @@ para los tres casos; luego `casos.test.ts` en verde.
 **Voz IA:**
 
 > Refactorizar es cambiar la estructura del código sin cambiar lo que hace. `calc` se dividió en
-> `calcularSubtotal`, `aplicarDescuento` y `calcularTotalConIgv`, con nombres que se explican solos. La validación
-> duplicada quedó en una sola función, `validarMovimiento`, que usan la asistencia y la compra de clases.
-> Y la función larga se dividió en pasos pequeños, con una consulta SQL parametrizada.
+> `calcularSubtotal`, `aplicarDescuento` y `calcularTotalConIgv`, con nombres que se explican
+> solos, y el 1.18 pasó a ser la constante `TASA_IGV`. La validación duplicada quedó en una sola
+> función, `validarMovimiento`, y la compra de paquete y la bonificación, que eran idénticas, se
+> unieron en una. Y la función larga de 34 líneas se dividió en pasos pequeños: la más larga
+> ahora tiene 15, los errores son excepciones con mensaje y la consulta SQL es parametrizada.
 
 **🎤 Lourdes (pantalla con las pruebas):**
 
 > Antes de tocar nada, escribimos pruebas que comparan el resultado de la versión antigua con
-> la nueva. Mientras estén en verde, sabemos que no rompimos nada. Al terminar, las
-> violaciones bajaron de 58 a cero.
+> la nueva, con datos correctos y también con datos inválidos. Son 16 pruebas, y mientras estén
+> en verde sabemos que no rompimos nada. Al terminar, las violaciones bajaron de 58 a cero.
 
 ## Escena 7 · Arquitectura y templates (5:30 – 6:45) · 🎤 Nicole
 
