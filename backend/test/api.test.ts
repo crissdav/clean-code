@@ -11,11 +11,20 @@ const SOCIO_VALIDO = {
   fechaInicio: '2026-12-01',
 };
 
-describe('API /api/socios', () => {
-  let api: ReturnType<typeof request>;
+const ADMIN = { usuario: 'admin', contrasena: 'clave-de-prueba' };
 
-  beforeEach(() => {
-    api = request(crearApp(':memory:'));
+/** Inicia sesión y devuelve un agente que envía el token en cada petición. */
+async function crearAgenteConSesion() {
+  const app = crearApp(':memory:', ADMIN);
+  const sesion = await request(app).post('/api/auth/login').send(ADMIN);
+  return request.agent(app).set('Authorization', `Bearer ${sesion.body.token}`);
+}
+
+describe('API /api/socios', () => {
+  let api: Awaited<ReturnType<typeof crearAgenteConSesion>>;
+
+  beforeEach(async () => {
+    api = await crearAgenteConSesion();
   });
 
   it('empieza con la lista vacía', async () => {
@@ -103,5 +112,52 @@ describe('API /api/socios', () => {
     const respuesta = await api.get('/api/socios/00000000');
 
     expect(respuesta.status).toBe(404);
+  });
+});
+
+describe('API /api/auth y rutas protegidas', () => {
+  let api: ReturnType<typeof request>;
+
+  beforeEach(() => {
+    api = request(crearApp(':memory:', ADMIN));
+  });
+
+  it('responde 401 si se pide la lista de socios sin iniciar sesión', async () => {
+    const respuesta = await api.get('/api/socios');
+
+    expect(respuesta.status).toBe(401);
+    expect(respuesta.body.error).toBe('Inicia sesión para continuar');
+  });
+
+  it('inicia sesión y devuelve un token', async () => {
+    const respuesta = await api.post('/api/auth/login').send(ADMIN);
+
+    expect(respuesta.status).toBe(200);
+    expect(respuesta.body.usuario).toBe('admin');
+    expect(respuesta.body.token).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('responde 401 con un mensaje genérico si la contraseña es incorrecta', async () => {
+    const respuesta = await api.post('/api/auth/login').send({ ...ADMIN, contrasena: 'otra' });
+
+    expect(respuesta.status).toBe(401);
+    expect(respuesta.body.error).toBe('Usuario o contraseña incorrectos');
+  });
+
+  it('cierra la sesión y el token deja de servir', async () => {
+    const sesion = await api.post('/api/auth/login').send(ADMIN);
+    const cabecera = `Bearer ${sesion.body.token}`;
+
+    const cierre = await api.post('/api/auth/logout').set('Authorization', cabecera);
+    const despues = await api.get('/api/socios').set('Authorization', cabecera);
+
+    expect([cierre.status, despues.status]).toEqual([204, 401]);
+  });
+
+  it('muestra los planes con su precio sin iniciar sesión', async () => {
+    const respuesta = await api.get('/api/planes');
+
+    expect(respuesta.status).toBe(200);
+    expect(respuesta.body[0]).toEqual({ plan: 'mensual', meses: 1, precio: 80 });
   });
 });

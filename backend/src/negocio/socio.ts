@@ -21,6 +21,16 @@ export const CONDICIONES_POR_PLAN: Readonly<Record<Plan, CondicionesDelPlan>> = 
   semestral: { meses: 6, precio: 390 },
   anual: { meses: 12, precio: 720 },
 };
+/** Plan con su duración y su precio, como se muestra al público. */
+export interface PlanDeMembresia extends CondicionesDelPlan {
+  readonly plan: Plan;
+}
+
+/** Devuelve los planes en el orden del catálogo, del más corto al más largo. */
+export function listarPlanes(): PlanDeMembresia[] {
+  return PLANES_VALIDOS.map((plan) => ({ plan, ...CONDICIONES_POR_PLAN[plan] }));
+}
+
 export const LONGITUD_MAXIMA_NOMBRE = 80;
 // Desde los 14 años se admite con autorización de los padres; después de los 90 se pide evaluación médica.
 export const EDAD_MINIMA = 14;

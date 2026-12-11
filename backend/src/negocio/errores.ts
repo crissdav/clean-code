@@ -22,3 +22,9 @@ export class SocioNoEncontradoError extends ReglaDeNegocioError {}
 
 /** Ya existe un socio registrado con el mismo DNI. */
 export class DniDuplicadoError extends ReglaDeNegocioError {}
+
+/** El usuario o la contraseña no son correctos. */
+export class CredencialesInvalidasError extends ReglaDeNegocioError {}
+
+/** La petición no trae una sesión iniciada, o la sesión ya terminó. */
+export class SesionInvalidaError extends ReglaDeNegocioError {}

@@ -6,3 +6,4 @@ dist/
 docs/informe/.informe.*
 docs/informe/.caratula.html
 video/out/
+.env
