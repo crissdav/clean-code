@@ -1,8 +1,8 @@
 # Guion del video con IA · Tema 3: Código limpio y estándares de codificación
 
 **Duración objetivo:** 10 minutos (la guía pide entre 8 y 12).
-**Producción:** Leandro, al final del trabajo (tarea T25 del plan), con una herramienta de video con IA.
-**Formato:** propuesta inicial: voz narrada por IA + grabaciones de la pantalla del software + clips cortos de cada integrante. El formato final (herramienta, voces y clips) lo decide el equipo a partir de este guion.
+**Producción:** Leandro, al final del trabajo (tarea T25 del plan), cuando el informe esté listo y el miniproducto probado.
+**Formato:** escenas animadas con Remotion (carpeta [`video/`](../video/); la parte 1, escenas 1 y 3, ya está hecha) + audios: la narración y los clips 🎤 de cada integrante + grabaciones de la pantalla del software. Las voces y los clips se terminan de definir en la G3.
 
 > **Importante sobre la guía:** el video debe mostrar a **todos los integrantes con voz y pantalla visible**.
 > Por eso el guion incluye un clip real de cada uno (15 a 30 segundos, con su voz y su pantalla).
@@ -173,7 +173,7 @@ ahora desde la puerta: lo que ve la gente.
 **En pantalla:** `docker compose run --rm calidad` terminando en verde; luego
 `verificacion/infraestructura.test.ts` con sus cuatro pruebas; luego la pestaña Actions de GitHub
 con la marca verde y el historial de commits de los cinco.
-**Texto sobreimpreso:** "Una sola orden verifica todo"
+**Texto sobreimpreso:** "Una sola orden verifica todo · 111 pruebas"
 
 > Todo corre en Docker, así que funciona igual en las cinco computadoras. Con una sola orden
 > se revisa el formato, el linter, los tipos, la duplicación y las pruebas. GitHub Actions
@@ -196,8 +196,9 @@ con la marca verde y el historial de commits de los cinco.
 **🎤 Cada integrante (una frase, 5 s):** la lección que se lleva.
 
 - **Nicole:** "Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie ve."
+- **Juan:** "Aprendí que una regla del linter también se prueba: puede verse activa sin revisar nada."
 - **Nicol:** "Aprendí que proteger solo la pantalla es como cerrar la puerta y dejar la ventana abierta: la seguridad va en el backend."
-- **Leandro, Lourdes y Juan:** pendiente.
+- **Leandro y Lourdes:** pendiente.
 
 **Texto final:** enlace al repositorio · "Gracias".
 
@@ -205,10 +206,12 @@ con la marca verde y el historial de commits de los cinco.
 
 ## Checklist de producción (Leandro)
 
-- [ ] Código final en `main` y `docker compose run --rm calidad` en verde.
+- [x] Código final en `main` y `docker compose run --rm calidad` en verde (111 pruebas).
 - [ ] Actualizar en el guion los números de la escena 4, 6 y 10 si cambian tras la fase 3.
 - [ ] Recolectar los clips 🎤 de los cinco (1080p, audio limpio, pantalla legible, letra ≥ 16 px).
-- [ ] Grabar las pantallas de las escenas 1, 3 y 6 para la voz de IA.
-- [ ] Generar la voz de IA con los textos de "Voz IA" y montar en orden.
+- [x] Animar en Remotion las escenas 1 y 3 (parte 1, en `video/`).
+- [ ] Animar en Remotion las escenas que faltan (6 y 10, y las transiciones entre clips).
+- [ ] Grabar los audios de la narración con los textos de "Voz IA" y sincronizarlos con las animaciones.
+- [ ] Montar en orden las animaciones, los clips 🎤 y las grabaciones de pantalla.
 - [ ] Subtítulos y textos sobreimpresos; revisar que dure entre 8 y 12 minutos.
 - [ ] Subir con permiso de visualización y poner el enlace en `docs/informe/08-anexos.md` y en el README.

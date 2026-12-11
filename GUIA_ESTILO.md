@@ -6,11 +6,12 @@
 Esta guía traduce los principios de código limpio (Martin, 2009) a reglas
 concretas y verificables. Cada regla tiene un identificador (`R-xx`) que se cita
 en revisiones de código, commits y en el informe. La columna "Verificación" dice
-qué herramienta la controla; "Revisión" significa que la controla un compañero.
+qué herramienta la controla; "Revisión" significa que la controla una persona con la lista de la
+sección 10.
 
 La guía tiene **35 reglas**. **22** se verifican de forma automática, total o parcialmente,
-con Prettier, ESLint, TypeScript, jscpd o GitHub Actions; las **13** restantes las controla el
-revisor con la lista de la sección 10. Cuando una regla se puede automatizar sin agregar
+con Prettier, ESLint, TypeScript, jscpd o GitHub Actions; las **13** restantes las repasa el
+autor del pull request con la lista de la sección 10 (y un compañero, si se le pide revisar). Cuando una regla se puede automatizar sin agregar
 dependencias nuevas, se automatiza: lo que revisa una máquina no se discute en revisión.
 
 ## 1. Estándares que adopta el equipo y por qué
@@ -101,7 +102,7 @@ dependencias nuevas, se automatiza: lo que revisa una máquina no se discute en 
 1. **En el editor:** las extensiones de ESLint y Prettier de VS Code marcan y corrigen al guardar.
 2. **Antes de cada commit:** `npm run verificar` ejecuta, en orden: Prettier, ESLint, el compilador de TypeScript, jscpd y Vitest.
 3. **En cada push:** GitHub Actions (`.github/workflows/calidad.yml`) repite la verificación y marca en rojo el pull request si falla; por acuerdo del equipo, no se une hasta que esté en verde.
-4. **En la revisión de código:** un compañero revisa las reglas marcadas "Revisión" con la lista de la sección 10.
+4. **En la revisión de código:** antes de unir su pull request, el autor repasa las reglas marcadas "Revisión" con la lista de la sección 10. La revisión de un compañero es opcional y usa la misma lista.
 
 | Herramienta | Qué detecta                                                                                                                                                | Qué no detecta                                    |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -111,7 +112,7 @@ dependencias nuevas, se automatiza: lo que revisa una máquina no se discute en 
 | jscpd       | Bloques duplicados de 5 líneas o más                                                                                                                       | Duplicación de ideas con código distinto          |
 | Vitest      | Comportamiento incorrecto                                                                                                                                  | Mal diseño que funciona                           |
 
-## 10. Lista de revisión de código (para el revisor)
+## 10. Lista de revisión de código
 
 - [ ] ¿Los nombres se entienden sin leer el cuerpo de la función? (R-N01, R-N03)
 - [ ] ¿Alguna lógica aparece copiada en dos lugares? (R-D01)

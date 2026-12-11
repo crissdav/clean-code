@@ -104,7 +104,7 @@ quieres que alguien mire tu cambio, pídeselo a la persona que sigue en la rueda
 
 **El revisor**, si se le pide revisar:
 
-- Usa la [lista de revisión](GUIA_ESTILO.md#10-lista-de-revisión-de-código-para-el-revisor) de la
+- Usa la [lista de revisión](GUIA_ESTILO.md#10-lista-de-revisión-de-código) de la
   guía de estilo.
 - Comenta en las líneas concretas si algo no cumple la guía. El formato no se discute: lo decide
   Prettier (R-F02).
