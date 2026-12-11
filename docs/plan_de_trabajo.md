@@ -25,17 +25,17 @@ parte en la exposición, así que la reescribe con sus palabras donde haga falta
 | CRUD que use los templates y cumpla la guía                                                               | `backend/` y `frontend/`                                              | Nicole (backend) y Nicol (frontend)             |
 | Repositorio, Docker, integración y README                                                                 | raíz del repo                                                         | Leandro                                         |
 | Informe de investigación (10 a 15 páginas, APA)                                                           | `docs/informe/`                                                       | Todos, integra Leandro                          |
-| Video tutorial (8 a 12 min)                                                                               | `docs/guion_video.md`                                                 | Leandro, al final                               |
+| Video tutorial (8 a 12 min)                                                                               | `docs/guion_video.md` y `video/`                                      | Leandro, al final                               |
 
 ## 2. Roles
 
-| Integrante                                          | Área                            | Código                                                                                                          | Informe                                                                                                     | Video                                      |
-| --------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| **Dávila Isidro, Cristopher Leandro** (coordinador) | Infraestructura e integración   | Docker, GitHub Actions, README, `CONTRIBUTING.md`, división del informe                                         | 0. Carátula · 1. Introducción · 6. Resultados y conclusiones · 8. Anexos · integración, PDF y normas CIUNAS | Produce el video con IA a partir del guion |
-| **Lopez González, Lourdes Xiomara**                 | Investigación y refactorización | `casos_refactorizacion/`: revisar y adaptar los 3 casos, sus pruebas y las métricas                             | 2. Marco teórico · 4.3 Casos analizados                                                                     | Revisa sus escenas del guion               |
-| **Guevara Cuchilla, Juan Alfredo**                  | Estándares y verificación       | Revisar y ajustar `GUIA_ESTILO.md`, `eslint.config.js`, `.prettierrc.json`, `.jscpd.json` y `npm run verificar` | 4.1 Estándares adoptados · 4.2 Cómo se verifica                                                             | Revisa sus escenas del guion               |
-| **Diaz Guzman, Nicole Geraldine**                   | Backend: negocio, datos y API   | Revisar y mejorar `backend/` (socios, membresías, fechas) y los templates de negocio, datos y API               | 3. Caso de negocio · 5.1 Diseño y diagrama de capas                                                         | Revisa sus escenas del guion               |
-| **Vasquez Serafin, Nicol Angely**                   | Frontend: presentación          | Mejorar `frontend/` (pantalla de socios) y el template de presentación                                          | 5.2 Pruebas · 5.3 Capturas de pantalla                                                                      | Revisa sus escenas del guion               |
+| Integrante                                          | Área                            | Código                                                                                                          | Informe                                                                                                     | Video                                |
+| --------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| **Dávila Isidro, Cristopher Leandro** (coordinador) | Infraestructura e integración   | Docker, GitHub Actions, README, `CONTRIBUTING.md`, división del informe                                         | 0. Carátula · 1. Introducción · 6. Resultados y conclusiones · 8. Anexos · integración, PDF y normas CIUNAS | Produce el video (Remotion + audios) |
+| **Lopez González, Lourdes Xiomara**                 | Investigación y refactorización | `casos_refactorizacion/`: revisar y adaptar los 3 casos, sus pruebas y las métricas                             | 2. Marco teórico · 4.3 Casos analizados                                                                     | Revisa sus escenas del guion         |
+| **Guevara Cuchilla, Juan Alfredo**                  | Estándares y verificación       | Revisar y ajustar `GUIA_ESTILO.md`, `eslint.config.js`, `.prettierrc.json`, `.jscpd.json` y `npm run verificar` | 4.1 Estándares adoptados · 4.2 Cómo se verifica                                                             | Revisa sus escenas del guion         |
+| **Diaz Guzman, Nicole Geraldine**                   | Backend: negocio, datos y API   | Revisar y mejorar `backend/` (socios, membresías, fechas) y los templates de negocio, datos y API               | 3. Caso de negocio · 5.1 Diseño y diagrama de capas                                                         | Revisa sus escenas del guion         |
+| **Vasquez Serafin, Nicol Angely**                   | Frontend: presentación          | Mejorar `frontend/` (pantalla de socios) y el template de presentación                                          | 5.2 Pruebas · 5.3 Capturas de pantalla                                                                      | Revisa sus escenas del guion         |
 
 Cada uno agrega a `docs/informe/07-referencias.md` las fuentes que usó.
 
@@ -84,8 +84,9 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 ### Fase 5 · Cierre (cuando todo lo anterior esté terminado)
 
-- [ ] **T24 · Leandro (con Claude):** revisar la redacción con las normas CIUNAS y crear el script que genera `informe.pdf` desde `docs/informe/` dentro de Docker.
-- [ ] **T25 · Leandro:** elegir con el equipo cómo se hará el video con IA (herramienta, voces y si se agregan clips reales) a partir del guion; producirlo y subirlo con permiso de visualización. Propuesta en curso: las escenas animadas se hacen con Remotion en `video/` (ya está la parte 1: escenas 1 y 3).
+- [x] **T24 · Leandro (con Claude):** revisar la redacción con las normas CIUNAS y crear el script que genera `informe.pdf` desde `docs/informe/` dentro de Docker. Se corrigieron los márgenes (3 y 2 cm), las llamadas a tablas y figuras van en negrita y el informe se recortó a 14 páginas desde la Introducción.
+- [ ] **T28 · Leandro:** probar el miniproducto de punta a punta antes del video: landing, login (correcto e incorrecto), registrar, editar, renovar y eliminar socios, mensajes de error y alerta de renovación; corregir lo que falle.
+- [ ] **T25 · Leandro:** producir el video a partir del guion y subirlo con permiso de visualización. Las escenas animadas se hacen con Remotion en `video/` (ya está la parte 1: escenas 1 y 3) y se les agregan audios: la narración y los clips de cada integrante.
 - [ ] **T26 · Leandro:** poner los enlaces del repo y del video en los anexos, generar el PDF final y entregar.
 
 ## 4. Estructura del repositorio
@@ -100,7 +101,7 @@ clean-code/
 │  ├─ informe/              una sección por archivo (00-caratula.md … 08-anexos.md), T04
 │  ├─ capturas/             Nicol
 │  ├─ disenos-previos/      todos (T01)
-│  ├─ guion_video.md        guion para el video con IA
+│  ├─ guion_video.md        guion del video (escenas, narración y clips)
 │  ├─ estilo_visual.md      colores y tipografía de la interfaz, Nicol
 │  └─ plan_de_trabajo.md    este archivo
 ├─ video/                   Leandro: escenas animadas del video (Remotion)

@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 // Las librerías de esta herramienta se instalan solo en la imagen de Docker, no en el proyecto.
 const requerirHerramienta = createRequire('/herramientas/package.json');
@@ -96,6 +96,9 @@ function convertirAHtml(markdown) {
     '--metadata=toc-title:Índice',
     '--metadata=lang:es',
     `--include-before-body=${HTML_CARATULA}`,
+    // Con --css, pandoc ya no agrega su estilo por defecto (ancho máximo de 36em y relleno),
+    // que como estilo del documento ganaba a cualquier regla de estilo.css.
+    `--css=${relative(CARPETA_INFORME, ESTILO)}`,
     `--output=${HTML_INFORME}`,
   ]);
 }
@@ -106,12 +109,12 @@ function convertirAPdf() {
 import re, sys, weasyprint
 html = open(sys.argv[1], encoding='utf-8').read()
 introduccion = re.search(r'<section id="([^"]+)" class="level1"', html).group(1)
-documento = weasyprint.HTML(sys.argv[1]).render(stylesheets=[sys.argv[2]])
+documento = weasyprint.HTML(sys.argv[1]).render()
 inicio = next(i for i, pagina in enumerate(documento.pages) if introduccion in pagina.anchors)
-documento.write_pdf(sys.argv[3])
+documento.write_pdf(sys.argv[2])
 print(len(documento.pages), len(documento.pages) - inicio)
 `;
-  const salida = execFileSync('python3', ['-c', programa, HTML_INFORME, ESTILO, PDF_INFORME]);
+  const salida = execFileSync('python3', ['-c', programa, HTML_INFORME, PDF_INFORME]);
   const [total, cuerpo] = salida.toString().trim().split(' ').map(Number);
   return { total, cuerpo };
 }
