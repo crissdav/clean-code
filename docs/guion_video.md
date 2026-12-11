@@ -196,7 +196,8 @@ con la marca verde y el historial de commits de los cinco.
 **🎤 Cada integrante (una frase, 5 s):** la lección que se lleva.
 
 - **Nicole:** "Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie ve."
-- **Leandro, Lourdes, Juan y Nicol:** pendiente.
+- **Nicol:** "Aprendí que proteger solo la pantalla es como cerrar la puerta y dejar la ventana abierta: la seguridad va en el backend."
+- **Leandro, Lourdes y Juan:** pendiente.
 
 **Texto final:** enlace al repositorio · "Gracias".
 

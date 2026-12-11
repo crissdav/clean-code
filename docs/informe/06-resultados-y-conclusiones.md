@@ -26,3 +26,7 @@
   pero un plan mensual iniciado el 31 de enero vencía el 3 de marzo. El error apareció recién al
   probar a propósito un caso límite: fin de mes y año bisiesto. Desde entonces, cada regla se prueba
   también en sus bordes, no solo con datos típicos.
+- **Nicol Vasquez:** "Aprendí que proteger solo la pantalla es como cerrar la puerta y dejar la ventana abierta: la seguridad va en el backend."
+  Al crear el login, ocultar la pantalla de socios no bastaba: cualquiera podía pedirle la lista
+  directamente a la API. Por eso el backend rechaza con 401 toda petición sin una sesión válida, y
+  una prueba lo comprueba.
