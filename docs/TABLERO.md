@@ -62,7 +62,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 | Estado | Sección                                                                               | Quién   |
 | ------ | ------------------------------------------------------------------------------------- | ------- |
-| ⬜     | T05 · 2. Marco teórico (con citas APA)                                                | Lourdes |
+| ✅     | T05 · 2. Marco teórico (con citas APA)                                                | Lourdes |
 | ⬜     | T18 · 3. Caso de negocio y 5.1 Diseño (diagrama de capas)                             | Nicole  |
 | ⬜     | T19 · 4.1 Estándares adoptados y 4.2 Cómo se verifica                                 | Juan    |
 | ✅     | T20 · 4.3 Casos analizados (antes y después, con métricas)                            | Lourdes |

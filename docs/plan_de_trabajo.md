@@ -52,7 +52,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 ### Fase 1 · Investigación y guía de estilo
 
-- [ ] **T05 · Lourdes:** profundizar el marco teórico (nomenclatura, estructura de funciones, comentarios, estándares, DRY, KISS, YAGNI y refactorización continua) con citas de Martin (2009), Fowler (2018) y otras fuentes; reescribirlo con sus palabras en `02-marco-teorico.md`.
+- [x] **T05 · Lourdes:** profundizar el marco teórico (nomenclatura, estructura de funciones, comentarios, estándares, DRY, KISS, YAGNI y refactorización continua) con citas de Martin (2009), Fowler (2018) y otras fuentes; reescribirlo con sus palabras en `02-marco-teorico.md`.
 - [ ] **T06 · Juan:** revisar `GUIA_ESTILO.md` con el equipo: confirmar o ajustar cada regla y sus límites, y agregar las que falten (por ejemplo, convenciones de React).
 - [ ] **T07 · Todos:** aprobar la guía en su pull request.
 - [ ] **T08 · Juan:** ajustar `eslint.config.js`, Prettier y jscpd a la guía aprobada, y comprobar que GitHub Actions corre la verificación en cada push.
