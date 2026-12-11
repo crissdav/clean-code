@@ -21,7 +21,7 @@
 
 **Lecciones aprendidas.**
 
-<!-- Falta la lección de Leandro, Lourdes y Nicol: una frase y un ejemplo breve cada una. -->
+<!-- Falta la lección de Leandro y Lourdes: una frase y un ejemplo breve cada uno. -->
 
 - **Nicole Diaz:** "Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie
   ve." Las pruebas del vencimiento pasaban con fechas típicas; el error apareció al probar a
@@ -29,3 +29,6 @@
 - **Juan Guevara:** "Aprendí que una regla del linter también se prueba, porque puede verse activa
   sin revisar nada." La regla R-N03 no se aplicaba a las props declaradas como funciones, y solo
   lo reveló una prueba con un ejemplo que ESLint debía rechazar.
+- **Nicol Vasquez:** "Aprendí que proteger solo la pantalla es como cerrar la puerta y dejar la
+  ventana abierta: la seguridad va en el backend." Ocultar la pantalla de socios no bastaba, porque
+  la API respondía a cualquiera; ahora rechaza con 401 toda petición sin una sesión válida.
