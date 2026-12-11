@@ -187,7 +187,8 @@ con la marca verde y el historial de commits de los cinco.
 **🎤 Cada integrante (una frase, 5 s):** la lección que se lleva.
 
 - **Nicole:** "Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie ve."
-- **Leandro, Lourdes, Juan y Nicol:** pendiente.
+- **Juan:** "Aprendí que una regla del linter también se prueba: puede verse activa sin revisar nada."
+- **Leandro, Lourdes y Nicol:** pendiente.
 
 **Texto final:** enlace al repositorio · "Gracias".
 

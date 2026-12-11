@@ -45,7 +45,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 | Estado | Tarea                                                                                       | Quién   |
 | ------ | ------------------------------------------------------------------------------------------- | ------- |
-| 🟡     | T06 · Revisar con el equipo las reglas de `GUIA_ESTILO.md` (ahora 35)                       | Juan    |
+| ✅     | T06 · Revisar con el equipo las reglas de `GUIA_ESTILO.md` (ahora 35)                       | Juan    |
 | ⬜     | T07 · Aprobar la guía en su pull request                                                    | Todos   |
 | ✅     | T08 · Ajustar ESLint, Prettier y jscpd a la guía; GitHub Actions en verde                   | Juan    |
 | ✅     | T09 · Revisar `Socio`: reglas, cálculo del vencimiento y servicio                           | Nicole  |
