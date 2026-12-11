@@ -62,8 +62,8 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 - [x] **T09 · Nicole:** revisar la entidad `Socio`, sus 5 reglas de validación, el cálculo del vencimiento y el servicio; ajustar las reglas con datos reales de un gimnasio (planes, precios, edad mínima).
 - [x] **T10 · Nicole:** revisar la tabla `socio`, el repositorio, la API y sus pruebas; opcional: agregar una segunda entidad con los templates (por ejemplo, `ClaseGrupal`).
 - [x] **T11 · Nicole:** actualizar los templates de negocio, datos y API en `plantillas/` para que coincidan con el código adaptado.
-- [ ] **T12 · Nicol:** mejorar la pantalla de socios en React (colores del gimnasio, días que faltan para vencer, confirmar antes de eliminar) y actualizar sus pruebas.
-- [ ] **T13 · Nicol:** actualizar el template de presentación en `plantillas/`.
+- [x] **T12 · Nicol:** mejorar la pantalla de socios en React (colores del gimnasio, días que faltan para vencer, confirmar antes de eliminar) y actualizar sus pruebas.
+- [x] **T13 · Nicol:** actualizar el template de presentación en `plantillas/`.
 - [ ] **T14 · Todos:** cada uno agrega al menos una prueba nueva en su área.
 
 ### Fase 3 · Refactorización y medición
