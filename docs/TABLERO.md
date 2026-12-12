@@ -17,7 +17,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 - **Qué ya existe:** un borrador completo y funcionando (CRUD, guía de estilo de 35 reglas,
   templates por capa, 3 casos de refactorización, informe y guion). **No empezamos de cero:
   cada uno revisa, mejora y entiende su parte**, porque todos debemos poder explicarla.
-- **Tres entregables:** el **proyecto** (repo), el **informe** (10 a 15 páginas, APA, normas
+- **Tres entregables:** el **proyecto** (repo), el **informe** (sin límite de páginas, según indicó el docente; APA, normas
   CIUNAS) y el **video** (8 a 12 minutos). El video se arma a partir del guion con **animaciones
   en Remotion** (carpeta `video/`) y **audios**: la narración y los clips de cada integrante.
 - **Las 3 preguntas que respondemos:** ¿qué estándares adoptamos y por qué? (Juan) · ¿cómo
@@ -74,14 +74,14 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 
 ### 3 · Prueba final y video (`docs/guion_video.md` y `video/`)
 
-| Estado | Tarea                                                                             | Quién   |
-| ------ | --------------------------------------------------------------------------------- | ------- |
-| ✅     | G1 · Leer el guion y corregir el texto de las escenas de tu área                  | Todos   |
-| ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas       | Lourdes |
-| 🟡     | G3 · Elegir juntos cómo se hará el video: Remotion + audios; faltan voces y clips | Todos   |
-| ⬜     | T28 · Probar el miniproducto de punta a punta (login, CRUD, errores y alertas)    | Leandro |
-| 🟡     | T25 · Producir el video: escenas 1, 3, 6 y 10 animadas; faltan audios y clips     | Leandro |
-| ⬜     | T26 · Enlaces en los anexos, PDF final y entrega                                  | Leandro |
+| Estado | Tarea                                                                          | Quién   |
+| ------ | ------------------------------------------------------------------------------ | ------- |
+| ✅     | G1 · Leer el guion y corregir el texto de las escenas de tu área               | Todos   |
+| ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas    | Lourdes |
+| ✅     | G3 · Elegir juntos cómo se hará el video: Remotion + narración de IA           | Todos   |
+| ⬜     | T28 · Probar el miniproducto de punta a punta (login, CRUD, errores y alertas) | Leandro |
+| 🟡     | T25 · Producir el video: completo, narrado por Claude (8:13); falta subirlo    | Leandro |
+| ⬜     | T26 · Enlaces en los anexos, PDF final y entrega                               | Leandro |
 
 ## Escenas del guion por área
 

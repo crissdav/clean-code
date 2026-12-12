@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 import {
   AbsoluteFill,
+  Html5Audio,
   Img,
   OffthreadVideo,
   Series,
@@ -10,16 +11,18 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { Fondo } from './Fondo';
-import { Narracion } from './Grabacion';
+import { esSoloVoz, MarcaDeVozGenerada, Narracion } from './Grabacion';
 import { buscarMedio, cuadrosDe, INTEGRANTES, URL_DEL_REPOSITORIO, type Integrante } from './guion';
 import { EQUIPO, Persona } from './Persona';
 import { Ritmo } from './Ritmo';
-import { Subtitulos, type Frase } from './Subtitulos';
+import { Subtitulos } from './Subtitulos';
+import { CUADROS_SIN_ESTIRAR, NARRACION } from './textos';
 import { COLOR, FUENTE, MONO } from './tema';
 
 const SEGUNDOS_POR_LECCION = 6;
-export const CUADROS_DE_LAS_PREGUNTAS = 660;
-export const CUADROS_DEL_AGRADECIMIENTO = 210;
+export const CUADROS_DE_LAS_PREGUNTAS = CUADROS_SIN_ESTIRAR.escena10;
+// La despedida dura lo que la voz de Claude, y al menos 7 segundos.
+export const CUADROS_DEL_AGRADECIMIENTO = Math.max(210, cuadrosDe('audios/escena10-cierre', 7));
 
 export const LECCIONES = INTEGRANTES.map((integrante, indice) => ({
   integrante,
@@ -32,25 +35,7 @@ export const CUADROS_DE_LAS_LECCIONES = LECCIONES.reduce(
   0,
 );
 
-const FRASES: Frase[] = [
-  { desde: 5, hasta: 90, texto: 'Respondimos tres preguntas.' },
-  {
-    desde: 90,
-    hasta: 250,
-    texto: 'Qué estándares adoptamos: una guía de 35 reglas basada en código limpio.',
-  },
-  {
-    desde: 250,
-    hasta: 420,
-    texto: 'Cómo los verificamos: con herramientas automáticas que corren en Docker y en GitHub.',
-  },
-  {
-    desde: 420,
-    hasta: 655,
-    texto:
-      'Y qué mejoró: el código refactorizado pasó de 58 violaciones a cero, con menos duplicación y funciones más cortas, sin cambiar su comportamiento.',
-  },
-];
+const FRASES = NARRACION.escena10;
 
 const PREGUNTAS = [
   {
@@ -161,6 +146,7 @@ const Mosaico = ({ activo }: { activo: number }) => (
       ))}
     </div>
     <Cita integrante={LECCIONES[activo]!.integrante} indice={activo} />
+    {buscarMedio(LECCIONES[activo]!.clave)?.sintetica && <MarcaDeVozGenerada />}
   </AbsoluteFill>
 );
 
@@ -200,7 +186,8 @@ const Cuadro = ({
         fontFamily: FUENTE,
       }}
     >
-      {activo && clip ? (
+      {activo && clip && esSoloVoz(clip) && <Html5Audio src={staticFile(clip.archivo)} />}
+      {activo && clip && !esSoloVoz(clip) ? (
         <OffthreadVideo
           src={staticFile(clip.archivo)}
           style={{
@@ -313,7 +300,11 @@ export const Escena10 = () => {
           </Series.Sequence>
         ))}
         <Series.Sequence durationInFrames={CUADROS_DEL_AGRADECIMIENTO}>
+          <Narracion clave="audios/escena10-cierre" />
           <Agradecimiento />
+          <Ritmo.Provider value={1}>
+            <Subtitulos frases={buscarMedio('audios/escena10-cierre')?.frases ?? []} />
+          </Ritmo.Provider>
         </Series.Sequence>
       </Series>
     </AbsoluteFill>

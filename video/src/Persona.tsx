@@ -1,7 +1,7 @@
 import { interpolate, useCurrentFrame } from 'remotion';
 import { COLOR, FUENTE } from './tema';
 
-export type Estado = 'escribiendo' | 'frustrado' | 'confundido' | 'feliz' | 'agobiado';
+export type Estado = 'escribiendo' | 'frustrado' | 'confundido' | 'feliz' | 'agobiado' | 'hablando';
 
 export interface Aspecto {
   camiseta: string;
@@ -38,6 +38,11 @@ function posicionDeManos(estado: Estado, cuadro: number) {
       return [
         { x: 70, y: 300 },
         { x: 176, y: 64 + Math.sin(cuadro / 3) * 8 },
+      ];
+    case 'hablando':
+      return [
+        { x: 74, y: 300 },
+        { x: 188, y: 228 + Math.sin(cuadro / 9) * 14 },
       ];
     case 'feliz':
       return [
@@ -145,9 +150,19 @@ const Cara = ({ estado, cuadro }: { estado: Estado; cuadro: number }) => {
         ry={(estado === 'confundido' ? 11 : 8) * parpadeo}
         fill={tinta}
       />
-      {estado === 'confundido' ? (
-        <circle cx={128} cy={160} r={7} fill={tinta} />
-      ) : (
+      {estado === 'confundido' && <circle cx={128} cy={160} r={7} fill={tinta} />}
+      {estado === 'hablando' && (
+        <ellipse
+          cx={120}
+          cy={160}
+          rx={12}
+          ry={3 + Math.abs(Math.sin(cuadro / 2.6)) * 9}
+          fill="#7f1d1d"
+          stroke={tinta}
+          strokeWidth={4}
+        />
+      )}
+      {estado !== 'confundido' && estado !== 'hablando' && (
         <path
           d="M108 158 Q120 164 132 158"
           stroke={tinta}

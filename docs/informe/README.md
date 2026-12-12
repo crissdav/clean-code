@@ -13,8 +13,9 @@ en la raíz del repositorio y dice cuántas páginas tiene.
 | [03-caso-de-negocio.md](03-caso-de-negocio.md)                     | 3. Descripción del caso de negocio  | Nicole      | T18      |
 | [04-desarrollo.md](04-desarrollo.md)                               | 4.1 y 4.2 Estándares y verificación | Juan        | T19      |
 |                                                                    | 4.3 Casos analizados                | Lourdes     | T20      |
-| [05-miniproducto.md](05-miniproducto.md)                           | 5.1 Diseño                          | Nicole      | T18      |
+| [05-miniproducto.md](05-miniproducto.md)                           | 5.1 Diseño y stack                  | Nicole      | T18      |
 |                                                                    | 5.2 Pruebas y 5.3 Capturas          | Nicol       | T21      |
+|                                                                    | 5.4 Video y presentación            | Leandro     | T25      |
 | [06-resultados-y-conclusiones.md](06-resultados-y-conclusiones.md) | 6. Resultados y conclusiones        | Leandro     | T22      |
 | [07-referencias.md](07-referencias.md)                             | 7. Referencias (APA 7)              | Todos       | T23      |
 | [08-anexos.md](08-anexos.md)                                       | 8. Anexos                           | Leandro     | T22, T26 |

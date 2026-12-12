@@ -11,7 +11,8 @@ import {
 } from 'remotion';
 import { Fondo } from './Fondo';
 import { EQUIPO, Persona, type Estado } from './Persona';
-import { Subtitulos, type Frase } from './Subtitulos';
+import { Subtitulos } from './Subtitulos';
+import { NARRACION } from './textos';
 import { COLOR, FUENTE, MONO } from './tema';
 
 const NOMBRES_DISTINTOS = ['fecVenc', 'fecha_venc', 'FV', 'fechaVencimiento', 'x1'];
@@ -19,31 +20,7 @@ const POSICIONES_X = [250, 605, 960, 1315, 1670];
 const INICIO_CAOS = 150;
 const INICIO_PORTADA = 250;
 
-const FRASES: Frase[] = [
-  {
-    desde: 10,
-    hasta: 150,
-    texto:
-      'Cuando cinco personas escriben un mismo sistema, cada una tiene su propia forma de nombrar, de ordenar y de comentar el código.',
-  },
-  {
-    desde: 150,
-    hasta: 250,
-    texto: 'Con el tiempo, ese sistema se vuelve difícil de leer y de cambiar.',
-  },
-  {
-    desde: 250,
-    hasta: 370,
-    texto:
-      'En este video mostramos cómo nuestro equipo adoptó un estándar de codificación y cómo lo verificamos de forma automática,',
-  },
-  {
-    desde: 370,
-    hasta: 480,
-    texto:
-      'y qué mejoró al refactorizar código con malas prácticas, usando como caso FitSelva Gym, un gimnasio de Tingo María.',
-  },
-];
+const FRASES = NARRACION.escena01;
 
 function estadoEnElCaos(indice: number, cuadro: number): Estado {
   if (cuadro < INICIO_CAOS + 20 + indice * 6) return 'escribiendo';

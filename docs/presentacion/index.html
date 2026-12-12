@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Código limpio y estándares de codificación · FitSelva Gym</title>
+    <style>
+      :root {
+        --fondo: #0b1020;
+        --panel: #121a2f;
+        --borde: #26314f;
+        --texto: #f1f5f9;
+        --suave: #94a3b8;
+        --verde: #22c55e;
+        --rojo: #f87171;
+        --ambar: #fbbf24;
+        --azul: #60a5fa;
+        --violeta: #a78bfa;
+        --mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+        /* Un color por integrante, el mismo del video. */
+        --leandro: #22c55e;
+        --lourdes: #a78bfa;
+        --juan: #60a5fa;
+        --nicole: #f87171;
+        --nicol: #fbbf24;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        background: #05080f;
+        overflow: hidden;
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        color: var(--texto);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      /* Cada diapositiva mide 1920 × 1080 y se escala para entrar en la ventana. */
+      #escenario {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1920px;
+        height: 1080px;
+      }
+      .diapositiva {
+        position: absolute;
+        inset: 0;
+        padding: 100px 140px 110px;
+        background: var(--fondo);
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease;
+      }
+      .diapositiva.activa {
+        opacity: 1;
+        visibility: visible;
+      }
+      .diapositiva > .notas {
+        display: none;
+      }
+      /* Quién expone, arriba a la derecha, con su color. */
+      .expositor {
+        position: absolute;
+        top: 50px;
+        right: 140px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 22px 10px 12px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 2px solid var(--color);
+        font-size: 25px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: 84px;
+        line-height: 1.05;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+      .expositor .inicial {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--color);
+        color: #05080f;
+        font-weight: 900;
+      }
+      .expositor small {
+        color: var(--suave);
+        font-weight: 600;
+        font-size: 19px;
+        display: block;
+      }
+      .etiqueta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--verde);
+      }
+      h2 {
+        font-size: 62px;
+        line-height: 1.1;
+        font-weight: 900;
+        letter-spacing: -0.015em;
+        max-width: 1250px;
+      }
+      p,
+      li {
+        font-size: 33px;
+        line-height: 1.4;
+      }
+      .suave {
+        color: var(--suave);
+      }
+      .verde {
+        color: var(--verde);
+      }
+      b.claro {
+        color: var(--texto);
+      }
+      code,
+      .mono {
+        font-family: var(--mono);
+      }
+      .fila {
+        display: flex;
+        gap: 34px;
+      }
+      .columna {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .tarjeta {
+        flex: 1;
+        background: var(--panel);
+        border: 2px solid var(--borde);
+        border-radius: 26px;
+        padding: 32px 38px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .tarjeta h3 {
+        font-size: 34px;
+        font-weight: 800;
+      }
+      .tarjeta p,
+      .tarjeta li {
+        font-size: 28px;
+        color: #cbd5e1;
+      }
+      ul {
+        padding-left: 1.1em;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cifra {
+        font-size: 110px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .flecha {
+        color: var(--suave);
+        font-weight: 400;
+      }
+      .ficha {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 14px;
+        background: #123524;
+        border: 2px solid var(--verde);
+        font-size: 27px;
+        font-weight: 700;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 29px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 13px 22px;
+        border-bottom: 2px solid var(--borde);
+        vertical-align: top;
+      }
+      th {
+        color: var(--suave);
+        font-size: 22px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .numero {
+        text-align: right;
+      }
+      /* Partes que aparecen una a una con → (o clic). */
+      .paso {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+      .paso.visible {
+        opacity: 1;
+        transform: none;
+      }
+      /* Código antes y después del caso elegido. */
+      .pestanas {
+        display: flex;
+        gap: 14px;
+      }
+      .pestanas button {
+        padding: 12px 26px;
+        border-radius: 16px;
+        border: 2px solid var(--borde);
+        background: var(--panel);
+        font-size: 27px;
+        font-weight: 700;
+      }
+      .pestanas button[aria-selected='true'] {
+        border-color: var(--lourdes);
+        background: #2a2350;
+      }
+      .comparacion {
+        display: none;
+        gap: 28px;
+        flex: 1;
+        min-height: 0;
+      }
+      .comparacion.elegida {
+        display: flex;
+      }
+      .codigo {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+      .codigo b {
+        font-size: 25px;
+      }
+      pre {
+        flex: 1;
+        margin: 0;
+        padding: 22px 26px;
+        border-radius: 20px;
+        background: #070b16;
+        border: 2px solid var(--borde);
+        font-family: var(--mono);
+        font-size: 21px;
+        line-height: 1.45;
+        overflow: hidden;
+        white-space: pre-wrap;
+      }
+      .malo {
+        color: #fca5a5;
+        background: #3f1d1d;
+      }
+      .bueno {
+        color: #86efac;
+        background: #123524;
+      }
+      blockquote {
+        font-size: 31px;
+        line-height: 1.35;
+        font-weight: 700;
+        border-left: 8px solid var(--color);
+      }
+      blockquote cite {
+        display: block;
+        margin-top: 8px;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 700;
+        color: var(--color);
+      }
+      .persona {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .persona::before {
+        content: '';
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--color);
+      }
+      /* Notas del expositor (tecla N) y lista de diapositivas (tecla M): ocultas al presentar. */
+      #panelNotas {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-height: 34vh;
+        overflow: auto;
+        padding: 18px 28px 22px;
+        background: #0f1629;
+        border-top: 2px solid var(--borde);
+        font-size: 18px;
+        line-height: 1.5;
+        display: none;
+        z-index: 4;
+      }
+      #panelNotas.abierto {
+        display: block;
+      }
+      #panelNotas h4 {
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--verde);
+        margin-bottom: 6px;
+      }
+      #menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 390px;
+        overflow: auto;
+        padding: 20px;
+        background: #0f1629;
+        border-right: 2px solid var(--borde);
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        z-index: 6;
+      }
+      #menu.abierto {
+        transform: none;
+      }
+      #menu button {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 10px;
+        background: none;
+        font-size: 16px;
+      }
+      #menu button:hover,
+      #menu button.actual {
+        background: var(--panel);
+      }
+      #menu small {
+        color: var(--suave);
+      }
+
+      /* Al imprimir (o guardar como PDF): una diapositiva por página, con todo visible. */
+      @media print {
+        @page {
+          size: 1920px 1080px;
+          margin: 0;
+        }
+        html,
+        body {
+          overflow: visible;
+          height: auto;
+        }
+        #escenario {
+          position: static;
+          transform: none !important;
+        }
+        .diapositiva {
+          position: relative;
+          opacity: 1;
+          visibility: visible;
+          width: 1920px;
+          height: 1080px;
+          page-break-after: always;
+        }
+        .paso {
+          opacity: 1;
+          transform: none;
+        }
+        #panelNotas,
+        #menu {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="escenario">
+      <!-- 1 · Portada -->
+      <section
+        class="diapositiva"
+        data-titulo="Portada"
+        data-expositor="leandro"
+        style="justify-content: center; gap: 32px"
+      >
+        <div class="fila" style="gap: 30px; align-items: center">
+          <img
+            src="../informe/imagenes/logo-unas.png"
+            alt="Escudo de la UNAS"
+            style="height: 120px"
+          />
+          <img
+            src="../informe/imagenes/logo-informatica.png"
+            alt="Logo de Ingeniería en Informática y Sistemas"
+            style="height: 120px"
+          />
+          <div class="suave" style="font-size: 26px; line-height: 1.4">
+            Universidad Nacional Agraria de la Selva<br />Ingeniería en Informática y Sistemas
+          </div>
+        </div>
+        <div class="etiqueta">Tema 3 · Diseño Detallado de Software · Sesiones S27 y S28</div>
+        <h1>Código limpio y estándares<br />de codificación</h1>
+        <p class="suave" style="font-size: 35px">
+          Aplicación en un sistema de gestión de socios de un gimnasio de Tingo María:
+          <span class="verde">FitSelva Gym</span>
+        </p>
+        <div class="fila" style="gap: 70px; margin-top: 14px">
+          <div class="columna" style="gap: 8px">
+            <span class="suave" style="font-size: 24px">Docente</span>
+            <span style="font-size: 28px; font-weight: 700; white-space: nowrap"
+              >Acevedo Aliaga, Alberto Lucio</span
+            >
+          </div>
+          <div class="columna" style="gap: 8px">
+            <span class="suave" style="font-size: 24px">Integrantes</span>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: auto auto;
+                gap: 6px 48px;
+                font-size: 27px;
+                font-weight: 700;
+              "
+            >
+              <span>Dávila Isidro, Cristopher Leandro</span
+              ><span>Diaz Guzman, Nicole Geraldine</span> <span>Guevara Cuchilla, Juan Alfredo</span
+              ><span>Lopez González, Lourdes Xiomara</span>
+              <span>Vasquez Serafin, Nicol Angely</span>
+            </div>
+          </div>
+        </div>
+        <aside class="notas">
+          Saludo y presentación del equipo: "Somos el equipo del Tema 3. Mostraremos cómo
+          convertimos las buenas prácticas de código limpio en una guía de estilo que una máquina
+          verifica, en templates para cada capa y en un CRUD real para un gimnasio de Tingo María."
+          Nombrar a los cinco integrantes.
+        </aside>
+      </section>
+
+      <!-- 2 · Agenda con criterios -->
+      <section class="diapositiva" data-titulo="Agenda y criterios" data-expositor="leandro">
+        <div class="etiqueta">Agenda</div>
+        <h2>Quién presenta cada parte y qué criterio cubre</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Parte</th>
+              <th>Expositor</th>
+              <th>Criterio de evaluación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Introducción, objetivo y preguntas guía</td>
+              <td><span class="persona" style="--color: var(--leandro)">Leandro</span></td>
+              <td class="suave">Informe (20 %)</td>
+            </tr>
+            <tr>
+              <td>Marco teórico y fuentes</td>
+              <td><span class="persona" style="--color: var(--lourdes)">Lourdes</span></td>
+              <td class="suave">Profundidad de la investigación (25 %)</td>
+            </tr>
+            <tr>
+              <td>Caso de negocio, diseño, capas y stack</td>
+              <td><span class="persona" style="--color: var(--nicole)">Nicole</span></td>
+              <td class="suave">Miniproducto funcional (25 %)</td>
+            </tr>
+            <tr>
+              <td>Estándares, decisiones y verificación</td>
+              <td><span class="persona" style="--color: var(--juan)">Juan</span></td>
+              <td class="suave">Investigación (25 %) · Miniproducto (25 %)</td>
+            </tr>
+            <tr>
+              <td>Tres casos: antes y después</td>
+              <td><span class="persona" style="--color: var(--lourdes)">Lourdes</span></td>
+              <td class="suave">Investigación: análisis de los casos (25 %)</td>
+            </tr>
+            <tr>
+              <td>La aplicación en vivo y conclusiones</td>
+              <td><span class="persona" style="--color: var(--nicol)">Nicol</span></td>
+              <td class="suave">Miniproducto (25 %) · Informe (20 %)</td>
+            </tr>
+            <tr>
+              <td>Pruebas, video y trabajo en equipo</td>
+              <td><span class="persona" style="--color: var(--leandro)">Leandro</span></td>
+              <td class="suave">Video (20 %) · Trabajo en equipo (10 %)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="suave" style="font-size: 27px">
+          Duración: 20 minutos de exposición y 5 de preguntas.
+        </p>
+        <aside class="notas">
+          Mostrar el orden sin leer toda la tabla: "Cada uno presenta lo que desarrolló, y cada
+          parte responde a un criterio de la rúbrica." Pasar a la introducción.
+        </aside>
+      </section>
+
+      <!-- 3 · Introducción -->
+      <section class="diapositiva" data-titulo="Problema y objetivo" data-expositor="leandro">
+        <div class="etiqueta">I · Introducción</div>
+        <h2>Leer código toma más tiempo que escribirlo</h2>
+        <p class="suave" style="max-width: 1450px">
+          Un diseño correcto pierde valor si el código que lo implementa es difícil de leer (Martin,
+          2009). Cuando cinco personas escriben un sistema, cada una nombra y ordena a su manera.
+        </p>
+        <div class="fila">
+          <div class="tarjeta paso">
+            <h3 class="verde">Objetivo</h3>
+            <p>
+              Investigar nomenclatura, estructura, comentarios, estándares de codificación, DRY,
+              KISS, YAGNI y refactorización continua, y aplicarlos a la prueba de concepto.
+            </p>
+          </div>
+          <div class="tarjeta paso" style="flex: 1.3">
+            <h3 class="verde">Preguntas guía</h3>
+            <ul>
+              <li>¿Qué estándares adopta el equipo y por qué? <span class="suave">→ Juan</span></li>
+              <li>¿Cómo se verifica que el código los cumple? <span class="suave">→ Juan</span></li>
+              <li>¿Qué código se refactorizó y qué mejoró? <span class="suave">→ Lourdes</span></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notas">
+          Plantear el problema y el objetivo tal como lo pide el tema. Presentar las tres preguntas
+          guía y quién las responde: toda la exposición gira alrededor de ellas, y en las
+          conclusiones volvemos a responderlas en una línea.
+        </aside>
+      </section>
+
+      <!-- 4 · Marco teórico -->
+      <section class="diapositiva" data-titulo="Marco teórico" data-expositor="lourdes">
+        <div class="etiqueta">II · Marco teórico</div>
+        <h2>Cinco ideas que guían el trabajo</h2>
+        <div class="fila" style="flex-wrap: wrap; gap: 24px">
+          <div class="tarjeta paso" style="flex: 1 1 500px">
+            <h3>Nomenclatura</h3>
+            <p>
+              Un nombre revela la intención: <code>calcularTotalConIgv</code>, no <code>calc</code>.
+            </p>
+          </div>
+          <div class="tarjeta paso" style="flex: 1 1 500px">
+            <h3>Estructura</h3>
+            <p>Una función hace una sola cosa, con pocos parámetros y poca anidación.</p>
+          </div>
+          <div class="tarjeta paso" style="flex: 1 1 500px">
+            <h3>Comentarios</h3>
+            <p>El código dice el qué; el comentario, el porqué.</p>
+          </div>
+          <div class="tarjeta paso" style="flex: 1 1 760px">
+            <h3>DRY · KISS · YAGNI</h3>
+            <p>
+              No repetir conocimiento (Hunt y Thomas), preferir lo simple y no construir lo que
+              nadie pidió (Beck; Fowler). A veces chocan, y hay que elegir.
+            </p>
+          </div>
+          <div class="tarjeta paso" style="flex: 1 1 760px">
+            <h3>Refactorización continua</h3>
+            <p>
+              Cambiar la estructura sin cambiar el comportamiento (Opdyke, 1992; Fowler, 2018),
+              siempre con pruebas.
+            </p>
+          </div>
+        </div>
+        <aside class="notas">
+          Explicar cada idea con su ejemplo y su autor. Recalcar la regla del boy scout (Martin,
+          2009): dejar el código más limpio de lo que se encontró. La Tabla 1 del informe une cada
+          concepto con su regla de la guía y el caso donde se observa.
+        </aside>
+      </section>
+
+      <!-- 5 · Fuentes -->
+      <section class="diapositiva" data-titulo="Fuentes confiables" data-expositor="lourdes">
+        <div class="etiqueta">VII · Referencias</div>
+        <h2>19 fuentes en APA 7, todas citadas</h2>
+        <div class="fila">
+          <div class="tarjeta paso">
+            <h3>Libros de referencia</h3>
+            <ul>
+              <li>Martin: <i>Clean code</i> y <i>Clean architecture</i></li>
+              <li>
+                Fowler: <i>Refactoring</i> y <i>Patterns of enterprise application architecture</i>
+              </li>
+              <li>McConnell: <i>Code complete</i></li>
+              <li>Hunt y Thomas: <i>The pragmatic programmer</i></li>
+              <li>Beck y Andres: <i>Extreme programming explained</i></li>
+            </ul>
+          </div>
+          <div class="tarjeta paso">
+            <h3>Investigación y normas</h3>
+            <ul>
+              <li>McCabe (1976), <i>IEEE Transactions on Software Engineering</i></li>
+              <li>Opdyke (1992), tesis doctoral sobre refactorización</li>
+              <li>ISO/IEC 25010:2023, modelo de calidad del producto</li>
+            </ul>
+            <h3 style="margin-top: 10px">Documentación oficial</h3>
+            <p>ESLint, typescript-eslint, TypeScript, Prettier, jscpd y GitHub Actions.</p>
+          </div>
+        </div>
+        <aside class="notas">
+          Resaltar que las fuentes son primarias: los libros de los autores que propusieron cada
+          principio, un artículo arbitrado (McCabe) y una norma ISO, además de la documentación
+          oficial de cada herramienta. Cada referencia está citada en el texto del informe.
+        </aside>
+      </section>
+
+      <!-- 6 · Caso de negocio -->
+      <section class="diapositiva" data-titulo="Caso de negocio" data-expositor="nicole">
+        <div class="etiqueta">III · Caso de negocio</div>
+        <h2>FitSelva Gym: socios y membresías</h2>
+        <p class="suave" style="max-width: 1500px">
+          El personal registra, consulta, renueva y elimina socios; el sistema calcula el
+          vencimiento y avisa quién debe renovar. El público solo ve los planes.
+        </p>
+        <div class="fila">
+          <div class="tarjeta" style="align-items: center">
+            <span class="suave">Mensual</span
+            ><span class="cifra" style="font-size: 66px">S/ 80</span>
+          </div>
+          <div class="tarjeta" style="align-items: center">
+            <span class="suave">Trimestral</span
+            ><span class="cifra" style="font-size: 66px">S/ 210</span>
+          </div>
+          <div class="tarjeta" style="align-items: center">
+            <span class="suave">Semestral</span
+            ><span class="cifra" style="font-size: 66px">S/ 390</span>
+          </div>
+          <div class="tarjeta" style="align-items: center">
+            <span class="suave">Anual</span
+            ><span class="cifra" style="font-size: 66px">S/ 720</span>
+          </div>
+        </div>
+        <div class="tarjeta paso">
+          <h3>Seis reglas del negocio, cada una con su prueba</h3>
+          <p>
+            DNI de 8 dígitos y único · nombre válido · edad de 14 a 90 · plan y fecha reales ·
+            vencimiento = inicio + meses del plan · aviso si faltan 7 días o menos.
+          </p>
+        </div>
+        <div class="tarjeta paso" style="border-color: var(--nicole)">
+          <p>
+            <b class="claro">El 31 de enero:</b> un plan mensual vencía el 3 de marzo. Una prueba
+            con fin de mes encontró el error; ahora vence el último día de febrero.
+          </p>
+        </div>
+        <aside class="notas">
+          El caso es pequeño a propósito: el objetivo es mostrar un estándar aplicado en código
+          real. Precio y duración viven en un solo lugar, CONDICIONES_POR_PLAN, y el precio se
+          guarda con cada socio. Contar la historia del 31 de enero.
+        </aside>
+      </section>
+
+      <!-- 7 · Del diseño al código -->
+      <section class="diapositiva" data-titulo="Del diseño al código" data-expositor="nicole">
+        <div class="etiqueta">V · Miniproducto</div>
+        <h2>El mismo socio en los datos, el negocio y la pantalla</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Dato del socio</th>
+              <th>Tabla <code>socio</code></th>
+              <th>Regla del negocio</th>
+              <th>Pantalla de socios</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="paso">
+              <td>DNI</td>
+              <td class="mono">dni (clave primaria)</td>
+              <td class="suave">8 dígitos, no se repite</td>
+              <td class="suave">Campo bloqueado al editar</td>
+            </tr>
+            <tr class="paso">
+              <td>Nombre y edad</td>
+              <td class="mono">nombre, edad</td>
+              <td class="suave">Letras; edad de 14 a 90</td>
+              <td class="suave">Formulario con los errores juntos</td>
+            </tr>
+            <tr class="paso">
+              <td>Plan e inicio</td>
+              <td class="mono">plan, fecha_inicio</td>
+              <td class="suave">Uno de los 4 planes; fecha real</td>
+              <td class="suave">Lista de planes del backend</td>
+            </tr>
+            <tr class="paso">
+              <td>Vencimiento y precio</td>
+              <td class="mono">fecha_vencimiento, precio</td>
+              <td class="suave">Calculados, nunca escritos a mano</td>
+              <td class="suave">Columnas Vence y Días, y la alerta</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="suave paso" style="font-size: 27px">
+          Personal en la tabla <code>usuario</code>, con la contraseña cifrada con scrypt y sal
+          aleatoria. Si el modelo de datos de las unidades anteriores cambia, solo se ajusta la
+          entidad <code>Socio</code>: la guía y los templates siguen sirviendo.
+        </p>
+        <aside class="notas">
+          Mostrar que cada dato del diseño llega igual hasta la pantalla: la tabla socio, la regla
+          que lo valida y el campo de la interfaz. El vencimiento y el precio los calcula el
+          negocio; la pantalla solo los muestra.
+        </aside>
+      </section>
+
+      <!-- 8 · Arquitectura -->
+      <section class="diapositiva" data-titulo="Arquitectura por capas" data-expositor="nicole">
+        <div class="etiqueta">5.1 · Diseño por capas</div>
+        <h2>Tres capas, cada una con una tarea</h2>
+        <div class="fila" style="align-items: stretch; gap: 20px">
+          <div class="tarjeta paso" style="border-color: var(--azul)">
+            <h3 style="color: var(--azul)">Presentación</h3>
+            <p>React: inicio, login y socios. Solo <code>clienteHttp.ts</code> llama a la API.</p>
+          </div>
+          <div class="flecha" style="align-self: center; font-size: 54px">→</div>
+          <div class="tarjeta paso" style="border-color: var(--ambar)">
+            <h3 style="color: var(--ambar)">API</h3>
+            <p>La recepcionista: recibe el pedido, lo pasa y responde. No decide nada.</p>
+          </div>
+          <div class="flecha" style="align-self: center; font-size: 54px">→</div>
+          <div class="tarjeta paso" style="border-color: var(--verde)">
+            <h3 class="verde">Negocio</h3>
+            <p>El entrenador: aquí viven las reglas, y en ningún otro lugar.</p>
+          </div>
+          <div class="flecha" style="align-self: center; font-size: 54px">←</div>
+          <div class="tarjeta paso" style="border-color: var(--violeta)">
+            <h3 style="color: var(--violeta)">Datos</h3>
+            <p>El archivador: guarda con SQL parametrizado; no opina.</p>
+          </div>
+        </div>
+        <div class="fila paso">
+          <div class="tarjeta">
+            <h3>Templates para cada capa</h3>
+            <p>
+              En <code>plantillas/</code>: negocio, datos, API, presentación y pruebas. Una entidad
+              nueva nace cumpliendo la guía.
+            </p>
+          </div>
+          <div class="tarjeta">
+            <h3>Las capas las cuida una máquina</h3>
+            <p>Si el negocio importa Express, React o SQLite, ESLint lo marca en rojo (R-A01).</p>
+          </div>
+        </div>
+        <aside class="notas">
+          Usar la comparación con el gimnasio. El negocio define la interfaz del repositorio y la
+          recibe por su constructor (inversión de dependencias, Martin 2017; patrón repositorio,
+          Fowler 2002): por eso las pruebas usan SQLite en memoria. Los templates son el entregable
+          que pide el tema: copiar el molde, cambiar el nombre y listo.
+        </aside>
+      </section>
+
+      <!-- 8b · Stack tecnológico -->
+      <section class="diapositiva" data-titulo="Stack tecnológico" data-expositor="nicole">
+        <div class="etiqueta">5.1 · Stack tecnológico</div>
+        <h2>TypeScript de punta a punta, con lo mínimo instalado</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Capa</th>
+              <th>Tecnología</th>
+              <th>Para qué la usamos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="paso">
+              <td style="color: var(--azul)">Frontend</td>
+              <td>React 19.3 · Vite 8.4 · TypeScript 6.0</td>
+              <td class="suave">
+                Tres pantallas (inicio, login, socios); Vite sirve y compila, y reenvía
+                <code>/api</code> al backend. En producción, nginx 1.29 entrega los archivos.
+              </td>
+            </tr>
+            <tr class="paso">
+              <td style="color: var(--ambar)">Backend</td>
+              <td>Node.js 24 · Express 5.3 · tsx 4.23</td>
+              <td class="suave">
+                API REST con JSON (9 rutas). <code>node:crypto</code> cifra con scrypt y genera los
+                tokens de sesión.
+              </td>
+            </tr>
+            <tr class="paso">
+              <td style="color: var(--violeta)">Base de datos</td>
+              <td>SQLite con <code>node:sqlite</code></td>
+              <td class="suave">
+                Viene con Node: sin servidor que instalar. Tablas <code>socio</code> y
+                <code>usuario</code>; un archivo en un volumen de Docker, y en memoria en las
+                pruebas.
+              </td>
+            </tr>
+            <tr class="paso">
+              <td class="verde">Calidad</td>
+              <td>Vitest 5.1 · ESLint 10 · Prettier 3.10 · jscpd 5.4</td>
+              <td class="suave">
+                111 pruebas (Testing Library y supertest) y la guía hecha comprobaciones.
+              </td>
+            </tr>
+            <tr class="paso">
+              <td>Entorno</td>
+              <td>Docker Compose · GitHub Actions</td>
+              <td class="suave">El mismo resultado en cada computadora y en cada pull request.</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notas">
+          Un solo lenguaje en las dos partes: el equipo aprende una herramienta y los tipos marcan
+          el contrato entre capas. Base de datos y cifrado vienen con Node, así que el backend tiene
+          una sola dependencia: Express. Las versiones son las de package-lock.json.
+        </aside>
+      </section>
+
+      <!-- 9 · Estándares -->
+      <section class="diapositiva" data-titulo="Estándares adoptados" data-expositor="juan">
+        <div class="etiqueta">4.1 · ¿Qué estándares y por qué?</div>
+        <h2>Una guía de 35 reglas en 10 familias</h2>
+        <div class="fila" style="flex-wrap: wrap; gap: 12px">
+          <span class="ficha">R-N Nombres</span><span class="ficha">R-F Formato</span>
+          <span class="ficha">R-E Funciones</span><span class="ficha">R-C Comentarios</span>
+          <span class="ficha">R-D Diseño</span><span class="ficha">R-A Arquitectura</span>
+          <span class="ficha">R-S Seguridad</span><span class="ficha">R-R React</span>
+          <span class="ficha">R-P Pruebas</span><span class="ficha">R-G Git</span>
+        </div>
+        <div class="fila">
+          <div class="tarjeta paso">
+            <h3>Límites medibles</h3>
+            <ul>
+              <li>Funciones de 40 líneas y 15 sentencias como máximo</li>
+              <li>Complejidad ciclomática 5 y dos niveles de anidación</li>
+              <li>Cuatro parámetros como máximo</li>
+            </ul>
+          </div>
+          <div class="tarjeta paso">
+            <h3>Herramientas</h3>
+            <ul>
+              <li><b>TypeScript</b> estricto: contratos entre capas</li>
+              <li><b>ESLint</b>: convierte la guía en comprobaciones</li>
+              <li><b>Prettier</b>: formato sin discusión</li>
+              <li><b>jscpd</b>: detecta código duplicado</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notas">
+          Cada regla tiene un código, como R-E01, y una razón escrita en GUIA_ESTILO.md; en los
+          commits basta con decir "incumple R-E01". El valor de una convención está en que todos la
+          sigan y dejen de discutirla (McConnell, 2004).
+        </aside>
+      </section>
+
+      <!-- 10 · Decisiones justificadas -->
+      <section class="diapositiva" data-titulo="Decisiones justificadas" data-expositor="juan">
+        <div class="etiqueta">Justificación crítica</div>
+        <h2>Lo que decidimos, y por qué</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Decisión</th>
+              <th>Alternativa</th>
+              <th>Razón</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="paso">
+              <td>Complejidad máxima 5</td>
+              <td class="suave">10, como propuso McCabe</td>
+              <td class="suave">
+                En un CRUD pequeño, más caminos casi siempre son más de una tarea
+              </td>
+            </tr>
+            <tr class="paso">
+              <td>22 reglas automáticas</td>
+              <td class="suave">Revisar todo a mano</td>
+              <td class="suave">Lo que revisa una máquina no se deja a una persona</td>
+            </tr>
+            <tr class="paso">
+              <td>13 reglas con una lista</td>
+              <td class="suave">Forzarlas con herramientas</td>
+              <td class="suave">Ninguna herramienta juzga si un nombre válido es expresivo</td>
+            </tr>
+            <tr class="paso">
+              <td>Repetir el tipo <code>Socio</code> en el frontend</td>
+              <td class="suave">Compartirlo (DRY)</td>
+              <td class="suave">KISS: evita un paquete compartido; la razón quedó escrita</td>
+            </tr>
+            <tr class="paso">
+              <td>SQLite con <code>node:sqlite</code></td>
+              <td class="suave">Un servidor de base de datos</td>
+              <td class="suave">YAGNI: nada que instalar; otra base solo pide otra clase</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notas">
+          Esta es la parte crítica: no aplicamos los principios a ciegas. Explicar dos o tres filas
+          con calma, sobre todo la de DRY contra KISS, que muestra que los principios a veces se
+          contradicen y que lo importante es dejar escrita la razón.
+        </aside>
+      </section>
+
+      <!-- 11 · Verificación -->
+      <section class="diapositiva" data-titulo="Cómo se verifica" data-expositor="juan">
+        <div class="etiqueta">4.2 · ¿Cómo se verifica?</div>
+        <h2>Cuatro momentos de verificación</h2>
+        <div class="fila">
+          <div class="tarjeta paso">
+            <span class="cifra verde" style="font-size: 58px">1</span>
+            <h3>En el editor</h3>
+            <p>ESLint y Prettier marcan al escribir.</p>
+          </div>
+          <div class="tarjeta paso">
+            <span class="cifra verde" style="font-size: 58px">2</span>
+            <h3>Antes del commit</h3>
+            <p><code>npm run verificar</code>, igual en Docker.</p>
+          </div>
+          <div class="tarjeta paso">
+            <span class="cifra verde" style="font-size: 58px">3</span>
+            <h3>En cada push</h3>
+            <p>GitHub Actions repite todo.</p>
+          </div>
+          <div class="tarjeta paso">
+            <span class="cifra verde" style="font-size: 58px">4</span>
+            <h3>En la revisión</h3>
+            <p>Una lista para lo que ninguna herramienta ve.</p>
+          </div>
+        </div>
+        <div class="tarjeta paso" style="border-color: var(--juan)">
+          <p>
+            <b class="claro">También probamos el verificador:</b> 11 fragmentos que ESLint debe
+            rechazar. Así descubrimos que R-N03 no se aplicaba a las props y encontramos
+            <b class="claro">cinco incumplimientos</b> que la revisión manual dejó pasar.
+          </p>
+        </div>
+        <aside class="notas">
+          Si hay tiempo, mostrar npm run verificar fallando a propósito con una función que lanza un
+          error sin @throws. Si alguien desactiva una regla, una prueba falla y la verificación se
+          pone en rojo.
+        </aside>
+      </section>
+
+      <!-- 12 · Refactorización interactiva -->
+      <section
+        class="diapositiva"
+        data-titulo="Tres casos: antes y después"
+        data-expositor="lourdes"
+        style="gap: 24px"
+      >
+        <div class="etiqueta">4.3 · ¿Qué se refactorizó?</div>
+        <h2 style="font-size: 52px">Tres fragmentos con malas prácticas</h2>
+        <div class="pestanas" role="tablist">
+          <button role="tab" aria-selected="true" data-caso="1">1 · Nombres ambiguos</button>
+          <button role="tab" aria-selected="false" data-caso="2">2 · Duplicación</button>
+          <button role="tab" aria-selected="false" data-caso="3">3 · Función larga</button>
+        </div>
+        <div class="comparacion elegida" data-caso="1">
+          <div class="codigo">
+            <b style="color: var(--rojo)">Antes · 18 violaciones</b>
+            <pre>
+export function <span class="malo">calc</span>(<span class="malo">l</span>: any[], <span class="malo">d</span>: number, <span class="malo">t</span>: number) {
+  var x = 0;
+  for (var i = 0; i &lt; l.length; i++) {
+    x = x + l[i][1] * l[i][2];
+  }
+  if (t == <span class="malo">1</span>) x = x - x * d;
+  if (t == <span class="malo">2</span>) x = x - d;
+  var r = x * <span class="malo">1.18</span>;
+  return Math.round(r * <span class="malo">100</span>) / 100;
+}</pre>
+          </div>
+          <div class="codigo">
+            <b class="verde">Después · 0 violaciones</b>
+            <pre>
+const <span class="bueno">TASA_IGV</span> = 0.18;
+
+/** Calcula el total a cobrar al socio: subtotal, menos descuento, más IGV. */
+export function <span class="bueno">calcularTotalConIgv</span>(
+  lineas: LineaDeCobro[],
+  descuento: number,
+  tipo: <span class="bueno">TipoDeDescuento</span>,
+): number {
+  const subtotalConDescuento =
+    <span class="bueno">aplicarDescuento</span>(<span class="bueno">calcularSubtotal</span>(lineas), descuento, tipo);
+  return redondearACentimos(subtotalConDescuento * (1 + TASA_IGV));
+}</pre>
+          </div>
+        </div>
+        <div class="comparacion" data-caso="2">
+          <div class="codigo">
+            <b style="color: var(--rojo)">Antes · la misma validación copiada 3 veces</b>
+            <pre>
+export function registrarAsistencia(saldos: any, dni: string, clases: number) {
+  <span class="malo">if (saldos[dni] === undefined) {</span>
+    <span class="malo">console.log('Error: socio no existe');</span>
+    <span class="malo">return false;</span>
+  <span class="malo">}</span>
+  <span class="malo">if (clases &lt;= 0) {</span>
+    <span class="malo">console.log('Error: cantidad invalida');</span>
+    <span class="malo">return false;</span>
+  <span class="malo">}</span>
+  ...
+}
+export function registrarCompraDePaquete(...) { <span class="malo">/* lo mismo */</span> }
+export function registrarBonificacion(...) { <span class="malo">/* lo mismo */</span> }</pre>
+          </div>
+          <div class="codigo">
+            <b class="verde">Después · una sola función y excepciones</b>
+            <pre>
+export function <span class="bueno">validarMovimiento</span>(saldos: SaldoDeClases, dni: string, clases: number) {
+  if (!(dni in saldos)) {
+    throw new <span class="bueno">MovimientoInvalidoError</span>(`El socio ${dni} no existe`);
+  }
+  if (clases &lt;= 0) {
+    throw new MovimientoInvalidoError('La cantidad de clases debe ser mayor que cero');
+  }
+}
+
+<span class="suave">// jscpd: 3 bloques clonados (63 % del archivo) → ninguno.
+// ESLint marcó 16 violaciones, pero ninguna sobre la duplicación.</span></pre>
+          </div>
+        </div>
+        <div class="comparacion" data-caso="3">
+          <div class="codigo">
+            <b style="color: var(--rojo)">Antes · 34 líneas, 5 tareas y SQL inseguro</b>
+            <pre>
+export function <span class="malo">procesar</span>(db, cliente, items: any[], tipo) {
+  <span class="suave">// valida, consulta precios, calcula, descuenta cupos y arma el comprobante</span>
+  const fila: any = db
+    .prepare(<span class="malo">"SELECT precio, cupos FROM clase WHERE codigo = '" + items[i][0] + "'"</span>)
+    .get();
+  if (!fila) return <span class="malo">-3</span>;
+  ...
+}</pre>
+          </div>
+          <div class="codigo">
+            <b class="verde">Después · pasos pequeños y consulta con parámetros</b>
+            <pre>
+const SQL_PRECIO_Y_CUPOS =
+  'SELECT precio, cupos FROM clase WHERE codigo = <span class="bueno">?</span>';
+
+const fila = db.prepare(SQL_PRECIO_Y_CUPOS).get(codigo);
+if (!fila) {
+  throw new <span class="bueno">InscripcionInvalidaError</span>(`La clase ${codigo} no existe`);
+}
+
+<span class="suave">// La función más larga ahora tiene 15 líneas.
+// Una prueba confirma que x' OR '1'='1 ya no altera la consulta.</span></pre>
+          </div>
+        </div>
+        <aside class="notas">
+          Hacer clic en cada pestaña (o teclas 1, 2 y 3). Método en los tres casos: primero una
+          prueba que compara antes.ts con despues.ts (Fowler, 2018), luego cambios pequeños y al
+          final medir con npm run medir-casos. Caso 1: nombres y números mágicos. Caso 2: ESLint no
+          vio la duplicación; la encontró jscpd. Caso 3: al dividir la función apareció la inyección
+          SQL.
+        </aside>
+      </section>
+
+      <!-- 13 · Métricas -->
+      <section class="diapositiva" data-titulo="Qué mejoró" data-expositor="lourdes">
+        <div class="etiqueta">4.3 · ¿Qué mejoró?</div>
+        <h2>Medido antes y después, no a ojo</h2>
+        <div class="fila" style="gap: 90px; align-items: flex-end; margin-top: 16px">
+          <div class="columna paso" style="gap: 8px">
+            <span class="cifra">58 <span class="flecha">→</span> <span class="verde">0</span></span>
+            <span class="suave" style="font-size: 29px">violaciones de ESLint</span>
+          </div>
+          <div class="columna paso" style="gap: 8px">
+            <span class="cifra"
+              >34 <span class="flecha">→</span> <span class="verde">15</span></span
+            >
+            <span class="suave" style="font-size: 29px">líneas de la función más larga</span>
+          </div>
+          <div class="columna paso" style="gap: 8px">
+            <span class="cifra">13 <span class="flecha">→</span> <span class="verde">2</span></span>
+            <span class="suave" style="font-size: 29px">líneas duplicadas (caso 2)</span>
+          </div>
+        </div>
+        <div class="tarjeta paso" style="margin-top: 16px">
+          <p>
+            Lo que más se repetía: <b class="claro">números mágicos</b> (13),
+            <b class="claro">console.log</b> en lugar de excepciones (10) y
+            <b class="claro">nombres de una letra</b> (9).
+          </p>
+          <p class="verde">
+            Las 16 pruebas de los casos siguen en verde: el comportamiento no cambió.
+          </p>
+        </div>
+        <aside class="notas">
+          Datos de npm run medir-casos (Tabla 2 del informe). Mensaje clave: los principios se
+          refuerzan; los buenos nombres hacen visible la duplicación, y dividir la función larga
+          dejó al descubierto un problema de seguridad.
+        </aside>
+      </section>
+
+      <!-- 14 · Aplicación en vivo -->
+      <section class="diapositiva" data-titulo="La aplicación en vivo" data-expositor="nicol">
+        <div class="etiqueta">5.3 · La aplicación</div>
+        <h2>Se ejecuta con una sola orden</h2>
+        <div class="fila" style="flex: 1; min-height: 0">
+          <figure class="tarjeta" style="padding: 20px; min-height: 0">
+            <img
+              src="../capturas/captura_login.png"
+              alt="Ingreso con contraseña incorrecta"
+              style="width: 100%; flex: 1; min-height: 0; object-fit: contain"
+            />
+            <figcaption class="suave" style="font-size: 24px">
+              Contraseña incorrecta: el mensaje no dice cuál dato falló.
+            </figcaption>
+          </figure>
+          <figure class="tarjeta" style="padding: 20px; min-height: 0">
+            <img
+              src="../capturas/captura_socios.png"
+              alt="Pantalla de socios con la alerta de renovación"
+              style="width: 100%; flex: 1; min-height: 0; object-fit: contain"
+            />
+            <figcaption class="suave" style="font-size: 24px">
+              Alerta de renovación y días que faltan para cada vencimiento.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="fila paso" style="align-items: center; gap: 30px">
+          <code
+            style="font-size: 30px; padding: 12px 22px; border-radius: 14px; background: #070b16"
+            >docker compose up</code
+          >
+          <span class="suave" style="font-size: 28px"
+            >→ <code>localhost:5173</code> · CRUD completo · la API responde 401 sin sesión</span
+          >
+        </div>
+        <aside class="notas">
+          Demo en vivo (2 minutos): landing con los planes que vienen del backend; login incorrecto
+          y correcto; registrar un socio; intentar DNI de tres números y edad 12 (lo rechaza el
+          negocio, no la pantalla); editar, renovar y eliminar; ver la alerta amarilla; cerrar
+          sesión. Tener el sistema levantado antes de empezar.
+        </aside>
+      </section>
+
+      <!-- 15 · Pruebas -->
+      <section class="diapositiva" data-titulo="Pruebas" data-expositor="leandro">
+        <div class="etiqueta">5.2 · Pruebas</div>
+        <div class="fila" style="align-items: center; gap: 80px; margin-top: 30px">
+          <div class="columna" style="gap: 10px">
+            <span class="cifra verde" style="font-size: 200px">111</span>
+            <span class="suave" style="font-size: 32px">pruebas automáticas, todas en verde</span>
+          </div>
+          <table style="flex: 1">
+            <thead>
+              <tr>
+                <th>Grupo</th>
+                <th class="numero">Pruebas</th>
+                <th>Qué comprueban</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Negocio</td>
+                <td class="numero">36</td>
+                <td class="suave">Reglas, fechas y servicio</td>
+              </tr>
+              <tr>
+                <td>API y sesión</td>
+                <td class="numero">24</td>
+                <td class="suave">Respuestas HTTP y login</td>
+              </tr>
+              <tr>
+                <td>Herramientas</td>
+                <td class="numero">21</td>
+                <td class="suave">ESLint, Docker y templates</td>
+              </tr>
+              <tr>
+                <td>Casos</td>
+                <td class="numero">16</td>
+                <td class="suave">Mismo resultado antes y después</td>
+              </tr>
+              <tr>
+                <td>Pantallas</td>
+                <td class="numero">14</td>
+                <td class="suave">Formulario, tabla y alerta</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tarjeta paso">
+          <p>
+            <code>docker compose run --rm calidad</code> corre todo igual en las cinco computadoras,
+            y GitHub Actions lo repite en cada push.
+            <span class="verde">Cero errores de ESLint, TypeScript y jscpd.</span>
+          </p>
+        </div>
+        <aside class="notas">
+          Una prueba de infraestructura comprueba que la computadora, Docker y GitHub Actions
+          ejecutan la misma verificación con la misma versión de Node. Contar lo de los 62 archivos
+          que Prettier rechazó en Windows por los saltos de línea y cómo se resolvió con
+          .gitattributes.
+        </aside>
+      </section>
+
+      <!-- 16 · Video -->
+      <section class="diapositiva" data-titulo="Video tutorial" data-expositor="leandro">
+        <div class="etiqueta">Video tutorial</div>
+        <h2>8 minutos, 10 escenas, narrado por Claude</h2>
+        <table>
+          <tbody>
+            <tr class="paso">
+              <td>Escenas 1 a 3</td>
+              <td class="suave">
+                Portada, el equipo (qué hizo cada uno) y los tres casos con malas prácticas
+              </td>
+            </tr>
+            <tr class="paso">
+              <td>Escenas 4 a 6</td>
+              <td class="suave">
+                Medición (58 violaciones), la guía de 35 reglas y la refactorización con pruebas
+              </td>
+            </tr>
+            <tr class="paso">
+              <td>Escenas 7 a 9</td>
+              <td class="suave">
+                Las capas, la aplicación funcionando y la verificación en Docker y GitHub
+              </td>
+            </tr>
+            <tr class="paso">
+              <td>Escena 10</td>
+              <td class="suave">
+                Respuesta a las tres preguntas, la lección de cada integrante y créditos
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="suave paso" style="font-size: 27px">
+          Animaciones con el código real de los casos, subtítulos en todo el video y la marca "Narra
+          Claude · voz IA". Hecho con Remotion en <code>video/</code>; enlace en el anexo B.
+        </p>
+        <aside class="notas">
+          Si hay tiempo, mostrar 30 segundos (la escena 6 o el cierre). La narración es de Claude,
+          una voz de IA, y el video lo dice al inicio, en pantalla y en los créditos; cada
+          integrante aparece con su nombre y su parte. Decirlo con claridad si el docente pregunta.
+        </aside>
+      </section>
+
+      <!-- 17 · Trabajo en equipo -->
+      <section class="diapositiva" data-titulo="Trabajo en equipo" data-expositor="leandro">
+        <div class="etiqueta">Trabajo en equipo</div>
+        <h2>Cada aporte quedó registrado en GitHub</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Integrante</th>
+              <th>Aporte principal</th>
+              <th>Pull requests</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="paso">
+              <td><span class="persona" style="--color: var(--leandro)">Leandro</span></td>
+              <td class="suave">Coordinación, Docker, CI, informe en PDF y video</td>
+              <td class="mono">#1–3, #12–20, #24, #26, #28</td>
+            </tr>
+            <tr class="paso">
+              <td><span class="persona" style="--color: var(--lourdes)">Lourdes</span></td>
+              <td class="suave">Marco teórico, casos de refactorización y sus pruebas</td>
+              <td class="mono">#4–7, #21</td>
+            </tr>
+            <tr class="paso">
+              <td><span class="persona" style="--color: var(--juan)">Juan</span></td>
+              <td class="suave">Guía de estilo, reglas de ESLint y prueba del verificador</td>
+              <td class="mono">#8, #25</td>
+            </tr>
+            <tr class="paso">
+              <td><span class="persona" style="--color: var(--nicole)">Nicole</span></td>
+              <td class="suave">Backend por capas, reglas del socio y templates</td>
+              <td class="mono">#9, #10, #22</td>
+            </tr>
+            <tr class="paso">
+              <td><span class="persona" style="--color: var(--nicol)">Nicol</span></td>
+              <td class="suave">Interfaz en React, landing, login y capturas</td>
+              <td class="mono">#11, #23, #27</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="suave paso" style="font-size: 27px">
+          28 pull requests unidos: una rama por tarea, commits con el código de la regla y nada
+          entra a <code>main</code> sin la verificación en verde. Tablero y plan en
+          <code>docs/</code>.
+        </p>
+        <aside class="notas">
+          Destacar el flujo: cada tarea tiene su rama, su pull request y su verificación automática,
+          así que el aporte de cada uno se puede ver en el historial. El tablero (docs/TABLERO.md)
+          muestra quién hizo cada tarea y en qué estado está.
+        </aside>
+      </section>
+
+      <!-- 18 · Conclusiones -->
+      <section class="diapositiva" data-titulo="Conclusiones" data-expositor="nicol">
+        <div class="etiqueta">VI · Conclusiones</div>
+        <h2>Respuesta a las tres preguntas</h2>
+        <div class="fila">
+          <div class="tarjeta paso">
+            <h3 class="verde">¿Qué estándares?</h3>
+            <p>Una guía de 35 reglas basada en código limpio, con límites medibles.</p>
+          </div>
+          <div class="tarjeta paso">
+            <h3 class="verde">¿Cómo se verifican?</h3>
+            <p>
+              22 reglas con herramientas, en el editor, en Docker y en GitHub; 13 con una lista.
+            </p>
+          </div>
+          <div class="tarjeta paso">
+            <h3 class="verde">¿Qué mejoró?</h3>
+            <p>De 58 violaciones a cero, sin cambiar el comportamiento.</p>
+          </div>
+        </div>
+        <ul style="gap: 14px">
+          <li class="paso">
+            <b>Un estándar solo se cumple si se verifica de forma automática.</b>
+          </li>
+          <li class="paso">
+            <b>Ninguna herramienta cubre todo:</b>
+            <span class="suave">la revisión humana sigue siendo necesaria.</span>
+          </li>
+          <li class="paso">
+            <b>Sin pruebas no hay refactorización segura,</b>
+            <span class="suave">y los templates hacen que lo nuevo nazca correcto.</span>
+          </li>
+        </ul>
+        <aside class="notas">
+          Responder en una línea cada pregunta guía y luego leer las tres conclusiones principales.
+          Las cinco conclusiones completas están en el capítulo VI del informe.
+        </aside>
+      </section>
+
+      <!-- 19 · Lecciones -->
+      <section class="diapositiva" data-titulo="Lecciones aprendidas" data-expositor="todos">
+        <div class="etiqueta">VI · Lecciones aprendidas</div>
+        <h2>Lo que se lleva cada uno</h2>
+        <div class="fila" style="flex-wrap: wrap; gap: 24px">
+          <blockquote class="tarjeta paso" style="flex: 1 1 760px; --color: var(--nicole)">
+            “Un caso raro, como el 31 de enero, encuentra errores que nadie ve.”<cite
+              >Nicole Diaz</cite
+            >
+          </blockquote>
+          <blockquote class="tarjeta paso" style="flex: 1 1 760px; --color: var(--juan)">
+            “Una regla del linter también se prueba: puede verse activa sin revisar nada.”<cite
+              >Juan Guevara</cite
+            >
+          </blockquote>
+          <blockquote class="tarjeta paso" style="flex: 1 1 760px; --color: var(--lourdes)">
+            “Refactorizar sin una prueba es adivinar.”<cite>Lourdes Lopez</cite>
+          </blockquote>
+          <blockquote class="tarjeta paso" style="flex: 1 1 760px; --color: var(--nicol)">
+            “Proteger solo la pantalla es como cerrar la puerta y dejar la ventana abierta: la
+            seguridad va en el backend.”<cite>Nicol Vasquez</cite>
+          </blockquote>
+          <blockquote class="tarjeta paso" style="flex: 1 1 100%; --color: var(--leandro)">
+            “‘En mi computadora funciona’ no es una prueba.”<cite>Leandro Dávila</cite>
+          </blockquote>
+        </div>
+        <aside class="notas">
+          Cada integrante dice su lección cuando aparece su tarjeta (un clic por persona), en este
+          orden: Nicole, Juan, Lourdes, Nicol y Leandro. Una frase y su historia en diez segundos.
+        </aside>
+      </section>
+
+      <!-- 20 · Gracias -->
+      <section
+        class="diapositiva"
+        data-titulo="Gracias y preguntas"
+        data-expositor="leandro"
+        style="justify-content: center; align-items: center; text-align: center"
+      >
+        <div class="fila" style="gap: 40px">
+          <img
+            src="../informe/imagenes/logo-unas.png"
+            alt="Escudo de la UNAS"
+            style="height: 150px"
+          />
+          <img
+            src="../informe/imagenes/logo-informatica.png"
+            alt="Logo de Ingeniería en Informática y Sistemas"
+            style="height: 150px"
+          />
+        </div>
+        <h1 style="font-size: 140px">¡Gracias!</h1>
+        <p style="font-size: 44px; font-weight: 800">¿Preguntas?</p>
+        <p class="mono verde" style="font-size: 38px">github.com/crissdav/clean-code</p>
+        <p class="suave" style="font-size: 26px">
+          Guía: <code>GUIA_ESTILO.md</code> · Informe: <code>informe.pdf</code> · Templates:
+          <code>plantillas/</code> · Video: <code>video/</code>
+        </p>
+        <aside class="notas">
+          Agradecer al docente y abrir las preguntas. Responde quien desarrolló el tema: estándares
+          y verificación (Juan), investigación y casos (Lourdes), backend y templates (Nicole),
+          interfaz (Nicol), Docker, GitHub, informe y video (Leandro).
+        </aside>
+      </section>
+    </main>
+    <div id="panelNotas"></div>
+    <nav id="menu" aria-label="Diapositivas"></nav>
+
+    <script>
+      const PERSONAS = {
+        leandro: { nombre: 'Leandro Dávila', area: 'Repositorio, Docker e integración' },
+        lourdes: { nombre: 'Lourdes Lopez', area: 'Investigación y refactorización' },
+        juan: { nombre: 'Juan Guevara', area: 'Guía de estilo y verificación' },
+        nicole: { nombre: 'Nicole Diaz', area: 'Backend por capas y templates' },
+        nicol: { nombre: 'Nicol Vasquez', area: 'Interfaz en React' },
+        todos: { nombre: 'Todo el equipo', area: 'Una lección cada uno' },
+      };
+      const diapositivas = [...document.querySelectorAll('.diapositiva')];
+      const escenario = document.getElementById('escenario');
+      const panelNotas = document.getElementById('panelNotas');
+      const menu = document.getElementById('menu');
+      const indiceDeLosCasos = diapositivas.findIndex((d) => d.querySelector('.pestanas'));
+      let actual = 0;
+
+      // Insignia de quién expone y entrada del menú, según data-expositor de cada diapositiva.
+      diapositivas.forEach((diapositiva, indice) => {
+        const clave = diapositiva.dataset.expositor;
+        const persona = PERSONAS[clave];
+        const insignia = document.createElement('div');
+        insignia.className = 'expositor';
+        insignia.style.setProperty(
+          '--color',
+          clave === 'todos' ? 'var(--verde)' : `var(--${clave})`,
+        );
+        insignia.innerHTML = `<span class="inicial">${clave === 'todos' ? '5' : persona.nombre[0]}</span><span>Presenta: ${persona.nombre}<small>${persona.area}</small></span>`;
+        diapositiva.append(insignia);
+        const entrada = document.createElement('button');
+        entrada.innerHTML = `${indice + 1}. ${diapositiva.dataset.titulo}<small>${persona.nombre}</small>`;
+        entrada.addEventListener('click', () => {
+          mostrar(indice, true);
+          menu.classList.remove('abierto');
+        });
+        menu.append(entrada);
+      });
+
+      function escalar() {
+        const escala = Math.min(innerWidth / 1920, innerHeight / 1080);
+        escenario.style.transform = `translate(-50%, -50%) scale(${escala})`;
+      }
+
+      const pasosDe = (indice) => [...diapositivas[indice].querySelectorAll('.paso')];
+
+      function mostrar(indice, conTodosLosPasos = false) {
+        actual = Math.min(Math.max(indice, 0), diapositivas.length - 1);
+        diapositivas.forEach((diapositiva, posicion) =>
+          diapositiva.classList.toggle('activa', posicion === actual),
+        );
+        pasosDe(actual).forEach((paso) => paso.classList.toggle('visible', conTodosLosPasos));
+        const diapositiva = diapositivas[actual];
+        const persona = PERSONAS[diapositiva.dataset.expositor];
+        panelNotas.innerHTML = `<h4>${diapositiva.dataset.titulo} · ${persona.nombre}</h4>${diapositiva.querySelector('.notas')?.innerHTML ?? ''}`;
+        [...menu.children].forEach((entrada, posicion) =>
+          entrada.classList.toggle('actual', posicion === actual),
+        );
+        history.replaceState(null, '', `#${actual + 1}`);
+      }
+
+      // Avanzar muestra primero los pasos pendientes de la diapositiva y luego pasa a la siguiente.
+      function avanzar() {
+        const pendiente = pasosDe(actual).find((paso) => !paso.classList.contains('visible'));
+        if (pendiente) pendiente.classList.add('visible');
+        else mostrar(actual + 1);
+      }
+      function retroceder() {
+        const visibles = pasosDe(actual).filter((paso) => paso.classList.contains('visible'));
+        if (visibles.length > 0) visibles.at(-1).classList.remove('visible');
+        else if (actual > 0) mostrar(actual - 1, true);
+      }
+
+      // Pestañas de los casos de refactorización.
+      const pestanas = [...document.querySelectorAll('.pestanas button')];
+      pestanas.forEach((boton) =>
+        boton.addEventListener('click', () => {
+          pestanas.forEach((otro) => otro.setAttribute('aria-selected', String(otro === boton)));
+          document
+            .querySelectorAll('.comparacion')
+            .forEach((bloque) =>
+              bloque.classList.toggle('elegida', bloque.dataset.caso === boton.dataset.caso),
+            );
+        }),
+      );
+
+      const alternarPantalla = () =>
+        document.fullscreenElement
+          ? document.exitFullscreen()
+          : document.documentElement.requestFullscreen();
+      // Un clic en la diapositiva avanza, salvo sobre un botón o un enlace.
+      escenario.addEventListener('click', (evento) => {
+        if (!evento.target.closest('button, a')) avanzar();
+      });
+
+      addEventListener('keydown', (evento) => {
+        const tecla = evento.key.toLowerCase();
+        if (['arrowright', 'pagedown', ' ', 'enter'].includes(tecla)) avanzar();
+        else if (['arrowleft', 'pageup', 'backspace'].includes(tecla)) retroceder();
+        else if (tecla === 'home') mostrar(0);
+        else if (tecla === 'end') mostrar(diapositivas.length - 1, true);
+        else if (tecla === 'f') alternarPantalla();
+        else if (tecla === 'n') panelNotas.classList.toggle('abierto');
+        else if (tecla === 'm') menu.classList.toggle('abierto');
+        else if (tecla === 'escape') menu.classList.remove('abierto');
+        else if (['1', '2', '3'].includes(tecla) && actual === indiceDeLosCasos)
+          pestanas[Number(tecla) - 1].click();
+        else return;
+        evento.preventDefault();
+      });
+
+      addEventListener('resize', escalar);
+      escalar();
+      const desdeEnlace = Number(location.hash.slice(1)) - 1;
+      mostrar(Number.isInteger(desdeEnlace) && desdeEnlace >= 0 ? desdeEnlace : 0, true);
+    </script>
+  </body>
+</html>

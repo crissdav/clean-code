@@ -6,10 +6,13 @@
   "scripts": {
     "estudio": "node actualizarMedios.mjs && remotion studio src/index.ts",
     "medios": "node actualizarMedios.mjs",
+    "voces": "node generarVoces.mjs",
     "render": "node actualizarMedios.mjs && remotion render src/index.ts VideoCompleto out/video-completo.mp4",
     "render:parte1": "remotion render src/index.ts Parte1 out/parte1.mp4",
     "render:escena": "remotion render src/index.ts",
-    "codigo": "node actualizarCodigo.mjs"
+    "codigo": "node actualizarCodigo.mjs",
+    "voces:vertical": "node generarVozVertical.mjs",
+    "render:vertical": "remotion render src/index.ts VideoVertical out/video-vertical.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",

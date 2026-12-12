@@ -13,48 +13,16 @@ import { Editor } from './Editor';
 import { Fondo } from './Fondo';
 import { EQUIPO, Persona } from './Persona';
 import { Ritmo } from './Ritmo';
-import { Subtitulos, type Frase } from './Subtitulos';
+import { Subtitulos } from './Subtitulos';
+import { NARRACION } from './textos';
 import { COLOR, FUENTE, MONO } from './tema';
 
 // Partes de la animación, en cuadros. La narración del guion se reparte entre ellas.
 const PARTES = { intro: 120, caso1: 360, caso2: 360, caso3: 390, final: 180 };
+// Suman CUADROS_SIN_ESTIRAR.escena06 (textos.ts), que usa generarVoces.mjs para ubicar la voz.
 export const CUADROS_DE_LA_ESCENA6 = Object.values(PARTES).reduce((suma, valor) => suma + valor, 0);
 
-const FRASES: Frase[] = [
-  {
-    desde: 5,
-    hasta: 118,
-    texto: 'Refactorizar es cambiar la estructura del código sin cambiar lo que hace.',
-  },
-  {
-    desde: 125,
-    hasta: 330,
-    texto:
-      'calc se dividió en calcularSubtotal, aplicarDescuento y calcularTotalConIgv, con nombres que se explican solos,',
-  },
-  { desde: 330, hasta: 478, texto: 'y el 1.18 pasó a ser la constante TASA_IGV.' },
-  {
-    desde: 485,
-    hasta: 660,
-    texto: 'La validación duplicada quedó en una sola función, validarMovimiento,',
-  },
-  {
-    desde: 660,
-    hasta: 838,
-    texto: 'y la compra de paquete y la bonificación, que eran idénticas, se unieron en una.',
-  },
-  {
-    desde: 845,
-    hasta: 1040,
-    texto:
-      'Y la función larga de 34 líneas se dividió en pasos pequeños: la más larga ahora tiene 15,',
-  },
-  {
-    desde: 1040,
-    hasta: 1228,
-    texto: 'los errores son excepciones con mensaje y la consulta SQL es parametrizada.',
-  },
-];
+const FRASES = NARRACION.escena06;
 
 function usarEntrada(desde: number, amortiguacion = 12) {
   const cuadro = useCurrentFrame();

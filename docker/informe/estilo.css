@@ -250,3 +250,15 @@ section[id$='referencias'] p {
   hyphens: none;
   overflow-wrap: anywhere;
 }
+
+/* Título de tabla (arriba) y de figura (abajo) según CIUNAS: "Tabla 1." en negrita y el título en
+   el mismo párrafo; la segunda línea empieza donde empieza el título (sangría francesa). */
+.tabla > p:first-child,
+.figura p:has(> strong:first-child) {
+  text-indent: -1.6cm;
+  padding-left: 1.6cm;
+  text-align: justify;
+}
+.figura p:has(> strong:first-child) {
+  break-before: avoid;
+}

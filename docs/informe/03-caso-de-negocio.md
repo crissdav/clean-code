@@ -1,4 +1,4 @@
-# 3. Caso de negocio
+# III. Caso de negocio
 
 FitSelva Gym es un gimnasio de Tingo María, de nombre ficticio. Sus socios pagan una membresía por
 un periodo fijo, y la recepción necesita saber quién está al día y a quién recordarle que renueve;

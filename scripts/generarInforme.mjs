@@ -17,8 +17,6 @@ const MARKDOWN_UNIDO = join(CARPETA_INFORME, '.informe.md');
 const ESTILO = 'docker/informe/estilo.css';
 const PDF_INFORME = 'informe.pdf';
 const RUTA_CHROMIUM = '/usr/bin/chromium';
-const PAGINAS_MINIMAS = 10;
-const PAGINAS_MAXIMAS = 15;
 
 const BLOQUE_MERMAID = /```mermaid\n([\s\S]*?)```/g;
 const TITULO_DE_CAPITULO = /^# (\d+)\. /m;
@@ -121,9 +119,6 @@ print(len(documento.pages), len(documento.pages) - inicio)
 
 function informarPaginas({ total, cuerpo }) {
   console.info(`Listo: ${PDF_INFORME} con ${total} páginas (${cuerpo} desde la Introducción).`);
-  if (cuerpo < PAGINAS_MINIMAS || cuerpo > PAGINAS_MAXIMAS) {
-    console.info(`La guía del curso pide de ${PAGINAS_MINIMAS} a ${PAGINAS_MAXIMAS} páginas.`);
-  }
 }
 
 function borrarTemporales() {

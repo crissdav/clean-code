@@ -1,6 +1,9 @@
-// Datos del guion (docs/guion_video.md) que usa el video: integrantes, escenas grabadas y la
-// duración de cada parte. Si cambia el guion, se cambia aquí y en ningún otro archivo.
+// Datos del guion (docs/guion_video.md) que usa el video: escenas grabadas y la duración de cada
+// parte. Los textos que se dicen están en textos.ts.
 import { MEDIOS } from './medios';
+import { INTEGRANTES, type Frase, type Integrante } from './textos';
+
+export { INTEGRANTES, type Integrante };
 
 export const CUADROS_POR_SEGUNDO = 30;
 export const CUADROS_DE_TRANSICION = 15;
@@ -13,63 +16,11 @@ export const URL_DEL_REPOSITORIO = 'github.com/crissdav/clean-code';
 export interface Medio {
   archivo: string;
   segundos: number;
+  /** Narración de Claude generada con generarVoces.mjs (no es la grabación del integrante). */
+  sintetica?: boolean;
+  /** Subtítulos de la voz generada, en cuadros desde el inicio del audio. */
+  frases?: Frase[];
 }
-
-export interface Integrante {
-  clave: string;
-  nombre: string;
-  corto: string;
-  area: string;
-  presentacion: string;
-  leccion: string;
-}
-
-// Mismo orden que los colores de EQUIPO en Persona.tsx.
-export const INTEGRANTES: Integrante[] = [
-  {
-    clave: 'leandro',
-    nombre: 'Cristopher Leandro Dávila',
-    corto: 'Leandro',
-    area: 'Repositorio, Docker e integración',
-    presentacion:
-      'Soy Cristopher Leandro Dávila; coordiné el repositorio, Docker y la integración.',
-    leccion: "Aprendí que 'en mi computadora funciona' no es una prueba.",
-  },
-  {
-    clave: 'lourdes',
-    nombre: 'Lourdes Lopez',
-    corto: 'Lourdes',
-    area: 'Investigación y refactorización',
-    presentacion: 'Soy Lourdes Lopez; investigué el tema y refactoricé los casos.',
-    leccion: 'Aprendí que refactorizar sin una prueba es adivinar.',
-  },
-  {
-    clave: 'juan',
-    nombre: 'Juan Guevara',
-    corto: 'Juan',
-    area: 'Guía de estilo y verificación',
-    presentacion: 'Soy Juan Guevara; armé la guía de estilo y las herramientas de verificación.',
-    leccion:
-      'Aprendí que una regla del linter también se prueba: puede verse activa sin revisar nada.',
-  },
-  {
-    clave: 'nicole',
-    nombre: 'Nicole Diaz',
-    corto: 'Nicole',
-    area: 'Backend por capas y templates',
-    presentacion: 'Soy Nicole Diaz; desarrollé el backend por capas y sus templates.',
-    leccion: 'Aprendí que un caso raro, como el 31 de enero, encuentra errores que nadie ve.',
-  },
-  {
-    clave: 'nicol',
-    nombre: 'Nicol Vasquez',
-    corto: 'Nicol',
-    area: 'Interfaz en React',
-    presentacion: 'Soy Nicol Vasquez; desarrollé la interfaz en React y su template.',
-    leccion:
-      'Aprendí que proteger solo la pantalla es como cerrar la puerta y dejar la ventana abierta: la seguridad va en el backend.',
-  },
-];
 
 export interface EscenaGrabada {
   numero: number;

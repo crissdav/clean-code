@@ -1,6 +1,6 @@
-# 2. Marco teórico
+# II. Marco teórico
 
-## 2.1 Código limpio y mantenibilidad
+## 2.1. Código limpio y mantenibilidad
 
 El código se escribe para que lo ejecute una computadora, pero sobre todo para que otras personas
 lo lean y lo modifiquen. Martin (2009) define el código limpio como el que se lee con facilidad,
@@ -9,7 +9,7 @@ hace una sola cosa y deja ver la intención de su autor. Esta idea corresponde a
 [ISO], 2023): la facilidad para analizar, modificar y probar el software. McConnell (2004)
 coincide en que la principal tarea técnica del programador es controlar la complejidad.
 
-## 2.2 Nomenclatura, funciones y comentarios
+## 2.2. Nomenclatura, funciones y comentarios
 
 Los nombres son la primera documentación del código: cada uno debe revelar su intención, sin
 letras sueltas, abreviaturas ambiguas ni **números mágicos**, como un `1.18` que obliga a adivinar
@@ -20,14 +20,14 @@ mientras más caminos, más difícil es entenderla y probarla. Un comentario no 
 confuso; los útiles explican el **porqué** de una decisión, y los que repiten el código son ruido
 (McConnell, 2004).
 
-## 2.3 Estándares de codificación
+## 2.3. Estándares de codificación
 
 Un estándar de codificación es un conjunto de convenciones que el equipo acuerda para escribir de
 manera uniforme. Su valor no está en que una convención sea mejor que otra, sino en que todos usen
 la misma, lo que reduce el esfuerzo de leer código ajeno (McConnell, 2004). Para que se cumpla,
 conviene verificarlo con herramientas de análisis estático en cada cambio (sección 4.2).
 
-## 2.4 DRY, KISS, YAGNI y refactorización continua
+## 2.4. DRY, KISS, YAGNI y refactorización continua
 
 **DRY** ("no te repitas") pide que cada pieza de conocimiento tenga una sola representación en el
 sistema (Hunt y Thomas, 1999; Thomas y Hunt, 2019). **KISS** recomienda la solución más simple que
@@ -43,8 +43,7 @@ parte del trabajo diario: dejar el código más limpio de lo que se encontró (M
 
 ::: tabla
 
-**Tabla 1**
-_Relación entre conceptos, reglas de la guía de estilo y casos de refactorización_
+**Tabla 1.** Relación entre conceptos, reglas de la guía de estilo y casos de refactorización
 
 | Concepto                   | Reglas de la guía    | Dónde se observa    |
 | -------------------------- | -------------------- | ------------------- |

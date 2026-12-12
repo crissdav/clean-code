@@ -25,14 +25,12 @@ import {
   type EscenaGrabada as DatosGrabados,
 } from './guion';
 import { Ritmo } from './Ritmo';
+import { CUADROS_SIN_ESTIRAR } from './textos';
 
-const CUADROS_DE_LA_ESCENA1 = 480;
-const PARTES_DE_LA_ESCENA3 = [
-  { cuadros: 90, Contenido: Encabezado },
-  { cuadros: 330, Contenido: Caso1 },
-  { cuadros: 360, Contenido: Caso2 },
-  { cuadros: 420, Contenido: Caso3 },
-];
+const PARTES_DE_LA_ESCENA3 = [Encabezado, Caso1, Caso2, Caso3].map((Contenido, indice) => ({
+  cuadros: CUADROS_SIN_ESTIRAR.escena03[indice]!,
+  Contenido,
+}));
 const TRANSICION = linearTiming({ durationInFrames: CUADROS_DE_TRANSICION });
 const PRESENTACIONES: TransitionPresentation<Record<string, unknown>>[] = [
   wipe({ direction: 'from-left' }) as TransitionPresentation<Record<string, unknown>>,
@@ -127,7 +125,7 @@ const grabada = (numero: number) =>
 
 // Las 10 escenas del guion en orden. La escena 10 trae su narración dentro, solo en las preguntas.
 export const BLOQUES: Bloque[] = [
-  bloqueNarrado('Escena 1 · Portada', 'audios/escena01', CUADROS_DE_LA_ESCENA1, <Escena1 />),
+  bloqueNarrado('Escena 1 · Portada', 'audios/escena01', CUADROS_SIN_ESTIRAR.escena01, <Escena1 />),
   { nombre: 'Escena 2 · El equipo', cuadros: CUADROS_DE_LA_ESCENA2, contenido: <Escena2 /> },
   bloqueDeLaEscena3(),
   grabada(4),

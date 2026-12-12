@@ -2,7 +2,7 @@
 
 **Duración objetivo:** 10 minutos (la guía pide entre 8 y 12).
 **Producción:** Leandro, al final del trabajo (tarea T25 del plan), cuando el informe esté listo y el miniproducto probado.
-**Formato:** escenas animadas con Remotion (carpeta [`video/`](../video/); la parte 1, escenas 1 y 3, ya está hecha) + audios: la narración y los clips 🎤 de cada integrante + grabaciones de la pantalla del software. Las voces y los clips se terminan de definir en la G3.
+**Formato:** escenas animadas con Remotion (carpeta [`video/`](../video/)) + la narración de Claude con una sola voz de IA, que se presenta como narrador y nombra a cada integrante con lo que hizo (`npm run voces`, con edge-tts). Un clip real 🎤 grabado después reemplaza a la voz generada.
 
 > **Importante sobre la guía:** el video debe mostrar a **todos los integrantes con voz y pantalla visible**.
 > Por eso el guion incluye un clip real de cada uno (15 a 30 segundos, con su voz y su pantalla).
@@ -213,7 +213,8 @@ con la marca verde y el historial de commits de los cinco.
 - [x] Animar en Remotion las escenas 1 y 3 (parte 1, en `video/`).
 - [x] Animar en Remotion las escenas 6 y 10 y armar el video completo con las 10 escenas (`npm run render` en `video/`).
 - [ ] Guardar cada clip y audio con el nombre que indica [`video/README.md`](../video/README.md) y ejecutar `npm run medios`.
-- [ ] Grabar los audios de la narración con los textos de "Voz IA" y sincronizarlos con las animaciones.
-- [ ] Montar en orden las animaciones, los clips 🎤 y las grabaciones de pantalla.
-- [ ] Subtítulos y textos sobreimpresos; revisar que dure entre 8 y 12 minutos.
+- [x] Generar las voces (`npm run voces`): narración de Claude sincronizada con las animaciones, que nombra a cada integrante.
+- [x] Montar en orden las animaciones y las voces (`npm run render`, 8:13).
+- [ ] Opcional: reemplazar la narración por clips reales 🎤 con el mismo nombre.
+- [x] Subtítulos y textos sobreimpresos; revisar que dure entre 8 y 12 minutos.
 - [ ] Subir con permiso de visualización y poner el enlace en `docs/informe/08-anexos.md` y en el README.

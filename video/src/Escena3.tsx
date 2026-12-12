@@ -6,6 +6,7 @@ import { Fondo } from './Fondo';
 import { Llamada } from './Llamada';
 import { EQUIPO, Persona } from './Persona';
 import { Subtitulos } from './Subtitulos';
+import { NARRACION } from './textos';
 import { COLOR, FUENTE, MONO } from './tema';
 
 const Etiqueta = ({ numero, titulo }: { numero: string; titulo: string }) => {
@@ -191,21 +192,7 @@ export const Caso1 = () => {
           </>
         }
       />
-      <Subtitulos
-        frases={[
-          {
-            desde: 10,
-            hasta: 90,
-            texto: 'Partimos de tres fragmentos con malas prácticas muy comunes.',
-          },
-          {
-            desde: 90,
-            hasta: 330,
-            texto:
-              'En el primero, una función llamada calc recibe parámetros l, d y t: nadie sabe qué calcula sin leerla entera.',
-          },
-        ]}
-      />
+      <Subtitulos frases={NARRACION.escena03.caso1} />
     </AbsoluteFill>
   );
 };
@@ -356,21 +343,7 @@ export const Caso2 = () => {
           )}
         </div>
       </AbsoluteFill>
-      <Subtitulos
-        frases={[
-          {
-            desde: 10,
-            hasta: 165,
-            texto:
-              'En el segundo, la misma validación está copiada en tres funciones que manejan las clases grupales de cada socio;',
-          },
-          {
-            desde: 165,
-            hasta: 360,
-            texto: 'si cambia una regla, hay que acordarse de cambiarla en los tres lugares.',
-          },
-        ]}
-      />
+      <Subtitulos frases={NARRACION.escena03.caso2} />
     </AbsoluteFill>
   );
 };
@@ -530,27 +503,7 @@ export const Caso3 = () => {
           1 función · 34 líneas · 5 tareas
         </div>
       </AbsoluteFill>
-      <Subtitulos
-        frases={[
-          {
-            desde: 10,
-            hasta: 150,
-            texto:
-              'En el tercero, una sola función valida, calcula, arma una consulta SQL concatenando texto y guarda en la base de datos,',
-          },
-          {
-            desde: 150,
-            hasta: 300,
-            texto:
-              'y cuando algo falla devuelve un número del -1 al -5 que nadie recuerda qué significa.',
-          },
-          {
-            desde: 300,
-            hasta: 420,
-            texto: 'Hace demasiadas cosas, y además es vulnerable a inyección SQL.',
-          },
-        ]}
-      />
+      <Subtitulos frases={NARRACION.escena03.caso3} />
     </AbsoluteFill>
   );
 };

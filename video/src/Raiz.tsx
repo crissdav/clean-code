@@ -14,6 +14,7 @@ import {
 } from './Escena10';
 import { Personajes } from './Personajes';
 import { CUADROS_DEL_VIDEO, VideoCompleto } from './VideoCompleto';
+import { ALTO_VERTICAL, ANCHO_VERTICAL, calcularVertical, VideoVertical } from './VideoVertical';
 
 const TRANSICION = linearTiming({ durationInFrames: 15 });
 
@@ -59,6 +60,16 @@ export const Raiz = () => (
       fps={30}
       width={1920}
       height={1080}
+    />
+    <Composition
+      id="VideoVertical"
+      component={VideoVertical}
+      calculateMetadata={calcularVertical}
+      defaultProps={{ narracion: {} }}
+      durationInFrames={1800}
+      fps={30}
+      width={ANCHO_VERTICAL}
+      height={ALTO_VERTICAL}
     />
     <Composition
       id="Escena6"
