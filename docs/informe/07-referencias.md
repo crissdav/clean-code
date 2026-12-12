@@ -1,4 +1,4 @@
-# 7. Referencias
+# VII. Referencias
 
 <!--
 Lista única del informe, en orden alfabético y con formato APA 7.ª edición (tarea T23).

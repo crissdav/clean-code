@@ -1,4 +1,4 @@
-# 6. Resultados y conclusiones
+# VI. Resultados y conclusiones
 
 **Resultados.**
 
@@ -10,6 +10,8 @@
 | Violaciones de ESLint en los casos, antes → después      | 58 → 0                                                                                    |
 | Función más larga del caso 3                             | 34 → 15 líneas                                                                            |
 | Líneas duplicadas del caso 2                             | 13 → 2                                                                                    |
+| Video tutorial                                           | 8 min 13 s en 10 escenas, con subtítulos y los cinco integrantes nombrados en su parte    |
+| Presentación                                             | 21 diapositivas en HTML, con el expositor de cada parte                                   |
 
 **Conclusiones.**
 

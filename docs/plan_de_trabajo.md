@@ -24,7 +24,7 @@ parte en la exposición, así que la reescribe con sus palabras donde haga falta
 | Templates de código para presentación, negocio y datos                                                    | `plantillas/`                                                         | Nicole (negocio y datos) y Nicol (presentación) |
 | CRUD que use los templates y cumpla la guía                                                               | `backend/` y `frontend/`                                              | Nicole (backend) y Nicol (frontend)             |
 | Repositorio, Docker, integración y README                                                                 | raíz del repo                                                         | Leandro                                         |
-| Informe de investigación (10 a 15 páginas, APA)                                                           | `docs/informe/`                                                       | Todos, integra Leandro                          |
+| Informe de investigación (APA; sin límite de páginas, según el docente)                                   | `docs/informe/`                                                       | Todos, integra Leandro                          |
 | Video tutorial (8 a 12 min)                                                                               | `docs/guion_video.md` y `video/`                                      | Leandro, al final                               |
 
 ## 2. Roles
@@ -86,7 +86,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 - [x] **T24 · Leandro (con Claude):** revisar la redacción con las normas CIUNAS y crear el script que genera `informe.pdf` desde `docs/informe/` dentro de Docker. Se corrigieron los márgenes (3 y 2 cm), las llamadas a tablas y figuras van en negrita y el informe se recortó a 14 páginas desde la Introducción.
 - [ ] **T28 · Leandro:** probar el miniproducto de punta a punta antes del video: landing, login (correcto e incorrecto), registrar, editar, renovar y eliminar socios, mensajes de error y alerta de renovación; corregir lo que falle.
-- [ ] **T25 · Leandro:** producir el video a partir del guion y subirlo con permiso de visualización. Las escenas se arman con Remotion en `video/`: ya están animadas la 1, 3, 6 y 10, y el video completo tiene un espacio para cada audio y clip, que se ajusta solo a su duración (ver `video/README.md`).
+- [ ] **T25 · Leandro:** producir el video a partir del guion y subirlo con permiso de visualización. Las escenas se arman con Remotion en `video/`: el video completo (8:13) lo narra Claude con una voz de IA (`npm run voces`, con edge-tts) que nombra a cada integrante y lo que hizo; un clip real grabado después reemplaza a la narración (ver `video/README.md`). La presentación del informe está en `docs/presentacion/index.html`.
 - [ ] **T26 · Leandro:** poner los enlaces del repo y del video en los anexos, generar el PDF final y entregar.
 
 ## 4. Estructura del repositorio

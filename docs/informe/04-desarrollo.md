@@ -1,6 +1,6 @@
-# 4. Desarrollo
+# IV. Desarrollo
 
-## 4.1 Estándares adoptados y justificación
+## 4.1. Estándares adoptados y justificación
 
 Esta sección responde la primera pregunta guía: **¿qué estándares adopta el equipo y por qué?**
 La respuesta está en `GUIA_ESTILO.md`, una guía de **35 reglas** agrupadas en diez familias:
@@ -28,7 +28,7 @@ antes dependían de una persona, como la separación de capas (R-A01), que ahora
 negocio importe Express, React o SQLite. El criterio fue simple: **lo que puede revisar una máquina
 no se deja a la revisión humana**.
 
-## 4.2 Cómo se verifica el cumplimiento
+## 4.2. Cómo se verifica el cumplimiento
 
 Esta sección responde la segunda pregunta guía: **¿cómo se verifica que el código cumple los
 estándares?** El equipo la verifica en cuatro momentos:
@@ -54,7 +54,7 @@ la prueba falla. Al escribirla se descubrió que R-N03 no se aplicaba a las prop
 funciones, y la verificación encontró cinco incumplimientos que la revisión manual había dejado
 pasar. Hoy `npm run verificar` termina en verde con las 111 pruebas del miniproducto (sección 5.2).
 
-## 4.3 Casos analizados: antes y después
+## 4.3. Casos analizados: antes y después
 
 Esta sección responde la tercera pregunta guía: **¿qué código se refactorizó y qué mejoró?** Se
 analizaron tres fragmentos con problemas típicos, guardados en `casos_refactorizacion/` con una
@@ -66,8 +66,7 @@ de excepciones (10) y los nombres de una letra (9).
 
 ::: tabla
 
-**Tabla 2**
-_Métricas de los casos de refactorización antes y después_
+**Tabla 2.** Métricas de los casos de refactorización antes y después
 
 | Caso                | Violaciones de ESLint | Función más larga (líneas) | Líneas repetidas |
 | ------------------- | --------------------- | -------------------------- | ---------------- |

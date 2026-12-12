@@ -1,4 +1,4 @@
-# 1. Introducción y objetivo
+# I. Introducción y objetivo
 
 El equipo convirtió las buenas prácticas de código limpio en una guía de estilo con 35 reglas identificadas, en templates de código para las tres capas y en un CRUD que cumple la guía sin ninguna violación detectada por la herramienta.
 

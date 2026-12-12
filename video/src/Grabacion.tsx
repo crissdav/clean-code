@@ -1,7 +1,13 @@
 import { AbsoluteFill, Html5Audio, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
-import { buscarMedio, colorDe, type Integrante } from './guion';
+import { buscarMedio, colorDe, type Integrante, type Medio } from './guion';
 import { EQUIPO, Persona } from './Persona';
+import { Subtitulos } from './Subtitulos';
 import { COLOR, FUENTE, MONO } from './tema';
+
+const AUDIO = /\.(mp3|wav|m4a|aac|ogg)$/i;
+
+/** El medio es solo voz (sin imagen): se muestra al integrante trabajando, con los subtítulos. */
+export const esSoloVoz = (medio: Medio) => AUDIO.test(medio.archivo);
 
 /** Reproduce la narración grabada de una escena, si ya existe en public/audios. */
 export const Narracion = ({ clave }: { clave: string }) => {
@@ -16,10 +22,11 @@ interface PropiedadesGrabacion {
   texto: string;
 }
 
-// El clip que grabó un integrante. Mientras no exista, muestra qué falta grabar, quién lo graba,
-// el texto que debe decir y dónde guardar el archivo.
+// El clip que grabó un integrante. Si solo hay voz, lo muestra hablando con subtítulos. Mientras no
+// exista, muestra qué falta grabar, quién lo graba, el texto que debe decir y dónde guardarlo.
 export const Grabacion = ({ clave, integrante, queGrabar, texto }: PropiedadesGrabacion) => {
   const medio = buscarMedio(clave);
+  if (medio && esSoloVoz(medio)) return <SoloVoz medio={medio} integrante={integrante} />;
   if (medio) {
     return (
       <AbsoluteFill style={{ background: '#000' }}>
@@ -31,6 +38,43 @@ export const Grabacion = ({ clave, integrante, queGrabar, texto }: PropiedadesGr
     <ClipPendiente clave={clave} integrante={integrante} queGrabar={queGrabar} texto={texto} />
   );
 };
+
+const SoloVoz = ({ medio, integrante }: { medio: Medio; integrante: Integrante }) => (
+  <AbsoluteFill style={{ padding: '170px 120px 170px', flexDirection: 'row', gap: 80 }}>
+    <Html5Audio src={staticFile(medio.archivo)} />
+    <div style={{ display: 'flex', alignItems: 'center' }}>
+      <Persona
+        aspecto={EQUIPO[colorDe(integrante.clave)]!}
+        estado="escribiendo"
+        conLaptop
+        tamano={380}
+      />
+    </div>
+    <div style={{ flex: 1, position: 'relative' }}>
+      <Subtitulos frases={medio.frases ?? []} grande />
+    </div>
+    {medio.sintetica && <MarcaDeVozGenerada />}
+  </AbsoluteFill>
+);
+
+/** Aviso honesto: la voz es de Claude (IA), no la grabación del integrante. */
+export const MarcaDeVozGenerada = () => (
+  <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'flex-end', padding: 36 }}>
+    <div
+      style={{
+        padding: '8px 18px',
+        borderRadius: 14,
+        background: 'rgba(5,8,18,0.8)',
+        fontFamily: FUENTE,
+        fontSize: 22,
+        fontWeight: 700,
+        color: COLOR.gris,
+      }}
+    >
+      🔊 Narra Claude · voz IA
+    </div>
+  </AbsoluteFill>
+);
 
 const ClipPendiente = ({ clave, integrante, queGrabar, texto }: PropiedadesGrabacion) => {
   const cuadro = useCurrentFrame();

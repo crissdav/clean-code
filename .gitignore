@@ -2,7 +2,6 @@ node_modules/
 dist/
 *.db
 .vite/
-/informe.pdf
 docs/informe/.informe.*
 docs/informe/.caratula.html
 video/out/
@@ -10,3 +9,4 @@ video/out/
 # Audios y clips del video: pesan mucho; se comparten por Drive y se copian en estas carpetas.
 video/public/audios/
 video/public/clips/
+video/public/vertical/
