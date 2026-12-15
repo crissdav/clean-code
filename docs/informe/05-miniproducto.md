@@ -171,7 +171,7 @@ _Nota._ Capturas propias del miniproducto.
 
 ## 5.4. Video tutorial y presentación
 
-**Video tutorial.** El video dura 8 minutos y 13 segundos y sigue las cuatro partes de la guía del
+**Video tutorial.** El video dura 8 minutos y 22 segundos y sigue las cuatro partes de la guía del
 curso en diez escenas: presentación del equipo (escenas 1 y 2), el problema con los tres casos y
 sus 58 violaciones (3 y 4), el enfoque con la guía de estilo y la refactorización (5 y 6), la
 demostración de las capas, de la aplicación y de la verificación en Docker y GitHub Actions (7 a 9)

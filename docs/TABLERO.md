@@ -80,7 +80,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas    | Lourdes |
 | ✅     | G3 · Elegir juntos cómo se hará el video: Remotion + narración de IA           | Todos   |
 | ⬜     | T28 · Probar el miniproducto de punta a punta (login, CRUD, errores y alertas) | Leandro |
-| 🟡     | T25 · Producir el video: completo, narrado por Claude (8:13); falta subirlo    | Leandro |
+| 🟡     | T25 · Producir el video: completo, narrado por Claude (8:22); falta subirlo    | Leandro |
 | ⬜     | T26 · Enlaces en los anexos, PDF final y entrega                               | Leandro |
 
 ## Escenas del guion por área

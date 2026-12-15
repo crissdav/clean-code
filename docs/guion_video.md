@@ -214,7 +214,7 @@ con la marca verde y el historial de commits de los cinco.
 - [x] Animar en Remotion las escenas 6 y 10 y armar el video completo con las 10 escenas (`npm run render` en `video/`).
 - [ ] Guardar cada clip y audio con el nombre que indica [`video/README.md`](../video/README.md) y ejecutar `npm run medios`.
 - [x] Generar las voces (`npm run voces`): narración de Claude sincronizada con las animaciones, que nombra a cada integrante.
-- [x] Montar en orden las animaciones y las voces (`npm run render`, 8:13).
+- [x] Montar en orden las animaciones y las voces (`npm run render`, 8:22).
 - [ ] Opcional: reemplazar la narración por clips reales 🎤 con el mismo nombre.
 - [x] Subtítulos y textos sobreimpresos; revisar que dure entre 8 y 12 minutos.
 - [ ] Subir con permiso de visualización y poner el enlace en `docs/informe/08-anexos.md` y en el README.

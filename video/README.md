@@ -12,7 +12,7 @@ El video se arma con [Remotion](https://www.remotion.dev/) (React + TypeScript) 
 | 6 · Refactorizar sin romper | Animación + narración, y luego el clip de Lourdes (🎤)         | Animada, con voz   |
 | 10 · Cierre                 | Animación + narración, la lección de cada uno (🎤) y "Gracias" | Animada, con voz   |
 
-El video dura 8:13. Lo narra Claude con una sola voz de IA: se presenta al inicio, nombra a cada
+El video dura 8:22. Lo narra Claude con una sola voz de IA: se presenta al inicio, nombra a cada
 integrante con lo que hizo y, en el cierre, dice quiénes hicieron el trabajo. En las partes de cada
 integrante se ve su personaje con subtítulos y la marca "🔊 Narra Claude · voz IA". Si alguien graba
 su clip real, ese reemplaza a la narración y la marca desaparece. Si falta un
