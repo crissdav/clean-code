@@ -208,13 +208,13 @@ con la marca verde y el historial de commits de los cinco.
 ## Checklist de producción (Leandro)
 
 - [x] Código final en `main` y `docker compose run --rm calidad` en verde (111 pruebas).
-- [ ] Actualizar en el guion los números de la escena 4, 6 y 10 si cambian tras la fase 3.
-- [ ] Recolectar los clips 🎤 de los cinco (1080p, audio limpio, pantalla legible, letra ≥ 16 px).
+- [x] Actualizar en el guion los números de la escena 4, 6 y 10 si cambian tras la fase 3.
+- [x] Clips 🎤 de los cinco: no aplica; narra Claude con voz de IA, autorizada por el docente.
 - [x] Animar en Remotion las escenas 1 y 3 (parte 1, en `video/`).
 - [x] Animar en Remotion las escenas 6 y 10 y armar el video completo con las 10 escenas (`npm run render` en `video/`).
-- [ ] Guardar cada clip y audio con el nombre que indica [`video/README.md`](../video/README.md) y ejecutar `npm run medios`.
+- [x] Guardar cada audio con el nombre que indica [`video/README.md`](../video/README.md) y ejecutar `npm run medios`.
 - [x] Generar las voces (`npm run voces`): narración de Claude sincronizada con las animaciones, que nombra a cada integrante.
 - [x] Montar en orden las animaciones y las voces (`npm run render`, 8:22).
-- [ ] Opcional: reemplazar la narración por clips reales 🎤 con el mismo nombre.
+- [x] Omitido (opcional): reemplazar la narración por clips reales 🎤 con el mismo nombre.
 - [x] Subtítulos y textos sobreimpresos; revisar que dure entre 8 y 12 minutos.
-- [ ] Subir con permiso de visualización y poner el enlace en `docs/informe/08-anexos.md` y en el README.
+- [x] Enviar el video al docente (se envió directamente) e indicarlo en `docs/informe/08-anexos.md`.
