@@ -46,7 +46,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | Estado | Tarea                                                                                       | Quién   |
 | ------ | ------------------------------------------------------------------------------------------- | ------- |
 | ✅     | T06 · Revisar con el equipo las reglas de `GUIA_ESTILO.md` (ahora 35)                       | Juan    |
-| ⬜     | T07 · Aprobar la guía en su pull request                                                    | Todos   |
+| ➖     | T07 · Aprobar la guía (omitida: los PR se unen sin aprobación)                              | Todos   |
 | ✅     | T08 · Ajustar ESLint, Prettier y jscpd a la guía; GitHub Actions en verde                   | Juan    |
 | ✅     | T09 · Revisar `Socio`: reglas, cálculo del vencimiento y servicio                           | Nicole  |
 | ✅     | T10 · Revisar tabla `socio`, repositorio y API (opcional: entidad `ClaseGrupal`)            | Nicole  |
@@ -80,8 +80,8 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas    | Lourdes |
 | ✅     | G3 · Elegir juntos cómo se hará el video: Remotion + narración de IA           | Todos   |
 | ⬜     | T28 · Probar el miniproducto de punta a punta (login, CRUD, errores y alertas) | Leandro |
-| 🟡     | T25 · Producir el video: completo, narrado por Claude (8:22); falta subirlo    | Leandro |
-| ⬜     | T26 · Enlaces en los anexos, PDF final y entrega                               | Leandro |
+| ✅     | T25 · Producir el video: completo (8:22) y vertical (0:57); enviado al docente | Leandro |
+| 🟡     | T26 · Enlaces en los anexos y PDF final listos; falta entregar                 | Leandro |
 
 ## Escenas del guion por área
 
