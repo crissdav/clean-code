@@ -54,7 +54,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 - [x] **T05 · Lourdes:** profundizar el marco teórico (nomenclatura, estructura de funciones, comentarios, estándares, DRY, KISS, YAGNI y refactorización continua) con citas de Martin (2009), Fowler (2018) y otras fuentes; reescribirlo con sus palabras en `02-marco-teorico.md`.
 - [x] **T06 · Juan:** revisar `GUIA_ESTILO.md` con el equipo: confirmar o ajustar cada regla y sus límites, y agregar las que falten (por ejemplo, convenciones de React).
-- [ ] **T07 · Todos:** aprobar la guía en su pull request.
+- [x] **T07 · Todos:** omitida; los pull request se unen sin aprobación.
 - [x] **T08 · Juan:** ajustar `eslint.config.js`, Prettier y jscpd a la guía aprobada, y comprobar que GitHub Actions corre la verificación en cada push.
 
 ### Fase 2 · Mejorar el CRUD del gimnasio
@@ -86,7 +86,7 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 
 - [x] **T24 · Leandro (con Claude):** revisar la redacción con las normas CIUNAS y crear el script que genera `informe.pdf` desde `docs/informe/` dentro de Docker. Se corrigieron los márgenes (3 y 2 cm), las llamadas a tablas y figuras van en negrita y el informe se recortó a 14 páginas desde la Introducción.
 - [ ] **T28 · Leandro:** probar el miniproducto de punta a punta antes del video: landing, login (correcto e incorrecto), registrar, editar, renovar y eliminar socios, mensajes de error y alerta de renovación; corregir lo que falle.
-- [ ] **T25 · Leandro:** producir el video a partir del guion y subirlo con permiso de visualización. Las escenas se arman con Remotion en `video/`: el video completo (8:22) lo narra Claude con una voz de IA (`npm run voces`, con edge-tts) que nombra a cada integrante y lo que hizo; un clip real grabado después reemplaza a la narración (ver `video/README.md`). La presentación del informe está en `docs/presentacion/index.html`.
+- [x] **T25 · Leandro:** producir el video a partir del guion y subirlo con permiso de visualización. Las escenas se arman con Remotion en `video/`: el video completo (8:22) lo narra Claude con una voz de IA (`npm run voces`, con edge-tts) que nombra a cada integrante y lo que hizo; un clip real grabado después reemplaza a la narración (ver `video/README.md`). La presentación del informe está en `docs/presentacion/index.html`.
 - [ ] **T26 · Leandro:** poner los enlaces del repo y del video en los anexos, generar el PDF final y entregar.
 
 ## 4. Estructura del repositorio
