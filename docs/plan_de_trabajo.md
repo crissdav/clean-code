@@ -65,12 +65,12 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 - [x] **T12 · Nicol:** mejorar la pantalla de socios en React (colores del gimnasio, días que faltan para vencer, confirmar antes de eliminar) y actualizar sus pruebas.
 - [x] **T13 · Nicol:** actualizar el template de presentación en `plantillas/`.
 - [x] **T14 · Todos:** cada uno agrega al menos una prueba nueva en su área.
-- [ ] **T27 · Nicol:** landing pública con los planes, login del personal con usuarios en el backend (la API de socios exige sesión) y rediseño con tema oscuro y acentos magenta; el estilo está en `docs/estilo_visual.md`.
+- [x] **T27 · Nicol:** landing pública con los planes, login del personal con usuarios en el backend (la API de socios exige sesión) y rediseño con tema oscuro y acentos magenta; el estilo está en `docs/estilo_visual.md`.
 
 ### Fase 3 · Refactorización y medición
 
-- [ ] **T15 · Lourdes:** revisar los 3 casos de `casos_refactorizacion/`: mejorarlos o reemplazar alguno por un fragmento real que el linter haya rechazado durante la fase 2.
-- [ ] **T16 · Lourdes:** mantener primero la prueba que compara antes y después, y luego refactorizar; volver a medir con `npm run medir-casos` y `npm run duplicados-caso2`.
+- [x] **T15 · Lourdes:** revisar los 3 casos de `casos_refactorizacion/`: mejorarlos o reemplazar alguno por un fragmento real que el linter haya rechazado durante la fase 2.
+- [x] **T16 · Lourdes:** mantener primero la prueba que compara antes y después, y luego refactorizar; volver a medir con `npm run medir-casos` y `npm run duplicados-caso2`.
 - [x] **T17 · Todos:** `docker compose run --rm calidad` en verde en `main`.
 
 ### Fase 4 · Informe (cada uno su archivo en `docs/informe/`)
@@ -85,9 +85,9 @@ El estado se marca cambiando `[ ]` por `[x]` en este archivo, con un commit.
 ### Fase 5 · Cierre (cuando todo lo anterior esté terminado)
 
 - [x] **T24 · Leandro (con Claude):** revisar la redacción con las normas CIUNAS y crear el script que genera `informe.pdf` desde `docs/informe/` dentro de Docker. Se corrigieron los márgenes (3 y 2 cm), las llamadas a tablas y figuras van en negrita y el informe se recortó a 14 páginas desde la Introducción.
-- [ ] **T28 · Leandro:** probar el miniproducto de punta a punta antes del video: landing, login (correcto e incorrecto), registrar, editar, renovar y eliminar socios, mensajes de error y alerta de renovación; corregir lo que falle.
+- [x] **T28 · Leandro:** probar el miniproducto de punta a punta antes del video: landing, login (correcto e incorrecto), registrar, editar, renovar y eliminar socios, mensajes de error y alerta de renovación; corregir lo que falle.
 - [x] **T25 · Leandro:** producir el video a partir del guion y subirlo con permiso de visualización. Las escenas se arman con Remotion en `video/`: el video completo (8:22) lo narra Claude con una voz de IA (`npm run voces`, con edge-tts) que nombra a cada integrante y lo que hizo; un clip real grabado después reemplaza a la narración (ver `video/README.md`). La presentación del informe está en `docs/presentacion/index.html`.
-- [ ] **T26 · Leandro:** poner los enlaces del repo y del video en los anexos, generar el PDF final y entregar.
+- [x] **T26 · Leandro:** poner los enlaces del repo y del video en los anexos, generar el PDF final y entregar.
 
 ## 4. Estructura del repositorio
 

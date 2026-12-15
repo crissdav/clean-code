@@ -4,6 +4,9 @@ Este es el tablero de tareas del grupo. Cuando empieces una tarea, cambia ⬜ po
 termines, por ✅. Haz el cambio con un commit desde tu propia cuenta (así queda tu aporte en el
 historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_trabajo.md).
 
+> **Estado: trabajo terminado y entregado.** El equipo completó todas las tareas, probó el
+> miniproducto y entregó el informe, el repositorio y el video al docente.
+
 ## Contexto en un minuto
 
 - **Qué es:** la investigación formativa de la Unidad IV de Diseño Detallado de Software. Nos tocó
@@ -19,7 +22,7 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
   cada uno revisa, mejora y entiende su parte**, porque todos debemos poder explicarla.
 - **Tres entregables:** el **proyecto** (repo), el **informe** (sin límite de páginas, según indicó el docente; APA, normas
   CIUNAS) y el **video** (8 a 12 minutos). El video se arma a partir del guion con **animaciones
-  en Remotion** (carpeta `video/`) y **audios**: la narración y los clips de cada integrante.
+  en Remotion** (carpeta `video/`) y la **narración de Claude** (voz de IA, autorizada por el docente), que nombra a cada integrante.
 - **Las 3 preguntas que respondemos:** ¿qué estándares adoptamos y por qué? (Juan) · ¿cómo
   verificamos que el código los cumple? (Juan) · ¿qué código refactorizamos y qué mejoró? (Lourdes)
 
@@ -54,8 +57,8 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | ✅     | T12 · Mejorar la pantalla de socios en React (colores, días para vencer, confirmar borrado) | Nicol   |
 | ✅     | T13 · Template de presentación en `plantillas/`                                             | Nicol   |
 | ✅     | T14 · Una prueba nueva en tu área                                                           | Todos   |
-| ⬜     | T15 · Revisar y mejorar los 3 casos de `casos_refactorizacion/`                             | Lourdes |
-| ⬜     | T16 · Volver a medir: `npm run medir-casos` y `npm run duplicados-caso2`                    | Lourdes |
+| ✅     | T15 · Revisar y mejorar los 3 casos de `casos_refactorizacion/`                             | Lourdes |
+| ✅     | T16 · Volver a medir: `npm run medir-casos` y `npm run duplicados-caso2`                    | Lourdes |
 | ✅     | T17 · `docker compose run --rm calidad` en verde en `main`                                  | Todos   |
 | ✅     | T27 · Landing, login con usuarios en el backend y rediseño oscuro con magenta               | Nicol   |
 
@@ -77,11 +80,11 @@ historial). El detalle de cada tarea está en el [plan de trabajo](plan_de_traba
 | Estado | Tarea                                                                          | Quién   |
 | ------ | ------------------------------------------------------------------------------ | ------- |
 | ✅     | G1 · Leer el guion y corregir el texto de las escenas de tu área               | Todos   |
-| ⬜     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas    | Lourdes |
+| ✅     | G2 · Actualizar los números del guion si cambian las métricas o las pruebas    | Lourdes |
 | ✅     | G3 · Elegir juntos cómo se hará el video: Remotion + narración de IA           | Todos   |
-| ⬜     | T28 · Probar el miniproducto de punta a punta (login, CRUD, errores y alertas) | Leandro |
+| ✅     | T28 · Probar el miniproducto de punta a punta (login, CRUD, errores y alertas) | Leandro |
 | ✅     | T25 · Producir el video: completo (8:22) y vertical (0:57); enviado al docente | Leandro |
-| 🟡     | T26 · Enlaces en los anexos y PDF final listos; falta entregar                 | Leandro |
+| ✅     | T26 · Enlaces en los anexos, PDF final y entrega                               | Leandro |
 
 ## Escenas del guion por área
 
